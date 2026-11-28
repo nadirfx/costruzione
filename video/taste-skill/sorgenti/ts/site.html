@@ -1,0 +1,59 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forno Aurora</title>
+<style>
+@font-face{font-family:Brico;font-weight:800;src:url(../fonts/BricolageGrotesque-800.ttf)}
+@font-face{font-family:Brico;font-weight:500;src:url(../fonts/BricolageGrotesque-500.ttf)}
+@font-face{font-family:Int;font-weight:100 900;src:url(../fonts/Inter.ttf)}
+@font-face{font-family:SG;font-weight:500;src:url(../fonts/SpaceGrotesk-500.ttf)}
+/* palette "Sand and moss" from the Taste Skill library (cafe, bakery) */
+:root{--bg:#ddd6c6;--surface:#d2cab8;--ink:#2a2a26;--muted:#59574e;--accent:#4f6238;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Int,sans-serif;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);border-bottom:1px solid rgba(42,42,38,.15)}
+.logo{font:800 26px Brico;letter-spacing:-.5px}
+.links{display:flex;gap:34px;font:500 16px Int;color:var(--muted)}
+.btn{background:var(--accent);color:#fff;font:600 16px Int;padding:13px 22px;border-radius:999px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);padding:var(--pad);align-items:center;height:calc(100vh - 80px)}
+h1{font:800 clamp(44px,6.2vw,104px)/.95 Brico;letter-spacing:-.03em}
+.sub{font:500 clamp(17px,1.5vw,22px)/1.45 Int;color:var(--muted);margin:26px 0 30px;max-width:30em}
+.meta{display:flex;gap:28px;font:500 14px SG;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.meta b{display:block;font:800 30px Brico;color:var(--ink);letter-spacing:-.02em;text-transform:none}
+.ph{height:100%;max-height:640px;border-radius:6px;overflow:hidden;background:var(--surface);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cred{position:absolute;left:14px;bottom:12px;font:500 11px SG;color:#fff;opacity:.8}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 var(--pad) var(--pad)}
+.row div{height:220px;border-radius:6px;overflow:hidden}.row img{width:100%;height:100%;object-fit:cover}
+/* flaws (what the checker catches) */
+.f-img .ph img{display:none}.f-img .ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#cfc7b4 0 18px,#c9c1ad 18px 36px)}
+.f-contrast .sub,.f-contrast .meta{color:#cdc6b5}.f-contrast .meta b{color:#c8c0ae}
+.f-col .ph{transform:translate(26px,38px)}.f-col h1{margin-left:-14px}
+/* tablet / phone */
+@media(max-width:900px){.links{display:none}.hero{grid-template-columns:1fr;height:auto;gap:28px}.ph{height:46vh}h1{font-size:clamp(44px,10vw,78px)}}
+@media(max-width:500px){nav{padding:18px 20px}.btn{padding:10px 16px;font-size:14px}.hero{padding:24px 20px}.sub{margin:18px 0 20px}.ph{height:34vh}.meta{gap:18px}.meta b{font-size:24px}}
+/* tech demo */
+.tech{--bg:#0a0d14;--surface:#131824;--ink:#e9edf3;--muted:#8891a1;--accent:#5ab9fc}
+.tech .logo{font-family:SG;font-weight:500}
+.term{background:#0e131d;border:1px solid #232b3b;border-radius:10px;font:500 17px/1.7 ui-monospace,Menlo,monospace;color:#c9d3e3;padding:22px 24px;margin-top:8px}
+.term i{color:#5ab9fc;font-style:normal}.term s{color:#6ee7a6;text-decoration:none}
+.glow{height:100%;max-height:640px;border-radius:12px;background:radial-gradient(circle at 50% 50%,#173252 0,#0d1522 55%,#0a0d14 100%);border:1px solid #1c2535}
+</style></head><body>
+<script>
+const q=new URLSearchParams(location.search);const mode=q.get('mode')||'clean';const f=q.get('f')||'';
+if(mode==='tech')document.body.classList.add('tech');if(f)document.body.classList.add('f-'+f);
+</script>
+<nav><div class="logo" id="logo">Forno Aurora</div><div class="links"><span>Pane</span><span>Dolci</span><span>Orari</span><span>Dove siamo</span></div><div class="btn" id="btn">Ordina per domani</div></nav>
+<section class="hero">
+ <div>
+  <h1 id="h1">Pane a lievito madre, sfornato alle sette.</h1>
+  <p class="sub" id="sub">Segale, farro e grano duro macinati a pietra. Ogni notte quaranta pagnotte, finché non finiscono.</p>
+  <div class="meta"><div><b>7:00</b>apertura</div><div><b>40</b>pagnotte</div><div><b>3</b>farine</div></div>
+ </div>
+ <div class="ph" id="ph"><img src="m33603672.jpg" alt="Pagnotte di segale"><span class="cred">Foto: Johann Jaritz · CC BY-SA 3.0 AT · Wikimedia Commons</span></div>
+</section>
+<div class="row"><div><img src="m11317510.jpg"></div><div><img src="m28989985.jpg"></div><div><img src="m187311853.jpg"></div></div>
+<script>
+if(f==='lorem'){document.getElementById('sub').textContent='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.'}
+if(mode==='tech'){document.getElementById('logo').textContent='orbit';document.querySelector('.links').innerHTML='<span>Prodotto</span><span>Documentazione</span><span>Prezzi</span>';document.getElementById('btn').textContent='Inizia';
+ document.getElementById('h1').textContent='Deploy in un comando.';document.getElementById('sub').outerHTML='<div class="term"><i>$</i> orbit deploy<br><s>✓</s> build 2,1 s<br><s>✓</s> online su 3 regioni</div>';document.querySelector('.meta').remove();
+ document.getElementById('ph').outerHTML='<div class="glow"></div>'}
+</script></body></html>
