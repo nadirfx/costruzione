@@ -1,0 +1,137 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<!-- Fast-food spot concept (unofficial, no brand marks). 1080x1920, 16 s. renderAt(t) is async: waits for clip frames to decode. -->
+<style>
+@font-face{font-family:J;src:url(fonts/Inter.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#ECECEC}
+#st{position:absolute;inset:0;overflow:hidden;font-family:J,sans-serif;background:#ECECEC}
+.a{position:absolute;left:0;top:0;will-change:transform}
+.full{position:absolute;inset:0}
+img.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.w{position:absolute;top:0;left:0;font:700 150px/1 J;letter-spacing:-.04em;white-space:nowrap;color:#111}
+.big{font:700 176px/1 J;letter-spacing:-.045em;white-space:nowrap;text-align:center}
+.lt{display:inline-block;will-change:transform}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+</style></head><body><div id="st">
+<div id="bg" class="full" style="background:#ECECEC"></div>
+<!-- A: word carousel -->
+<div id="row" class="a"></div>
+<!-- B/C: circle mask with fries clip -->
+<div id="circ" class="a" style="border-radius:50%;overflow:hidden;background:#DA291C"><img id="cC" class="clip"></div>
+<div id="tC" class="a big" style="color:#DA291C;text-shadow:0 10px 40px rgba(120,40,0,.18)"></div>
+<!-- D: yellow card with cheese clip -->
+<div id="card" class="a" style="width:1080px;height:1920px;overflow:hidden;background:#FFC72C"><img id="cD" class="clip"></div>
+<div id="tD" class="a big" style="color:#fff;text-shadow:0 12px 50px rgba(0,0,0,.45)"></div>
+<!-- E: cola -->
+<div id="eWrap" class="full" style="overflow:hidden"><img id="cE" class="clip"></div>
+<div id="tE" class="a big" style="color:#fff;text-shadow:0 12px 50px rgba(0,0,0,.45)"></div>
+<!-- F: green panel and lines -->
+<div id="green" class="a" style="background:#1F4A2C"></div>
+<div id="fl1" class="a" style="top:0;font:700 132px/1 J;letter-spacing:-.04em;white-space:nowrap"></div>
+<div id="fl2" class="a" style="top:0;font:700 132px/1 J;letter-spacing:-.04em;white-space:nowrap"></div>
+<!-- G: combo card -->
+<div id="gCard" class="a" style="width:880px;height:1300px;border-radius:56px;overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.6)"><img id="cG" class="clip" style="width:880px;height:1564px;top:-132px"></div>
+<div id="gTitle" class="a" style="font:700 96px/1 J;letter-spacing:-.035em;white-space:nowrap;color:#fff"></div>
+<!-- H: end tile -->
+<div id="tile" class="a" style="width:300px;height:300px;border-radius:78px;background:#1F4A2C;display:grid;place-items:center;box-shadow:0 40px 80px -24px rgba(31,74,44,.55)">
+ <svg width="190" height="160" viewBox="0 0 190 160"><path d="M20 70 Q20 12 95 12 Q170 12 170 70 Z" fill="#FFC72C"/><rect x="14" y="82" width="162" height="20" rx="10" fill="#FFC72C" opacity=".75"/><path d="M20 114 H170 Q170 148 95 148 Q20 148 20 114 Z" fill="#FFC72C"/></svg></div>
+<div id="hTx" class="a" style="font:700 84px/1 J;letter-spacing:-.035em;color:#111;white-space:nowrap"></div>
+<div id="hSm" class="a" style="font:600 26px/1 J;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;white-space:nowrap">concept non ufficiale · @nadirdesign.ai</div>
+<canvas id="fx" width="2160" height="3840"></canvas>
+</div>
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp((t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-clamp(t),4),ei=t=>Math.pow(clamp(t),3),eio=t=>{t=clamp(t);return t<.5?8*t**4:1-Math.pow(-2*t+2,4)/2};
+const e5=t=>{t=clamp(t);return t<.5?16*t**5:1-Math.pow(-2*t+2,5)/2};
+const back=t=>{t=clamp(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const $=id=>document.getElementById(id);
+const fx=$('fx').getContext('2d');fx.setTransform(2,0,0,2,0,0);
+function tf(e,x,y,s=1,o=1,extra=''){e.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) ${extra} scale(${s})`;e.style.opacity=clamp(o);e.style.visibility=o<=.001?'hidden':'visible'}
+function letters(el,txt,cls=''){el.innerHTML=[...txt].map(c=>`<span class="lt ${cls}">${c===' '?'&nbsp;':c}</span>`).join('');return [...el.children]}
+// clip frames (24 fps sources)
+const pending=[];function clip(img,g,tc){const n=Math.max(1,Math.min(240,Math.floor(tc*24)+1));const src=`spot/c/${g}/${String(n).padStart(3,'0')}.jpg`;if(img.dataset.s!==src){img.dataset.s=src;img.src=src;pending.push(img)}}
+// ---------- A: words ----------
+const WORDS=[['A volte',-.4],['è',.52],['semplicemente',.86],['tropp',1.46]];
+const row=$('row');const wEls=WORDS.map(w=>{const e=document.createElement('div');e.className='w';e.textContent=w[0];row.appendChild(e);return e});
+const oEl=document.createElement('div');oEl.className='w';oEl.innerHTML='o<span style="color:#DA291C">.</span>';row.appendChild(oEl);
+let pos=[],oX=0;let OCX=46,OCY=18,D0=80;
+function layoutA(){let x=0;wEls.forEach((e,i)=>{pos[i]=x;x+=e.offsetWidth+(i===2?44:44)});oX=pos[3]+wEls[3].offsetWidth-2;
+ wEls.forEach((e,i)=>{e.style.left=pos[i]+'px';e.style.top='-75px'});oEl.style.left=oX+'px';oEl.style.top='-75px'}
+const lC=letters($('tC'),'Croccanti.'),lD=letters($('tD'),'Fuso.'),lE=letters($('tE'),'Ghiacciata.');
+// ---------- renderer ----------
+window.renderAt=async function(t){pending.length=0;fx.clearRect(0,0,1080,1920);
+ const hideAll=['circ','tC','card','tD','eWrap','tE','green','fl1','fl2','gCard','gTitle','tile','hTx','hSm'];hideAll.forEach(id=>{$(id).style.visibility='hidden'});
+ $('bg').style.background='#ECECEC';row.style.visibility='hidden';
+ // ===== A (0 - 2.9) =====
+ if(t<2.95){row.style.visibility='visible';
+  // camera keeps the newest word centred
+  let cur=0;WORDS.forEach((w,i)=>{if(t>=w[1])cur=i});
+  const centers=wEls.map((e,i)=>pos[i]+e.offsetWidth/2);centers[3]=pos[3]+(wEls[3].offsetWidth+oEl.offsetWidth)/2;
+  let cx=centers[0];for(let i=1;i<WORDS.length;i++)cx=L(cx,centers[i],e5(p(t,WORDS[i][1]-.06,WORDS[i][1]+.4)));
+  // zoom-through the "o" (B)
+  const z=p(t,2.05,2.9);const zs=Math.exp(ei(z)*Math.log(34))*(1.16-.16*eio(p(t,-.4,1.95)));
+  const ocx=oX+OCX,ocy=OCY;
+  const camX=L(cx,ocx,e5(p(t,1.9,2.35)));
+  row.style.transformOrigin='0 0';row.style.transform=`translate3d(${540-camX*zs}px,${960-ocy*zs}px,0) scale(${zs})`;
+  WORDS.forEach((w,i)=>{const e=wEls[i];const k=p(t,w[1]-.02,w[1]+.32);const old=i<cur?p(t,WORDS[i+1][1],WORDS[i+1][1]+.3):0;
+   e.style.opacity=k<=0?0:clamp(k*2.5)*(1-.62*old)*(1-p(t,2.1,2.4));e.style.color=old>.5?'#9d9d9d':'#111';
+   const y=(1-eo(k))*70;e.style.transform=`translateY(${y}px)`;e.style.filter=k<1?`blur(${(1-eo(k))*12}px)`:'none'});
+  const ko=p(t,1.44,1.76);oEl.style.opacity=ko<=0?0:clamp(ko*2.5)*(1-p(t,2.1,2.2));oEl.style.transform=`translateY(${(1-eo(ko))*70}px)`;oEl.style.filter=ko<1?`blur(${(1-eo(ko))*12}px)`:'none';
+  oEl.querySelector('span').style.opacity=1-p(t,2.0,2.2);
+  // the "o" fills with red and opens into the fries clip
+  if(t>2.0){const c=$('circ');c.style.visibility='visible';const R=D0*zs;const sx=540+(ocx-camX)*zs,sy=960;
+   c.style.width=c.style.height=R+'px';c.style.transform=`translate3d(${sx-R/2}px,${sy-R/2}px,0)`;c.style.opacity=p(t,2.0,2.12);
+   const im=$('cC');im.style.opacity=p(t,2.3,2.6);im.style.transform=`translate(${R/2-540}px,${R/2-960}px) scale(${Math.max(R/1080,.08)})`;im.style.transformOrigin='540px 960px';clip(im,'g2',.25+(t-2.3)*1.15)}}
+ // ===== C (2.9 - 5.3): fries rain, yellow ring =====
+ if(t>=2.9&&t<6.3){$('bg').style.background='#F5C518';const c=$('circ');c.style.visibility='visible';c.style.opacity=1;c.style.width=c.style.height='2300px';c.style.transform=`translate3d(${540-1150}px,${960-1150}px,0)`;
+  const im=$('cC');im.style.opacity=1;const push=1.0+.08*eio(p(t,2.9,5.6));im.style.transform=`translate(${1150-540}px,${1150-960}px) scale(${push})`;im.style.transformOrigin='540px 960px';clip(im,'g2',.25+(t-2.3)*1.15);
+  // yellow ring burst
+  for(const [t0,lw,R] of [[2.86,46,1300],[3.0,18,1500]]){const u=p(t,t0,t0+.8);if(u>0&&u<1){fx.strokeStyle='#FFC72C';fx.globalAlpha=1-u*.6;fx.lineWidth=lw*(1-u)+2;fx.beginPath();fx.arc(540,960,R*eo(u)+40,0,7);fx.stroke();fx.globalAlpha=1}}
+  // "Croccanti." letters drop in with the fries
+  const T=$('tC');T.style.visibility=t<5.5?'visible':'hidden';tf(T,540,430,1,1-p(t,5.15,5.4));
+  lC.forEach((l,i)=>{const t0=3.15+i*.055;const u=p(t,t0,t0+.55);const y=(1-back(u))*-260;l.style.transform=`translateY(${y}px) rotate(${(1-eo(u))*(i%2?14:-14)}deg)`;l.style.opacity=clamp(u*3)})}
+ // ===== D (5.0 - 7.9): yellow card with melting cheese zooms to full =====
+ if(t>=5.0&&t<8.3){const k=e5(p(t,5.05,6.0));const w=L(560,1080,k),h=L(560*16/9,1920,k);const cy=L(1300,960,k);const r=L(56,0,k);
+  const c=$('card');c.style.visibility='visible';c.style.width=w+'px';c.style.height=h+'px';c.style.borderRadius=r+'px';
+  c.style.transform=`translate3d(${540-w/2}px,${cy-h/2+ (1-eo(p(t,5.0,5.5)))*600}px,0) rotate(${(1-k)*-6}deg)`;c.style.opacity=1;
+  c.style.boxShadow=`0 ${60*(1-k)}px ${120*(1-k)}px -30px rgba(0,0,0,.5)`;
+  const im=$('cD');const s=Math.max(w/1080,h/1920);im.style.transform=`translate(${(w-1080)/2}px,${(h-1920)/2}px) scale(${s*(1.12-.08*eio(p(t,5.0,7.9)))})`;im.style.transformOrigin='540px 960px';clip(im,'g3',1.2+(t-5.0)*1.0);
+  // yellow frame border that zooms away
+  const T=$('tD');T.style.visibility='visible';tf(T,540,1380,1,1-p(t,7.6,7.85));
+  lD.forEach((l,i)=>{const t0=6.05+i*.07;const u=p(t,t0,t0+.6);l.style.transform=`translateY(${(1-eo(u))*120}px) scaleY(${L(1.4,1,eo(u))})`;l.style.opacity=clamp(u*2.5);l.style.filter=u<1?`blur(${(1-eo(u))*8}px)`:'none'});
+  // cheese drip accent: line drawn under the word
+  const dl=eo(p(t,6.5,7.1))*(1-p(t,7.55,7.75));if(dl>0&&t<7.75){fx.globalAlpha=1-p(t,7.55,7.75);fx.fillStyle='#FFC72C';fx.beginPath();fx.roundRect(540-230,1480,460*dl,14,7);fx.fill();fx.globalAlpha=1}}
+ // ===== E (7.7 - 10.1): zoom-through into the cola =====
+ if(t>=7.7&&t<10.4){const k=p(t,7.7,8.15);const wr=$('eWrap');wr.style.visibility='visible';wr.style.clipPath=`circle(${eio(k)*1420}px at 540px 1180px)`;
+  const im=$('cE');im.style.transform=`scale(${L(1.25,1.0,eo(p(t,7.7,8.6)))+.04*p(t,8.6,10.2)})`;im.style.transformOrigin='540px 1100px';im.style.filter=k<1?`blur(${(1-eo(k))*10}px)`:'none';clip(im,'g7',.9+(t-7.7)*1.25);
+  if(t<8.15){const c=$('card');c.style.transform+=` scale(${1+eio(k)*.25})`;c.style.filter=`blur(${eio(k)*8}px)`}else{$('card').style.visibility='hidden'}
+  const T=$('tE');T.style.visibility='visible';tf(T,540,420,1,1-p(t,9.85,10.1));
+  lE.forEach((l,i)=>{const t0=8.35+i*.05;const u=p(t,t0,t0+.6);l.style.transform=`translateY(${(1-eo(u))*140}px)`;l.style.opacity=clamp(u*2.5);l.style.filter=u<1?`blur(${(1-eo(u))*8}px)`:'none'});
+  // rising bubbles
+  for(let i=0;i<46;i++){const ph=((t-7.9)*.55*(.6+rnd(i))+rnd(i+3))%1;if(t<8.0)break;const x=180+rnd(i+7)*720+Math.sin(t*3+i)*10,y=1800-ph*1500;const r=3+rnd(i+9)*9;
+   if(t>10.0)break;fx.globalAlpha=Math.sin(ph*Math.PI)*.7*(1-p(t,9.75,10.0));fx.strokeStyle='rgba(255,255,255,.9)';fx.lineWidth=2;fx.beginPath();fx.arc(x,y,r,0,7);fx.stroke()}fx.globalAlpha=1}
+ // ===== F (9.95 - 12.4): green panel, "Prenditi una pausa." -> "Mangia e basta." =====
+ if(t>=9.95&&t<15.0){const k=e5(p(t,9.95,10.55));const g=$('green');g.style.visibility='visible';const w=L(80,1080,k),h=L(80,1920,k);g.style.width=w+'px';g.style.height=h+'px';g.style.borderRadius=L(40,0,k)+'px';g.style.transform=`translate3d(${540-w/2}px,${960-h/2}px,0)`;
+  if(t>=10.55){$('eWrap').style.visibility='hidden';$('tE').style.visibility='hidden'}
+  if(t>=10.2&&t<12.4){const lx=540+Math.sin((t-10)*1.6)*380,ly=960+Math.cos((t-10)*1.2)*300;const gg=fx.createRadialGradient(lx,ly,0,lx,ly,700);gg.addColorStop(0,'rgba(255,214,90,.13)');gg.addColorStop(1,'rgba(255,214,90,0)');fx.fillStyle=gg;fx.fillRect(0,0,1080,1920)}
+  const swap=p(t,11.2,11.5);
+  const L1=t<11.35?['Prenditi',10.3]:['Mangia',11.4],L2=t<11.35?['una pausa.',10.62]:['e basta.',11.72];
+  [[$('fl1'),L1,880],[$('fl2'),L2,1030]].forEach(([e,[txt,t0],y],j)=>{if(t>=12.35)return;e.style.visibility='visible';e.textContent=txt;e.style.color=(j===1&&txt==='e basta.')?'#FFC72C':'#fff';
+   const u=p(t,t0,t0+.45);const out=t<11.35?p(t,11.1+j*.05,11.32+j*.05):p(t,12.1,12.33);e.style.transformOrigin='50% 50%';e.style.transform=`translate3d(${540-e.offsetWidth/2}px,${y-66+(1-eo(u))*80-ei(out)*80}px,0) scale(${1+.07*eio(p(t,10.3,12.35))})`;e.style.opacity=clamp(u*2.5)*(1-out);e.style.filter=u<1||out>0?`blur(${(1-eo(u))*10+out*10}px)`:'none'})}
+ // ===== G (12.15 - 14.9): combo card =====
+ if(t>=12.15&&t<15.2){const k=p(t,12.15,12.85);const gc=$('gCard');gc.style.visibility='visible';const s=L(.55,1,eo(k))*(1+.03*p(t,12.85,14.6));const shrink=e5(p(t,14.45,15.0));
+  gc.style.transform=`translate3d(${540-440}px,${L(1010,800,shrink)-650+(1-eo(k))*500}px,0) perspective(1600px) rotateX(${(1-eo(k))*18}deg) scale(${s*L(1,.34,shrink)})`;gc.style.opacity=clamp(k*3)*(1-p(t,14.8,14.97));gc.style.borderRadius=L(56,150,shrink)+'px';
+  clip($('cG'),'g6',.6+(t-12.15)*.95);
+  const gt=$('gTitle');gt.style.visibility='visible';gt.innerHTML='Mangia <span style="color:#FFC72C">e basta.</span>';const u=p(t,12.4,12.9);tf(gt,540,250,1,clamp(u*2)*(1-p(t,14.3,14.6)));gt.style.transform+=` translateY(${(1-eo(u))*40}px)`}
+ // ===== H (14.5 - 16): end tile on light grey =====
+ if(t>=14.45){const k=e5(p(t,14.45,15.0));if(t>=14.95){$('green').style.visibility='hidden'}
+  if(t<14.95){const g=$('green');const w=L(1080,300,k),h=L(1920,300,k);g.style.width=w+'px';g.style.height=h+'px';g.style.borderRadius=L(0,78,k)+'px';g.style.transform=`translate3d(${540-w/2}px,${(L(960,800,k))-h/2}px,0)`}
+  else{const tl=$('tile');tl.style.visibility='visible';const b=1+.02*Math.sin((t-15)*4)*p(t,15,15.4);tf(tl,540,800,b,1)}
+  const hx=$('hTx');hx.style.visibility='visible';hx.innerHTML='Mangia <span style="color:#DA291C">e basta.</span>';const u=p(t,15.0,15.45);tf(hx,540,1080+(1-eo(u))*50,1,clamp(u*2));hx.style.filter=u<1?`blur(${(1-eo(u))*8}px)`:'none';
+  const hs=$('hSm');hs.style.visibility='visible';tf(hs,540,1190,1,p(t,15.3,15.7));
+  // subtle sparkle squares keep the end alive
+  for(let i=0;i<10;i++){const ph=((t-15)*.6+rnd(i))%1;if(t<15)break;fx.globalAlpha=Math.sin(ph*Math.PI)*.5;fx.fillStyle=i%2?'#FFC72C':'#1F4A2C';const a=rnd(i+2)*6.28,r=230+ph*120;fx.fillRect(540+Math.cos(a)*r-6,800+Math.sin(a)*r-6,12,12)}fx.globalAlpha=1}
+ await Promise.all(pending.map(i=>i.decode().catch(()=>{})))};
+document.fonts.load('700 100px J').then(()=>document.fonts.ready).then(()=>{layoutA();return renderAt(0)}).then(()=>{window.ready=true});
+</script></body></html>
