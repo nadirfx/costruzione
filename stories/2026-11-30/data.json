@@ -1,0 +1,47 @@
+{
+ "tema": "La potenza dei contenuti AI: far lavorare l'AI con meno tentativi",
+ "slides": [
+  {
+   "type": "hook",
+   "kicker": "Contenuti AI · oggi",
+   "title": "Il problema\nnon è l'AI.\nÈ *come le parli*.",
+   "size": 140,
+   "body": "Oggi ti lascio il trucco che uso\nogni giorno nei miei contenuti.",
+   "bodyTop": 1170
+  },
+  {
+   "type": "tip",
+   "kicker": "Il trucco",
+   "title": "Prima di chiedere,\nfatti fare\n*le domande*.",
+   "size": 124,
+   "body": "Una skill gratuita, Prompt Master, fa\nal massimo 3 domande e poi scrive il\nprompt preciso. Meno tentativi.",
+   "bodyTop": 1120,
+   "source": "github.com/nidhinjs/prompt-master"
+  },
+  {
+   "type": "stat",
+   "kicker": "Il numero",
+   "big": "37",
+   "count": 37,
+   "title": "errori che fanno\n*sprecare crediti*.",
+   "body": "È la lista che controlla in ogni\nprompt, prima di consegnartelo.",
+   "source": "README di Prompt Master"
+  },
+  {
+   "type": "tease",
+   "kicker": "Dietro le quinte",
+   "title": "Così creo Reel\n*in 4K* con l'AI.",
+   "size": 124,
+   "body": "Script, animazioni, suono e render.\nIl metodo completo lo uso con chi\nlavora con me.",
+   "bodyTop": 1000
+  },
+  {
+   "type": "tease",
+   "kicker": "Domani",
+   "title": "L'AI che crea\n*il suono*\ndei miei video.",
+   "size": 128,
+   "body": "Domani ti mostro come.",
+   "bodyTop": 1140
+  }
+ ]
+}
