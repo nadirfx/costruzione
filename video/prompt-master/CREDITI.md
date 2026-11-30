@@ -1,6 +1,6 @@
 # Prompt Master: crediti e note
 
-Video per @nadirdesign.ai: 4K nativo 2160×3840 e versione Instagram 1080×1920, 30 fps, 49,5 s. Parola chiave ManyChat: PROMPT.
+Video per @nadirdesign.ai: 4K nativo 2160×3840 e versione Instagram 1080×1920, 30 fps, 50,5 s (1 s di pausa prima della voce). Parola chiave ManyChat: PROMPT.
 
 ## Fatti mostrati (dal README di nidhinjs/prompt-master, licenza MIT)
 - Skill gratuita per Claude, oltre 16.000 stelle su GitHub.
