@@ -1,9 +1,9 @@
 # Storie giornaliere @nadirdesign.ai
 
-Storie Instagram luxury (nero e oro, 1080×1920, 6 s ciascuna), una cartella per giorno.
+Storie Instagram luxury (nero e oro, JPG 2160×3840 per qualità massima), una cartella per giorno.
 
 - `engine/story.html`: il modello animato. Tipi di storia: `hook`, `tip`, `stat`, `list`, `tease`, `cta`.
-- `engine/render.js`: `node stories/engine/render.js stories/AAAA-MM-GG/data.json` crea `storia-NN.mp4` e la copertina `storia-NN.jpg`.
+- `engine/render.js`: `node stories/engine/render.js stories/AAAA-MM-GG/data.json` crea le immagini `storia-NN.jpg`.
 - Nel testo, `*parole*` diventano oro corsivo; `\n` va a capo.
 
 ## Regole dei contenuti
