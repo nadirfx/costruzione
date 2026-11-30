@@ -10,5 +10,5 @@ const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.
  const pg2=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:2});pg2.on('pageerror',e=>console.log('ERR',e.message));
  for(let i=0;i<n;i++){const nn=String(i+1).padStart(2,'0');
   await pg2.goto(`http://localhost:${port}/engine/story.html?d=/${rel}&i=${i}`);await pg2.waitForFunction(()=>window.ready,null,{timeout:60000});
-  await pg2.evaluate(()=>renderAt(4.2));await pg2.screenshot({path:path.join(dayDir,`storia-${nn}.jpg`),type:'jpeg',quality:96});console.log('ok',nn)}
+  const ov=await pg2.evaluate(()=>{renderAt(4.2);return window.overflow});if(ov)console.log('ATTENZIONE testo troppo lungo nella storia',nn);await pg2.screenshot({path:path.join(dayDir,`storia-${nn}.jpg`),type:'jpeg',quality:96});console.log('ok',nn)}
  await b.close();srv.close()})();
