@@ -1,0 +1,228 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<!-- Amazon Prime "Beyond the Box" spec ad. 1080x1920 (rendered at 2x = 2160x3840), 25 s.
+     Real perspective 3D via CSS matrix3d driven by one JS camera; canvas lines/tunnel use the same projection. -->
+<style>
+@font-face{font-family:SW;src:url(fonts/Switzer-500.ttf);font-weight:500}
+@font-face{font-family:SW;src:url(fonts/Switzer-600.ttf);font-weight:600}
+@font-face{font-family:SW;src:url(fonts/Switzer-700.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#080A0F}
+#st{position:absolute;inset:0;overflow:hidden;background:#080A0F}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+.L{position:absolute;inset:0}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1500px;perspective-origin:540px 960px;transform-style:preserve-3d}
+.o{position:absolute;left:540px;top:960px;width:0;height:0;transform-style:preserve-3d}
+.f{position:absolute;backface-visibility:hidden;background-size:100% 100%;overflow:hidden}
+.sh{position:absolute;inset:0;background:#000}
+.hl{font:700 120px/0.92 SW;letter-spacing:-.015em;color:#F5F5F5;white-space:nowrap;text-transform:none}
+.mk{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .02em .1em;margin:0 -.02em -.1em}
+.w{display:inline-block}
+</style></head><body><div id="st">
+<canvas id="bk" width="2160" height="3840"></canvas>
+<!-- scene 1: macro photo with text living on the surface -->
+<div id="s1" class="L" style="overflow:hidden">
+ <div id="ph" style="position:absolute;left:0;top:0;width:1882px;height:3344px;transform-origin:0 0">
+  <img src="amz/img1_2x.jpg" style="position:absolute;inset:0;width:1882px;height:3344px">
+  <img id="phBlur" src="amz/img1_2x.jpg" style="position:absolute;inset:0;width:1882px;height:3344px;filter:blur(9px);-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 14%,transparent 34%,transparent 78%,#000 100%)">
+  <div id="t1a" class="hl" style="position:absolute;left:330px;top:1150px;font-size:228px;transform-origin:0 50%;text-shadow:0 10px 40px rgba(0,0,0,.55)"></div>
+  <div id="t1b" class="hl" style="position:absolute;left:345px;top:1390px;font-size:138px;color:rgba(245,245,245,.95);text-shadow:0 10px 40px rgba(0,0,0,.55)"></div>
+  <div id="t1c" class="hl" style="position:absolute;left:300px;top:1600px;font-size:560px;letter-spacing:-.035em;text-shadow:0 16px 60px rgba(0,0,0,.6)"></div>
+  <img src="amz/img1_2x.jpg" style="position:absolute;inset:0;width:1882px;height:3344px;clip-path:polygon(0% 59.5%,35% 63.5%,100% 50.5%,100% 100%,0% 100%)">
+ </div>
+ <div id="dark" class="L" style="background:#000"></div>
+</div>
+<div id="world"></div>
+<canvas id="fx" width="2160" height="3840"></canvas>
+<!-- scene 5: brand signature (flat layers) -->
+<div id="s5" class="L">
+ <div id="lockup" style="position:absolute;left:115px;top:812px;width:850px;height:222px">
+  <img id="lgW" src="amz/logo_white.png" style="position:absolute;inset:0;width:100%;height:100%">
+  <img id="lgS" src="amz/logo_smile.png" style="position:absolute;inset:0;width:100%;height:100%">
+  <img id="lgP" src="amz/logo_prime.png" style="position:absolute;inset:0;width:100%;height:100%">
+ </div>
+ <div id="tag" style="position:absolute;left:0;width:1080px;top:1072px;text-align:center;overflow:hidden;padding:6px 0 14px"><div id="tagIn" style="font:500 60px/1.1 SW;letter-spacing:-.01em;color:#F5F5F5">More than you <span style="color:#00A8E1">expect.</span></div></div>
+ <div id="disc" style="position:absolute;left:0;width:1080px;top:1590px;text-align:center;font:500 20px SW;letter-spacing:.12em;color:rgba(245,245,245,.32);text-transform:uppercase">Spec ad · non affiliato con Amazon</div>
+</div>
+<canvas id="top" width="2160" height="3840"></canvas>
+</div>
+<script>
+const W=1080,H=1920,P=1500,BLUE='#00A8E1',OFF='#F5F5F5';
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp((t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;const sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t,dx=t=>(3*ax*t+2*bx)*t+cx;
+ return x=>{x=clamp(x);let t=x;for(let i=0;i<8;i++){const d=sx(t)-x;if(Math.abs(d)<1e-6)break;const D=dx(t);if(Math.abs(D)<1e-6)break;t-=d/D}return sy(clamp(t))}}
+const IN=bez(.16,1,.3,1),OUT=bez(.7,0,.84,0),IO=bez(.65,0,.35,1),SOFT=bez(.4,0,.2,1),EXPO=bez(.87,0,.13,1);
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const $=id=>document.getElementById(id);
+const bk=$('bk').getContext('2d'),fx=$('fx').getContext('2d'),tp=$('top').getContext('2d');[bk,fx,tp].forEach(c=>c.setTransform(2,0,0,2,0,0));
+// ---------- 3D math (row-major 4x4) ----------
+const mul=(a,b)=>{const r=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[i*4+j]+=a[i*4+k]*b[k*4+j];return r};
+const T=(x,y,z)=>[1,0,0,x,0,1,0,y,0,0,1,z,0,0,0,1];
+const RX=a=>{const c=Math.cos(a),s=Math.sin(a);return [1,0,0,0,0,c,-s,0,0,s,c,0,0,0,0,1]};
+const RY=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,0,s,0,0,1,0,0,-s,0,c,0,0,0,0,1]};
+const RZ=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,-s,0,0,s,c,0,0,0,0,1,0,0,0,0,1]};
+const SC=s=>[s,0,0,0,0,s,0,0,0,0,s,0,0,0,0,1];
+const css=m=>`matrix3d(${[0,4,8,12,1,5,9,13,2,6,10,14,3,7,11,15].map(i=>+m[i].toFixed(6)).join(',')})`;
+const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+let V=T(0,0,0);
+function camera(C,Tg,roll=0){const f=nrm([Tg[0]-C[0],Tg[1]-C[1],Tg[2]-C[2]]);let d=[0,1,0];const k=dot(d,f);d=nrm([d[0]-f[0]*k,d[1]-f[1]*k,d[2]-f[2]*k]);const r=cross(d,[-f[0],-f[1],-f[2]]);
+ const cr=Math.cos(roll),sr=Math.sin(roll);const r2=r.map((x,i)=>x*cr+d[i]*sr),d2=d.map((x,i)=>x*cr-r[i]*sr);
+ V=mul(T(0,0,P),[r2[0],r2[1],r2[2],-dot(r2,C),d2[0],d2[1],d2[2],-dot(d2,C),-f[0],-f[1],-f[2],dot(f,C),0,0,0,1])}
+function proj(x,y,z){const v=[V[0]*x+V[1]*y+V[2]*z+V[3],V[4]*x+V[5]*y+V[6]*z+V[7],V[8]*x+V[9]*y+V[10]*z+V[11]];const dz=P-v[2];if(dz<20)return null;const s=P/dz;return {x:540+v[0]*s,y:960+v[1]*s,s,d:dz}}
+function place(el,M){el.style.transform=css(mul(V,M))}
+// ---------- the box ----------
+const BW=560,BH=360,BD=420;
+const world=$('world');
+function mk(h,par){const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;(par||world).appendChild(e);return e}
+const box=mk(`<div class="o"></div>`);
+const RIM='inset 0 0 0 2px rgba(0,168,225,.55),inset 0 0 70px rgba(0,168,225,.22)';
+function face(w,h,tr,bg,extra=''){const f=mk(`<div class="f" style="left:${-w/2}px;top:${-h/2}px;width:${w}px;height:${h}px;transform:${tr};background-image:url(${bg});box-shadow:${RIM};${extra}"><div class="sh"></div></div>`,box);return f}
+const F={front:face(BW,BH,`translateZ(${BD/2}px)`,'amz/front.jpg'),back:face(BW,BH,`rotateY(180deg) translateZ(${BD/2}px)`,'amz/front.jpg'),
+ right:face(BD,BH,`rotateY(90deg) translateZ(${BW/2}px)`,'amz/side.jpg'),left:face(BD,BH,`rotateY(-90deg) translateZ(${BW/2}px)`,'amz/side.jpg'),
+ bottom:face(BW,BD,`rotateX(-90deg) translateZ(${BH/2}px)`,'amz/top.jpg')};
+// inside of the box: dark well with blue light (seen only once the flaps open)
+const well=mk(`<div class="f" style="left:${-BW/2+6}px;top:${-BD/2+6}px;width:${BW-12}px;height:${BD-12}px;transform:translateY(${-BH/2+40}px) rotateX(90deg);background:radial-gradient(ellipse at 50% 50%,#9FE6FF 0%,#00A8E1 26%,#06324A 62%,#0B0D12 100%)"></div>`,box);
+const innerWalls=[[BW-12,120,`translate3d(0,${-BH/2+100}px,${BD/2-8}px) rotateY(180deg)`],[BW-12,120,`translate3d(0,${-BH/2+100}px,${-BD/2+8}px)`],[BD-12,120,`translate3d(${BW/2-8}px,${-BH/2+100}px,0) rotateY(-90deg)`],[BD-12,120,`translate3d(${-BW/2+8}px,${-BH/2+100}px,0) rotateY(90deg)`]]
+ .map(([w,h,tr])=>mk(`<div class="f" style="left:${-w/2}px;top:${-h/2}px;width:${w}px;height:${h}px;transform:${tr};background:linear-gradient(180deg,#6E5234,#2A2016)"></div>`,box));
+function flap(back){const c=mk(`<div class="o" style="left:0;top:0"></div>`,box);
+ const outer=mk(`<div class="f" style="left:${-BW/2}px;top:${back?0:-BD/2}px;width:${BW}px;height:${BD/2}px;transform-origin:50% ${back?0:100}%;transform:rotateX(90deg);background-image:url(amz/top.jpg);background-size:100% 200%;background-position:0 ${back?0:100}%;box-shadow:${RIM}"><div class="sh"></div></div>`,c);
+ const inner=mk(`<div class="f" style="left:${-BW/2}px;top:${back?0:-BD/2}px;width:${BW}px;height:${BD/2}px;transform-origin:50% ${back?0:100}%;transform:rotateX(90deg) rotateY(180deg);background:linear-gradient(${back?180:0}deg,#8A6A45,#5E4429)"><div class="sh"></div></div>`,c);
+ return {c,outer,inner}}
+const FF=flap(false),FB=flap(true);
+// seam light (tape cut) lives on the top of the box
+const seam=mk(`<div class="f" style="left:${-BW/2}px;top:-3px;width:${BW}px;height:6px;transform:translateY(${-BH/2-1}px) rotateX(90deg);background:linear-gradient(90deg,transparent,#BFF0FF,#00A8E1,transparent);box-shadow:0 0 30px 8px rgba(0,168,225,.8);backface-visibility:visible"></div>`,box);
+// ---------- products and 3D type ----------
+const PR=[['cuffie',330,0.857],['scarpa',380,1.466],['libro',250,0.952],['orologio',170,0.923],['controller',270,1.143]].map(([n,h,ar])=>{const e=mk(`<div class="o"><img src="amz/${n}.png" style="position:absolute;left:${-h*ar/2}px;top:${-h/2}px;width:${h*ar}px;height:${h}px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))"></div>`);e._h=h;return e});
+function type3d(txt,size,col=OFF,ls='-.015em'){const e=mk(`<div class="o"><div class="hl" style="position:absolute;transform:translate(-50%,-50%);font-size:${size}px;letter-spacing:${ls};color:${col}">${txt.split(' ').map(w=>`<span class="mk"><span class="w">${w}</span></span>`).join('<span style="display:inline-block;width:.26em"></span>')}</div></div>`);e._w=[...e.querySelectorAll('.w')];return e}
+const TX={never:type3d("BUT IT'S NEVER",118),just:type3d('JUST A',118),box2:type3d('BOX.',400,OFF,'-.035em'),want:type3d('FROM WANT',170),wow:type3d('TO WOW.',300,OFF,'-.03em'),world:type3d('A WORLD OF',96),poss:type3d('POSSIBILITIES.',112,OFF,'-.02em')};
+function reveal(e,t,t0,out=99,st=.08){const live=t>=t0-.02&&t<out+.45;e.style.visibility=live?'visible':'hidden';e._w.forEach((w,i)=>{const a=IN(p(t,t0+i*st,t0+i*st+.7)),b=OUT(p(t,out+i*.03,out+i*.03+.35));w.style.transform=`translateY(${(1-a)*110-b*110}%)`});return live}
+// ---------- lighting for box faces ----------
+const LIGHT=nrm([-.45,-.75,.55]);
+function boxPose(M,open){place(box,M);const R=[M[0],M[1],M[2],M[4],M[5],M[6],M[8],M[9],M[10]];const wn=n=>[R[0]*n[0]+R[1]*n[1]+R[2]*n[2],R[3]*n[0]+R[4]*n[1]+R[5]*n[2],R[6]*n[0]+R[7]*n[1]+R[8]*n[2]];
+ const sh=(el,n)=>{el.querySelector('.sh').style.opacity=clamp(.62-.55*dot(wn(n),LIGHT),.05,.8)};
+ sh(F.front,[0,0,1]);sh(F.back,[0,0,-1]);sh(F.right,[1,0,0]);sh(F.left,[-1,0,0]);sh(F.bottom,[0,1,0]);
+ const a=open*Math.PI*1.18;FF.c.style.transform=`translate3d(0,${-BH/2}px,${BD/2}px) rotateX(${-a}rad)`;FB.c.style.transform=`translate3d(0,${-BH/2}px,${-BD/2}px) rotateX(${a}rad)`;
+ const fo=clamp(.62-.55*dot(wn([0,-Math.cos(a),Math.sin(a)]),LIGHT),.05,.8);FF.outer.querySelector('.sh').style.opacity=fo;FB.outer.querySelector('.sh').style.opacity=clamp(.62-.55*dot(wn([0,-Math.cos(a),-Math.sin(a)]),LIGHT),.05,.8);
+ FF.inner.querySelector('.sh').style.opacity=.35;FB.inner.querySelector('.sh').style.opacity=.35;
+ well.style.visibility=open>0.02?'visible':'hidden';innerWalls.forEach(w=>w.style.visibility=open>0.02?'visible':'hidden')}
+// ---------- environment drawing ----------
+function floor(ctx,y0,a){if(a<=0)return;const hz=proj(0,y0,-6000),fc=proj(0,y0,0);if(!hz||!fc)return;ctx.save();ctx.globalAlpha=a;
+ let g=ctx.createLinearGradient(0,hz.y,0,H);g.addColorStop(0,'rgba(0,168,225,.0)');g.addColorStop(.02,'rgba(0,120,190,.28)');g.addColorStop(.25,'rgba(6,20,34,.55)');g.addColorStop(1,'rgba(4,8,14,.9)');ctx.fillStyle=g;ctx.fillRect(0,hz.y,W,H-hz.y);
+ g=ctx.createRadialGradient(540,hz.y,0,540,hz.y,620);g.addColorStop(0,'rgba(120,215,255,.55)');g.addColorStop(.12,'rgba(0,168,225,.35)');g.addColorStop(1,'rgba(0,168,225,0)');ctx.fillStyle=g;ctx.fillRect(0,hz.y-160,W,320);
+ ctx.fillStyle='rgba(150,225,255,.7)';ctx.fillRect(140,hz.y-1,800,2);
+ // contact glow and soft shadow under the box
+ ctx.translate(fc.x,fc.y);ctx.scale(1,.26);g=ctx.createRadialGradient(0,0,0,0,0,520*fc.s);g.addColorStop(0,'rgba(0,0,0,.65)');g.addColorStop(.6,'rgba(0,20,40,.25)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,520*fc.s,0,7);ctx.fill();
+ g=ctx.createRadialGradient(0,0,0,0,0,700*fc.s);g.addColorStop(0,'rgba(0,168,225,.22)');g.addColorStop(1,'rgba(0,168,225,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,700*fc.s,0,7);ctx.fill();ctx.restore()}
+function haze(ctx,a,y=700){const g=ctx.createRadialGradient(540,y,0,540,y,1100);g.addColorStop(0,`rgba(0,110,170,${.22*a})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+// 3D polyline with depth split (points nearer than refDepth go to the front canvas)
+function line3(pts,width,col,ref,headGlow){for(let i=0;i<pts.length-1;i++){const a=proj(...pts[i]),b=proj(...pts[i+1]);if(!a||!b)continue;const ctx=(ref&&(a.d+b.d)/2<ref)?tp:fx;
+  ctx.strokeStyle=col;ctx.lineCap='round';ctx.lineWidth=width*Math.min(2.4,(a.s+b.s)/2);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+ if(headGlow){const h=proj(...pts[pts.length-1]);if(h){const ctx=(ref&&h.d<ref)?tp:fx;const g=ctx.createRadialGradient(h.x,h.y,0,h.x,h.y,60);g.addColorStop(0,'rgba(210,245,255,.95)');g.addColorStop(.3,'rgba(0,168,225,.5)');g.addColorStop(1,'rgba(0,168,225,0)');ctx.fillStyle=g;ctx.fillRect(h.x-60,h.y-60,120,120)}}}
+function glowLine(pts,ref,a=1,w=4){fx.save();tp.save();[fx,tp].forEach(c=>{c.globalCompositeOperation='lighter';c.globalAlpha=a});line3(pts,w*3.2,'rgba(0,168,225,.18)',ref);line3(pts,w*1.6,'rgba(0,168,225,.5)',ref);line3(pts,w*.6,'rgba(200,240,255,.95)',ref,true);fx.restore();tp.restore()}
+function dust(ctx,t,a,n=60){for(let i=0;i<n;i++){const ph=(t*.04*(.4+rnd(i))+rnd(i+2))%1;const x=rnd(i+5)*W+Math.sin(t*.5+i)*14,y=H-ph*H*1.1;ctx.globalAlpha=Math.sin(ph*Math.PI)*a*(.3+rnd(i+7)*.6);ctx.fillStyle='#8FDBFF';ctx.beginPath();ctx.arc(x,y,.8+rnd(i+9)*2.2,0,7);ctx.fill()}ctx.globalAlpha=1}
+function grain(ctx,t){for(let i=0;i<260;i++){const x=rnd(i*3.1+Math.floor(t*30)*7)*W,y=rnd(i*5.7+Math.floor(t*30)*3)*H;ctx.fillStyle=`rgba(255,255,255,${.025+rnd(i)*.035})`;ctx.fillRect(x,y,2,2)}
+ const v=ctx.createRadialGradient(540,960,700,540,960,1350);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
+// ---------- tunnel speed profile (integrated, deterministic) ----------
+const SPD=t=>t<8.7?0:t<10.2?L(0,1700,IO(p(t,8.7,10.2))):t<11.35?1500:t<12.5?L(380,560,p(t,11.4,12.5)):L(900,7200,Math.pow(p(t,12.5,14.0),1.6));
+const DIST=[];{let s=0;for(let i=0;i<=1500*2;i++){const t=i/120;DIST.push(s);s+=SPD(t)/120}}
+const dist=t=>{const i=clamp(t*120,0,DIST.length-1);const i0=Math.floor(i);return L(DIST[i0],DIST[Math.min(i0+1,DIST.length-1)],i-i0)};
+// ---------- the film ----------
+const ALL3=[...PR,...Object.values(TX)];
+window.renderAt=function(t){[bk,fx,tp].forEach(c=>c.clearRect(0,0,W,H));ALL3.forEach(e=>e.style.visibility='hidden');
+ const s1=t<3.95,s5=t>=20.9;$('s1').style.visibility=s1?'visible':'hidden';$('s5').style.visibility=s5?'visible':'hidden';
+ let boxOn=t>=3.42&&t<21.6;world.style.visibility=boxOn||t>=4?'visible':'hidden';box.style.visibility=boxOn?'visible':'hidden';
+ world.style.opacity=1;world.style.filter='none';seam.style.visibility='hidden';
+ // ======== SCENE 1 · 0-4 · the macro ========
+ if(s1){const k=SOFT(p(t,0,3.45));const out=IO(p(t,3.38,3.78));const sc=.574*L(1.36,1.12,k)*L(1,.86,out);const tx=L(-260,-140,k),ty=L(-420,-560,k);
+  const ph=$('ph');ph.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;ph.style.filter=out>0?`blur(${out*16}px)`:'none';$('s1').style.opacity=1-out;
+  $('dark').style.opacity=clamp(1-IN(p(t,0,1.4))*.92);
+  // the travelling blue light along the tape
+  const lp=IO(p(t,-.05,1.55));{const x=L(140,1250,lp),y=L(1420,380,lp);const g=fx.createRadialGradient(x,y,0,x,y,420);g.addColorStop(0,'rgba(170,235,255,.55)');g.addColorStop(.25,'rgba(0,168,225,.28)');g.addColorStop(1,'rgba(0,168,225,0)');fx.globalCompositeOperation='lighter';fx.fillStyle=g;fx.fillRect(0,0,W,H);
+   fx.strokeStyle='rgba(200,242,255,.9)';fx.lineWidth=3;fx.beginPath();fx.moveTo(L(140,1250,Math.max(0,lp-.16))-60,L(1420,380,Math.max(0,lp-.16))+50);fx.lineTo(x,y);fx.stroke();fx.globalCompositeOperation='source-over'}
+  const lp2=IO(p(t,2.2,3.3));if(lp2>0&&lp2<1){const x=L(-300,1300,lp2),y=L(1700,500,lp2);const g=fx.createLinearGradient(x-220,y+120,x+220,y-120);g.addColorStop(0,'rgba(0,168,225,0)');g.addColorStop(.5,'rgba(120,215,255,.22)');g.addColorStop(1,'rgba(0,168,225,0)');fx.globalCompositeOperation='lighter';fx.fillStyle=g;fx.fillRect(0,0,W,H);fx.globalCompositeOperation='source-over'}
+  // IT STARTS (tracking compresses as the light reveals it) / WITH A / BOX.
+  const a1=$('t1a');a1.textContent='IT STARTS';const r1=IN(p(t,1.4,2.15));a1.style.opacity=r1*(1-OUT(p(t,3.3,3.5)));a1.style.letterSpacing=L(.22,-.01,r1)+'em';a1.style.filter=r1<1?`blur(${(1-r1)*10}px)`:'none';a1.style.transform=`translateX(${(1-r1)*-60}px)`;
+  const b1=$('t1b');b1.textContent='WITH A';const r2=IN(p(t,2.3,2.85));b1.style.opacity=r2*(1-OUT(p(t,3.3,3.5)));b1.style.transform=`translateY(${(1-r2)*60}px)`;b1.style.filter=r2<1?`blur(${(1-r2)*8}px)`:'none';
+  const c1=$('t1c');c1.textContent='BOX.';const r3=IN(p(t,2.52,2.95));c1.style.opacity=clamp(r3*2)*(1-OUT(p(t,3.32,3.52)));c1.style.transform=`translateY(${(1-r3)*240}px) scale(${L(1.12,1,r3)})`;c1.style.filter=r3<1?`blur(${(1-r3)*14}px)`:'none'}
+ // ======== camera for the 3D world ========
+ let C,Tg=[0,-30,0],roll=0;
+ if(t<8.6){ // macro-to-wide pull back, then a slow orbit of the hero box
+  const pb=EXPO(p(t,3.42,4.75));const orb=SOFT(p(t,4.6,8.6));
+  const a=L(L(-.18,-.62,pb),.38,orb),R=L(L(430,1560,pb),1420,orb),h=L(L(-520,-430,pb),-330,orb);C=[R*Math.sin(a),h,R*Math.cos(a)];Tg=[0,L(-120,-40,pb),0];roll=L(.25,0,pb)}
+ else if(t<14.05){ // behind the box, travelling down the tunnel
+  const bz=-dist(t);const e=IO(p(t,8.4,9.3));const a=L(.38,0,e);const R=L(1420,1250,e);C=[R*Math.sin(a),L(-330,-250,e),bz+R*Math.cos(a)];Tg=[0,L(-40,-60,e),bz-L(0,900,e)];roll=Math.sin(t*1.3)*.02*e}
+ else{ // studio: the box opens, the world comes out
+  const o=SOFT(p(t,14.0,21.0));const a=L(.5,.22,o),R=L(1900,1540,IN(p(t,14.0,15.6)))-IO(p(t,18.3,20.3))*120,h=L(-360,-520,o);C=[R*Math.sin(a),h,R*Math.cos(a)];Tg=[0,L(-80,-430,IO(p(t,15.6,17.4))),0]}
+ camera(C,Tg,roll);
+ // ======== box pose ========
+ let bx=0,by=0,bz=0,ry=-.12,rx=0,rz=0,open=0;
+ if(t<8.6){by=Math.sin(t*1.6)*10-20;rz=Math.sin(t*1.1)*.025;ry=-.12+SOFT(p(t,4,8.6))*.2}
+ else if(t<14.05){bz=-dist(t);by=-20+Math.sin(t*2.4)*6;rz=Math.sin(t*1.7)*.02;ry=L(.08,0,IO(p(t,8.6,9.4)))}
+ else{const settle=IN(p(t,14.0,15.0));bz=L(-500,0,settle);by=-20+Math.sin(t*1.4)*8-(1-settle)*60;ry=L(1.9,.25,IN(p(t,14.0,15.3)))+.17*SOFT(p(t,15.3,21));rx=(1-settle)*.18;rz=Math.sin(t*1.1)*.02;open=SOFT(p(t,15.35,16.55))}
+ if(boxOn){boxPose(mul(T(bx,by,bz),mul(RY(ry),mul(RX(rx),RZ(rz)))),open);const fade=1-IO(p(t,20.9,21.55));box.style.opacity=fade}
+ const boxDepth=(proj(bx,by,bz)||{d:1e9}).d;
+ // ======== SCENE 2 · 4-9 · hero reveal ========
+ if(t>=3.42&&t<9.2){floor(bk,BH/2+250,IO(p(t,3.9,4.7))*(1-IO(p(t,8.4,9.0))));haze(bk,IO(p(t,3.6,4.6)));dust(bk,t,IO(p(t,4,5))*(1-p(t,8.6,9.2)));
+  if(t<4.2){world.style.filter=`blur(${(1-IO(p(t,3.42,4.05)))*14}px)`;world.style.opacity=IO(p(t,3.42,3.7))}
+  // BUT IT'S NEVER / JUST A / BOX. behind the box, drifting in Z
+  if(reveal(TX.never,t,5.2,7.75)){place(TX.never,mul(T(-C[0]*.6,-800,L(-1100,-850,SOFT(p(t,5.2,8)))),RY(.12*SOFT(p(t,4.6,8.6)))))}
+  if(reveal(TX.just,t,6.4,7.75)){place(TX.just,mul(T(-C[0]*.6,-660,L(-1000,-850,SOFT(p(t,6.4,8)))),RY(.12)))}
+  if(reveal(TX.box2,t,6.72,7.8,.1)){place(TX.box2,mul(T(-C[0]*.6,-390,L(-1200,-900,SOFT(p(t,6.7,8.2)))),RY(.12)))}
+  // the orbital line: draws around the box, then stands up and becomes the tunnel's first rings
+  const dr=IO(p(t,5.6,7.6)),up=EXPO(p(t,7.75,8.7)),ex=IO(p(t,7.8,9.0));
+  if(dr>0){for(let k=0;k<(t>7.9?4:1);k++){const kk=k===0?0:IO(p(t,7.85+k*.12,8.6+k*.12));if(k>0&&kk<=0)continue;const Rr=L(640,1000,ex)*(k?1:1),zOff=k?-kk*k*520:0;const pts=[];const N=90,span=k?Math.PI*2*kk:Math.PI*2*dr;
+    for(let i=0;i<=N;i++){const th=-1.2+span*i/N;const tilt=L(.2,Math.PI/2,up);const x=Rr*Math.cos(th),yy=Rr*Math.sin(th);pts.push([x,-40+yy*Math.sin(tilt)*(up>0?1:1)*(1)-0,yy*Math.cos(tilt)+bz+zOff])}
+    glowLine(pts,boxDepth,k?.8:1)}}}
+ // ======== SCENE 3 · 9-14 · the tunnel ========
+ if(t>=8.4&&t<14.2){const k=IO(p(t,8.4,9.2));const comp=IO(p(t,12.55,13.75));const bzN=-dist(t);
+  bk.fillStyle='#04070C';bk.globalAlpha=k;bk.fillRect(0,0,W,H);bk.globalAlpha=1;
+  const step=430,first=Math.floor((bzN+1600)/-step)-1;
+  for(let i=first;i<first+40;i++){const z=-i*step;if(z>bzN+1500)continue;const ahead=clamp((bzN-z)/12000);const Rr=1000*L(1,.18+.6*ahead,comp)*(1-.0*ahead);const pulse=.45+.55*Math.pow(.5+.5*Math.cos((t*2-i*.35)*Math.PI*2/2),6);
+   const wow=Math.exp(-Math.max(0,t-11.4)*3)*(t>=11.4?1:0);const pts=[];for(let j=0;j<=72;j++){const a=j/72*Math.PI*2;pts.push([Math.cos(a)*Rr,-40+Math.sin(a)*Rr,z])}
+   const pz=proj(0,-40,z);if(!pz)continue;const fade=clamp(1-(pz.d-1500)/14000)*k;const ctx=pz.d<boxDepth?tp:bk;ctx.save();ctx.globalCompositeOperation='lighter';
+   ctx.globalAlpha=fade*(.35+.65*pulse)*(1+wow*1.5);line3(pts,10,'rgba(0,120,200,.25)');line3(pts,3.2,'rgba(80,200,255,.75)');ctx.restore();
+   // light panels on the ring
+   for(let q=0;q<8;q++){const a=q/8*Math.PI*2+i*.4;const pp=proj(Math.cos(a)*Rr*.97,-40+Math.sin(a)*Rr*.97,z);if(!pp)continue;const c2=pp.d<boxDepth?tp:bk;c2.save();c2.globalCompositeOperation='lighter';c2.globalAlpha=fade*.8;c2.fillStyle='rgba(210,245,255,.9)';c2.fillRect(pp.x-6*pp.s,pp.y-2*pp.s,12*pp.s,4*pp.s);c2.restore()}}
+  // speed streaks along the walls
+  const sp=SPD(t)/7200;bk.save();bk.globalCompositeOperation='lighter';for(let q=0;q<70;q++){const a=rnd(q)*Math.PI*2,rr=L(700,980,rnd(q+3))*L(1,.3,comp);const zz=bzN-((rnd(q+5)*9000+dist(t)*1.0)%9000)+600;const len=200+sp*2400;
+   const a1=proj(Math.cos(a)*rr,-40+Math.sin(a)*rr,zz),b1=proj(Math.cos(a)*rr,-40+Math.sin(a)*rr,zz-len);if(!a1||!b1)continue;bk.globalAlpha=k*(.25+sp*.75);bk.strokeStyle='rgba(150,225,255,.8)';bk.lineWidth=1.5*a1.s;bk.beginPath();bk.moveTo(a1.x,a1.y);bk.lineTo(b1.x,b1.y);bk.stroke()}bk.restore();
+  // type inside the tunnel
+  const zW=-dist(10.15)-2300,zO=-dist(11.35)-1500;
+  if(reveal(TX.want,t,10.15,11.25)){place(TX.want,T(0,-470,zW))}
+  if(reveal(TX.wow,t,11.38,12.45,.12)){place(TX.wow,mul(T(0,-430,zO),SC(1+.04*p(t,11.4,12.4))))}
+  // portal: light converges, then opens onto the studio
+  const pt=IO(p(t,13.55,14.05));if(pt>0){const g=tp.createRadialGradient(540,880,0,540,880,1400*pt+10);g.addColorStop(0,'rgba(8,10,15,1)');g.addColorStop(.86,'rgba(8,10,15,1)');g.addColorStop(.93,'rgba(120,215,255,.9)');g.addColorStop(1,'rgba(0,168,225,0)');tp.fillStyle=g;tp.beginPath();tp.arc(540,880,1400*pt+10,0,7);tp.fill()}}
+ // ======== SCENE 4 · 14-21 · the world inside ========
+ if(t>=13.9&&t<21.6){const k=IO(p(t,13.95,14.4));floor(bk,BH/2+250,k*(1-IO(p(t,20.6,21.4))));haze(bk,k*(.6+.6*IO(p(t,15.4,16.6)))*(1-p(t,20.6,21.4)),760);dust(bk,t,k*(1-p(t,19.6,21)),40+Math.floor(40*IO(p(t,15.6,17))));
+  // the cut: a blade of light runs along the seam
+  if(t>14.35&&t<15.5){seam.style.visibility='visible';const c=IO(p(t,14.4,15.15));seam.style.width=BW*c+'px';seam.style.left=(-BW/2)+'px';seam.style.opacity=1-p(t,15.2,15.5)}
+  // volumetric light from inside
+  const vo=IO(p(t,15.5,16.6))*(1-IO(p(t,19.8,21)));if(vo>0){const c=proj(0,-BH/2-10,0);if(c){fx.save();fx.globalCompositeOperation='lighter';for(let r=0;r<14;r++){const a=-Math.PI/2+(r-6.5)*.11+Math.sin(t*.7+r)*.02;const len=(900+rnd(r)*500)*c.s;const g=fx.createLinearGradient(c.x,c.y,c.x+Math.cos(a)*len,c.y+Math.sin(a)*len);g.addColorStop(0,`rgba(150,225,255,${.22*vo})`);g.addColorStop(1,'rgba(0,168,225,0)');fx.fillStyle=g;fx.beginPath();fx.moveTo(c.x-30*c.s,c.y);fx.lineTo(c.x+Math.cos(a-.05)*len,c.y+Math.sin(a-.05)*len);fx.lineTo(c.x+Math.cos(a+.05)*len,c.y+Math.sin(a+.05)*len);fx.lineTo(c.x+30*c.s,c.y);fx.fill()}
+   const g=fx.createRadialGradient(c.x,c.y,0,c.x,c.y,300*c.s);g.addColorStop(0,`rgba(220,248,255,${.9*vo})`);g.addColorStop(1,'rgba(0,168,225,0)');fx.fillStyle=g;fx.fillRect(c.x-300*c.s,c.y-300*c.s,600*c.s,600*c.s);fx.restore()}}
+  // five products rise on their own 3D paths
+  const PT=[[16.55,[-300,-1150,-160],-.18],[16.85,[310,-560,200],.12],[17.15,[-350,-570,170],-.22],[17.45,[30,-470,-260],.06],[17.75,[300,-1210,-90],.14]];
+  PR.forEach((e,i)=>{const [t0,dst,rz0]=PT[i];if(t<t0||t>21.6)return;e.style.visibility='visible';const u=IN(p(t,t0,t0+1.35));const ar=SOFT(p(t,19.9,20.9));
+   const x=L(0,dst[0],u)+Math.sin(t*.9+i)*14,y=L(-BH/2+20,dst[1],u)+Math.sin(t*1.3+i*2)*12-ar*40,z=L(0,dst[2],u);const sc=L(.25,1,u)*(1+.05*Math.sin(t+i));
+   place(e,mul(T(x,y,z),mul(RY(Math.sin(t*.8+i)*.22),mul(RZ(rz0*u+Math.sin(t*.6+i)*.05),SC(sc)))));e.style.opacity=clamp(u*3)*(1-IO(p(t,20.85,21.5)))});
+  if(reveal(TX.world,t,18.5,20.55)){place(TX.world,T(0,-905,0))}
+  if(reveal(TX.poss,t,18.82,20.6,.06)){place(TX.poss,T(0,-795,0))}
+  // remaining orbital light curves into a smile-like stroke and travels to the final scene
+  const sw=IO(p(t,19.9,21.05));if(sw>0&&t<21.3){const pts=[];const N=60;for(let i=0;i<=N;i++){const u=i/N*sw;const a=Math.PI*(.15+.7*u);pts.push([Math.cos(a)*-700,-300+Math.sin(a)*260,250])}glowLine(pts,0,1-p(t,21.0,21.3),5)}}
+ // ======== SCENE 5 · 21-25 · signature ========
+ if(s5){const k=IO(p(t,20.9,21.6));bk.fillStyle='#080A0F';bk.globalAlpha=k;bk.fillRect(0,0,W,H);bk.globalAlpha=1;
+  // blue horizon settles near the bottom
+  const hz=L(1100,1520,IO(p(t,21.0,22.0)));const hg=bk.createRadialGradient(540,hz,0,540,hz,560);hg.addColorStop(0,`rgba(0,168,225,${.55*k})`);hg.addColorStop(1,'rgba(0,168,225,0)');bk.fillStyle=hg;bk.fillRect(0,hz-200,W,400);
+  const bw=L(300,820,IO(p(t,21.2,22.4)))+Math.sin(t*1.6)*60;bk.fillStyle=`rgba(170,230,255,${.85*k})`;bk.fillRect(540-bw/2,hz-1,bw,2);
+  const top=bk.createLinearGradient(0,0,0,700);top.addColorStop(0,`rgba(10,60,110,${.35*k})`);top.addColorStop(1,'rgba(0,0,0,0)');bk.fillStyle=top;bk.fillRect(0,0,W,700);
+  // the light arc lands as the smile
+  const sm=IO(p(t,21.25,22.15));if(sm<1){const pts=[];const N=50;const x0=L(-140,248,sm),y0=L(1240,975,sm),sx=L(1.9,1,sm);for(let i=0;i<=N;i++){const u=i/N;pts.push([x0+u*380*sx,y0+Math.sin(u*Math.PI)*52*sx*.9-u*18])}
+   fx.save();fx.globalCompositeOperation='lighter';fx.globalAlpha=1-p(t,21.95,22.2);fx.lineCap='round';[[18,'rgba(0,168,225,.25)'],[8,'rgba(0,168,225,.6)'],[3,'rgba(210,245,255,.95)']].forEach(([w,c])=>{fx.strokeStyle=c;fx.lineWidth=w;fx.beginPath();pts.forEach((q,i)=>i?fx.lineTo(q[0],q[1]):fx.moveTo(q[0],q[1]));fx.stroke()});fx.restore()}
+  $('lgS').style.opacity=IO(p(t,21.95,22.25));$('lgS').style.filter=t<22.3?`drop-shadow(0 0 ${18*(1-p(t,21.95,22.4))}px rgba(0,168,225,.9))`:'none';
+  const wm=IO(p(t,22.0,22.85));$('lgW').style.clipPath=`inset(0 ${100-wm*100}% 0 0)`;$('lgW').style.opacity=1;
+  const pm=IO(p(t,22.35,23.0));$('lgP').style.clipPath=`inset(0 ${100-pm*100}% 0 0)`;
+  const lk=1+.045*SOFT(p(t,21.9,25));$('lockup').style.transform=`scale(${lk})`;$('tag').style.transform=`scale(${1+.03*SOFT(p(t,23,25))})`;{const sw=p(t,23.55,24.55);if(sw>0&&sw<1){const x=L(60,1020,IO(sw));const g=tp.createLinearGradient(x-110,0,x+110,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(255,255,255,0)');tp.save();tp.beginPath();tp.rect(100,800,880,250);tp.clip();tp.fillStyle=g;tp.fillRect(0,0,W,H);tp.restore()}}
+  const tg=SOFT(p(t,23.0,23.55));$('tagIn').style.transform=`translateY(${(1-tg)*105}%)`;$('tagIn').style.opacity=tg;
+  $('disc').style.opacity=IO(p(t,23.7,24.3));
+  dust(bk,t,.35*k,24)}
+ grain(tp,t)};
+Promise.all(['500 60px SW','700 100px SW'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))).then(()=>{renderAt(0);window.ready=true});
+</script></body></html>
