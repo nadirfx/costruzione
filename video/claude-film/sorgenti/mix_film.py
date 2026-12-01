@@ -68,6 +68,18 @@ WIPE(22.5);A(22.55,'success_done_2',-21,.6,.01);TAP(22.68);SLAM(22.93,True,-10);
 A(23.6,'paper_card_3',-21,.2,.02)
 for i in range(6):A(23.98+i*.083,f'keyboard_desktop_{i+1}',-22,.06,.01)
 A(24.6,'click_mouse',-15,.08,.01);A(24.62,'notify_pop_1',-18,.5,.01);A(24.66,'success_triad_1',-19,.8,.01)
+
+# ---- v2: new per-word animations ----
+A(6.48,'paper_rip_1',-19,.45,.02,7000);A(6.5,'whoosh_stick_1',-22,.2,.1,4000);A(6.9,'thump_soft_1',-24,.15,.01)
+A(7.8,'thump_soft_2',-18,.15,.01)
+A(8.95,'whoosh_rope_1' if has('whoosh_rope_1') else 'whoosh_airy_3',-23,.7,.1,3500)
+for i in range(6):A(9.05+i*.05+.55,f'tap_tone_{i+1}',-25,.04,.005)
+for i in range(10):A(14.2+i*.065,f'like_pop_{i%4+1}',-21,.15,.01,pan=(i-4.5)*.08)
+for i in range(14):A(16.3+((i*7.3)%1)*.0+[0.02,.31,.12,.4,.07,.22,.36,.15,.27,.05,.44,.19,.33,.1][i],f'hover_tone_{i%6+1}',-25,.04,.004,pan=(i-7)*.07)
+for k in range(3):A(19.3+k*.25,f'like_pop_{k+1}',-23,.15,.01)
+A(21.3,'whoosh_stick_2',-20,.2,.1,4000);A(21.32,'knife_slice_1' if has('knife_slice_1') else 'paper_rip_1',-21,.3,.02,7000)
+for i in range(6):A(21.75+i*.05+.42,f'thump_soft_{i%3+1}',-25,.12,.01)
+A(22.88,'whoosh_heavy_2',-22,.25,.3,1100)
 # ---------------- render ----------------
 acc=np.zeros((N,2),np.float32)
 def counting(dur,f0,f1):
