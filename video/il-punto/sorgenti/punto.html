@@ -1,0 +1,262 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<!-- "Il punto" — 9:16 reel, 20 s, 120 BPM. Every pixel is a pure function of t inside window.seek(t). No CSS animation, no timers, no state between frames. -->
+<style>
+@font-face{font-family:G;src:url(fonts/Geist.ttf);font-weight:100 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B0B0C}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style></head><body><canvas id="c" width="2160" height="3840"></canvas>
+<script>
+const W=1080,H=1920,CX=540,CY=840,BEAT=.5,DUR=20;
+const BK='#0B0B0C',WH='#F2F0EB',OR='#FF5A1F',GR='#8C8B88',LG='#D9D7D1';
+const c=document.getElementById('c'),x=c.getContext('2d');const DPR=c.width/W;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp((t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;
+// exponential easings + critically damped spring (no overshoot anywhere: bouncy easing is banned)
+const eOut=t=>{t=clamp(t);return t>=1?1:1-Math.pow(2,-10*t)},eIn=t=>{t=clamp(t);return t<=0?0:Math.pow(2,10*(t-1))};
+const eIO=t=>{t=clamp(t);return t<=0?0:t>=1?1:t<.5?Math.pow(2,20*t-10)/2:(2-Math.pow(2,-20*t+10))/2};
+const spr=(t,w=16)=>t<=0?0:1-(1+w*t)*Math.exp(-w*t);
+const bump=t=>{t=clamp(t);return Math.sin(t*Math.PI)};
+const FONT=(w,s)=>`${w} ${s}px G`;
+function bg(col){x.fillStyle=col;x.fillRect(-20,-20,W+40,H+40)}
+// ---------- type ----------
+// letters positioned with real kerning (prefix measurement) plus tracking
+function word(txt,size,cx,base,weight=800,track=-.04,col=WH){x.font=FONT(weight,size);const tr=size*track;const n=txt.length;
+ const pre=i=>x.measureText(txt.slice(0,i)).width+tr*i;const tot=pre(n)-tr;const lx=cx-tot/2;
+ return [...txt].map((ch,i)=>({ch,x:lx+pre(i),w:x.measureText(ch).width,size,base,weight,col,i}))}
+function wwidth(txt,size,weight=800,track=-.04){x.font=FONT(weight,size);return x.measureText(txt).width+size*track*(txt.length-1)}
+function fitSize(lines,maxW,weight=800,track=-.04,maxS=400){let m=0;for(const l of lines)m=Math.max(m,wwidth(l,100,weight,track));return Math.min(maxS,Math.floor(100*maxW/m))}
+// block of centred lines; colour words by name
+function block(lines,size,cy,weight=800,track=-.04,lh=1.04,colOf=null,col=WH){const n=lines.length,out=[];const cap=size*.72;
+ const top=cy-((n-1)*size*lh+cap)/2;lines.forEach((ln,j)=>{const base=top+cap+j*size*lh;const ls=word(ln,size,CX,base,weight,track,col);
+  if(colOf)ls.forEach(l=>{const c2=colOf(ln,l.i);if(c2)l.col=c2});ls.forEach(l=>l.line=j);out.push(...ls)});return out}
+const inWord=(ln,i,w)=>{const k=ln.indexOf(w);return k>=0&&i>=k&&i<k+w.length};
+function glyph(l,col,dx=0,dy=0,sx=1,sy=1,size){x.save();x.translate(l.x+l.w/2+dx,l.base+dy);x.scale(sx,sy);x.font=FONT(l.weight,size||l.size);x.fillStyle=col||l.col;x.textAlign='center';x.fillText(l.ch,0,0);x.restore()}
+// masked per-letter rise (in from below, decelerating; out upward, accelerating). Motion smear follows velocity.
+function rise(ls,t,tin,tout,st=.014,dur=.32,dout=.2,col){ls.forEach((l,k)=>{const a=p(t,tin+k*st,tin+k*st+dur),b=p(t,tout+k*st*.6,tout+k*st*.6+dout);if(a<=0||b>=1)return;
+  const hh=l.size*1.25;const off=u=>(1-eOut(u))*hh;const offo=v=>-eIn(v)*hh;const dy=off(a)+offo(b);
+  const dt=1/120;const dy2=off(p(t-dt,tin+k*st,tin+k*st+dur))+offo(p(t-dt,tout+k*st*.6,tout+k*st*.6+dout));const v=dy-dy2;
+  x.save();x.beginPath();x.rect(l.x-l.size*.1,l.base-l.size*.98,l.w+l.size*.2,l.size*1.26);x.clip();
+  if(Math.abs(v)>1.5){const n=5;for(let j=n-1;j>0;j--){x.globalAlpha=.16;glyph(l,col,0,dy-v*j/n*1.6)}x.globalAlpha=1}
+  glyph(l,col,0,dy);x.restore()})}
+const lastRight=ls=>{const l=ls[ls.length-1];return l.x+l.w};
+function dot(px,py,r,col=OR){if(r<=.2)return;x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+function underline(x0,x1,y,th,u,v,col=OR){if(u<=0||v>=1)return;const a=L(x0,x1,eIn(v)),b=L(x0,x1,eOut(u));if(b-a<.5)return;x.fillStyle=col;x.fillRect(a,y,b-a,th)}
+// ---------- shapes (radial morph, same sample count) ----------
+const NS=240;
+function shapeR(kind,th,S){const cs=Math.cos(th),sn=Math.sin(th);
+ if(kind==='circle')return S;
+ if(kind==='square')return S*.88/Math.max(Math.abs(cs),Math.abs(sn));
+ if(kind==='diamond')return S*1.2/(Math.abs(cs)+Math.abs(sn));
+ if(kind==='tri'){let best=1e9;const R=S*1.3;for(let k=0;k<3;k++){const a1=-Math.PI/2+k*2*Math.PI/3,a2=a1+2*Math.PI/3;const p1=[Math.cos(a1)*R,Math.sin(a1)*R+S*.2],p2=[Math.cos(a2)*R,Math.sin(a2)*R+S*.2];
+  const ex=p2[0]-p1[0],ey=p2[1]-p1[1];const den=cs*ey-sn*ex;if(Math.abs(den)<1e-9)continue;const tt=(p1[0]*ey-p1[1]*ex)/den,u=(p1[0]*sn-p1[1]*cs)/den;if(tt>0&&u>=-1e-6&&u<=1+1e-6)best=Math.min(best,tt)}return best}
+ return S}
+function morphPath(k0,k1,u,S,rot,cx=CX,cy=CY){x.beginPath();for(let i=0;i<=NS;i++){const th=i/NS*Math.PI*2;const r=L(shapeR(k0,th,S),shapeR(k1,th,S),u);const a=th+rot;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath()}
+const MORPH=[['circle','square',4.5],['square','tri',5.0],['tri','diamond',5.5],['diamond','square',5.75]];
+function morphAt(t){let k=['circle','circle'],u=0;for(const s of MORPH)if(t>=s[2]){k=[s[0],s[1]];u=eIO(p(t,s[2],s[2]+(s[2]===5.75?.25:.36)))}return [k,u]}
+// ---------- 3D ----------
+const DIST=2400;
+function rot(v,rx,ry){let [X,Y,Z]=v;let cs=Math.cos(ry),sn=Math.sin(ry);[X,Z]=[X*cs+Z*sn,-X*sn+Z*cs];cs=Math.cos(rx);sn=Math.sin(rx);[Y,Z]=[Y*cs-Z*sn,Y*sn+Z*cs];return [X,Y,Z]}
+const pj=v=>{const k=DIST/(DIST-v[2]);return [CX+v[0]*k,CY+v[1]*k]};
+function cuboid(cx,by,w,h,d,rx,ry,cols){const hw=w/2,hd=d/2;const C=[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,-1,-1],[-1,-1,-1]];
+ const V=C.map(q=>rot([cx+q[0]*hw,by-(q[1]<0?h:0),q[2]*hd],rx,ry));
+ const F=[[[0,1,5,4],[0,0,1],cols.front],[[3,2,6,7],[0,0,-1],cols.front],[[1,2,6,5],[1,0,0],cols.side],[[0,3,7,4],[-1,0,0],cols.side],[[4,5,6,7],[0,-1,0],cols.top],[[0,1,2,3],[0,1,0],cols.side]];
+ F.forEach(f=>{const n=rot(f[1],rx,ry);const P=f[0].map(i=>V[i]);const ce=P.reduce((a,b)=>[a[0]+b[0]/4,a[1]+b[1]/4,a[2]+b[2]/4],[0,0,0]);
+  const toCam=[-ce[0],-ce[1],DIST-ce[2]];if(n[0]*toCam[0]+n[1]*toCam[1]+n[2]*toCam[2]<=0)return;
+  const Q=P.map(pj);x.fillStyle=f[2];x.beginPath();Q.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill()})}
+const DATA=[.55,.85,.4,1.0,.7];const BAR_W=120,GAP=150,BASE=1140;
+const barH=i=>140+DATA[i]*440;
+// ---------- HUD: the constant viewfinder frame ----------
+const SCN=[[0,'01','Punto'],[2,'02','Testo'],[4,'03','Forma'],[6,'04','Spazio'],[8,'05','Dati'],[10,'06','Interfaccia'],[12,'07','Tempo'],[14,'08','Prompt'],[16,'09','Motion'],[18.5,'10','Loop']];
+function hud(t,col){const x0=64,x1=W-64,y0=150,y1=1560,k=26;x.strokeStyle=col;x.lineWidth=2;x.globalAlpha=.9;
+ [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([a,b,sx,sy])=>{x.beginPath();x.moveTo(a,b+sy*k);x.lineTo(a,b);x.lineTo(a+sx*k,b);x.stroke()});
+ x.font=FONT(600,19);x.fillStyle=col;x.textAlign='left';x.fillText('NADIRDESIGN.AI',x0,y0-22);x.globalAlpha=.55;x.fillText('  —  MOTION REEL',x0+wwidth('NADIRDESIGN.AI',19,600,0)+4,y0-22);x.globalAlpha=.9;
+ let s=SCN[0];for(const q of SCN)if(t>=q[0])s=q;x.textAlign='right';x.fillText(`${s[1]} · ${s[2].toUpperCase()}`,x1,y0-22);
+ const fr=Math.floor(clamp(t,0,DUR-1e-6)*60);const tc=`00:00:${String(Math.floor(fr/60)).padStart(2,'0')}:${String(fr%60).padStart(2,'0')}`;x.textAlign='left';x.fillText(tc,x0,y1+40);
+ x.globalAlpha=.55;x.fillText('120 BPM',x0+168,y1+40);x.globalAlpha=.9;const bi=Math.floor(clamp(t,0,DUR-1e-6)/BEAT)%4;for(let i=0;i<4;i++){x.globalAlpha=i===bi?.95:.25;x.fillRect(x0+270+i*18,y1+27,10,10)}x.globalAlpha=.9;
+ x.textAlign='right';x.globalAlpha=.55;x.fillText('60 FPS · 9:16',x1,y1+40);
+ x.globalAlpha=.25;x.fillRect(x0,y1+62,x1-x0,2);x.globalAlpha=.9;x.fillRect(x0,y1+62,(x1-x0)*clamp(t/DUR),2);x.globalAlpha=1}
+// ---------- recurring layouts ----------
+let LAY=null;
+function lay(){if(LAY)return LAY;const o={};
+ o.hookS=fitSize(['Questo video','non l’ha animato','nessuno'],740,700,-.035,140);
+ o.hook=block(['Questo video','non l’ha animato','nessuno'],o.hookS,CY,700,-.035,1.06);
+ o.promptS=fitSize(['Solo un prompt','a Claude'],740,700,-.035,150);
+ o.prompt=block(['Solo un prompt','a Claude'],o.promptS,CY,700,-.035,1.06,(ln,i)=>inWord(ln,i,'Claude')?OR:null);
+ o.zS=fitSize(['Zero','After Effects'],740,800,-.045,190);
+ o.z1=block(['Zero','After Effects'],o.zS,CY,800,-.045,1.02,null,BK);
+ o.z2=block(['Zero','template'],o.zS,CY,800,-.045,1.02,null,BK);
+ o.z3=block(['Solo','codice'],o.zS*1.1,CY,800,-.045,1.02,null,WH);
+ o.wS=fitSize(['Spazio'],740,800,-.05,280);
+ o.fS=fitSize(['Tutto da','un prompt','a Claude'],740,800,-.045,170);
+ o.fin=block(['Tutto da','un prompt','a Claude'],o.fS,CY,800,-.045,1.04,(ln,i)=>inWord(ln,i,'Claude')?OR:null,BK);
+ o.ctaS=fitSize(['MOTION'],740,800,-.04,260);
+ o.cta1=word('Commenta',o.ctaS*.42,CX,CY-o.ctaS*.62,700,-.03,WH);
+ o.cta2=word('MOTION',o.ctaS,CX,CY+o.ctaS*.36,800,-.04,WH);
+ o.cta3=word('e ti mando il prompt',o.ctaS*.2,CX,CY+o.ctaS*.36+o.ctaS*.42,500,-.01,WH);
+ o.endS=fitSize(['nadirdesign.ai'],700,800,-.04,170);
+ o.end=word('nadirdesign.ai',o.endS,CX,CY+o.endS*.36,800,-.04,WH);
+ return LAY=o}
+// period dot attached to the end of a line
+function periodOf(ls,size,line){const l2=line==null?ls:ls.filter(l=>l.line===line);const r=size*.085;return [lastRight(l2)+size*.035+r,l2[0].base-r,r]}
+// ---------- the film ----------
+window.seek=function(t){x.setTransform(DPR,0,0,DPR,0,0);x.globalAlpha=1;x.filter='none';x.textBaseline='alphabetic';const o=lay();let hc=WH;
+ // ===== 0–2 · HOOK (and its mirror 19.4–20 so the last frame equals the first) =====
+ if(t<2.0||t>=19.4){bg(BK);hc=WH;
+  if(t<2.0){
+   const push=1+.03*eOut(p(t,0,1.2));x.save();x.translate(CX,CY);x.scale(push,push);x.translate(-CX,-CY);
+   rise(o.hook,t,-9,.66,.003,.3,.16);
+   const nl=o.hook.filter(l=>l.line===2);underline(nl[0].x,lastRight(nl),nl[0].base+o.hookS*.16,9,p(t,.5,.66),p(t,.66,.8));
+   x.restore();
+   if(t<1.5)rise(o.prompt,t,.84,99,.01,.28,.26);
+   // the dot: hook period -> prompt period -> centre
+   let [hx,hy,hr]=periodOf(o.hook,o.hookS,2);hx=CX+(hx-CX)*push;hy=CY+(hy-CY)*push;const [px,py,pr]=periodOf(o.prompt,o.promptS,1);
+   const m1=eIO(p(t,.8,1.12)),m2=eIO(p(t,1.66,1.98));let dx=L(L(hx,px,m1),CX,m2),dy=L(L(hy,py,m1),CY,m2),dr=L(L(hr,pr,m1),16,m2);
+   dr*=1+.35*bump(p(t,1.5,1.7))*(1-m2);
+   // letters of the prompt get sucked into the dot (1.5–1.8)
+   const col=Math.pow(p(t,1.5,1.76),2.6);if(t>=1.5&&col<1){o.prompt.forEach(l=>{const cx0=l.x+l.w/2,toX=(px-cx0)*col,toY=(py-(l.base-l.size*.36))*col;x.save();x.translate(cx0+toX,l.base-l.size*.36+toY);x.scale(1-col,1-col);x.translate(-cx0,-(l.base-l.size*.36));glyph(l);x.restore()})}
+   if(t>=1.5){/* rise() above stopped drawing them at tout=1.5 */}
+   dot(dx,dy,dr);
+  }else{
+   // 19.4–20: hook re-forms out of the dot, landing exactly on frame 0
+   rise(o.hook,t,19.46,99,.009,.3,.2);
+   const [hx,hy,hr]=periodOf(o.hook,o.hookS,2);const u=eIO(p(t,19.4,19.7));dot(L(CX,hx,u),L(CY+o.endS*.36-o.endS*.085,hy,u),L(o.endS*.085,hr,u));
+  }}
+ // ===== 2–4 · KINETIC TYPE =====
+ else if(t<4.0){
+  if(t<2.5){bg(BK);hc=WH;const u=eOut(p(t,2.0,2.22));const half=L(16,W*.6,u),th=L(32,10,u);
+   const v=eIO(p(t,2.22,2.5));// line opens into a white field
+   if(v>0){x.fillStyle=WH;const hh=L(th,H+40,v);x.fillRect(0,CY-hh/2,W,hh)}
+   x.fillStyle=OR;x.beginPath();x.roundRect(CX-half,CY-th/2*(1-v),half*2,Math.max(1,th*(1-v)),th/2);x.fill();
+   if(t>=2.44)rise(o.z1,t,2.44,99,.01,.3,.2);
+  }else{
+   const wipe=eIO(p(t,3.42,3.68));bg(WH);hc=wipe>.5?WH:BK;if(wipe>0){x.fillStyle=BK;x.fillRect(0,H*(1-wipe),W,H*wipe+2)}
+   const zero=o.z1.filter(l=>l.line===0),ae=o.z1.filter(l=>l.line===1),tp=o.z2.filter(l=>l.line===1);
+   rise(zero,t,2.44,3.42,.01,.3,.18);rise(ae,t,2.44+.04,3.0,.01,.3,.16);rise(tp,t,3.04,3.42,.012,.3,.16);
+   const so=o.z3.filter(l=>l.line===0),co=o.z3.filter(l=>l.line===1);
+   rise(so,t,3.52,99,.012,.3,.2,WH);
+   // "codice": the o becomes the ring, the other letters fly out sideways
+   const zo=eIO(p(t,3.76,4.0));const oL=co.find(l=>l.ch==='o');
+   if(t<3.76)rise(co,t,3.56,99,.012,.3,.2,WH);
+   else{co.forEach(l=>{if(l===oL)return;const side=(l.x+l.w/2<oL.x+oL.w/2)?-1:1;const f=eIn(p(t,3.76,3.98));const dx=f*1100*side;const v=(f-eIn(p(t-1/120,3.76,3.98)))*1100*side;
+     x.globalAlpha=1;for(let j=4;j>0;j--){x.globalAlpha=.15;glyph(l,WH,dx-v*j*.5)}x.globalAlpha=1;glyph(l,WH,dx)});
+    so.forEach(l=>{const f=eIn(p(t,3.76,3.96));glyph(l,WH,0,-f*900)})}
+   const [qx,qy,qr]=periodOf(o.z3,o.zS*1.1,1);
+   if(t>=3.62&&t<3.76)dot(qx,qy,qr*eOut(p(t,3.62,3.72)));
+   if(t>=3.76){const ocx=oL.x+oL.w/2,ocy=oL.base-oL.size*.27;x.font=FONT(800,oL.size);const ow=oL.w*.5,oh=oL.size*.27,thick=oL.size*.11;
+    const R=L(ow,300,zo),Ry=L(oh,300,zo),T=L(thick,62,zo);x.fillStyle=WH;x.beginPath();x.ellipse(L(ocx,CX,zo),L(ocy,CY,zo),R,Ry,0,0,7);x.ellipse(L(ocx,CX,zo),L(ocy,CY,zo),R-T,Ry-T,0,0,7,true);x.fill('evenodd');
+    // the dot travels to the top of the ring and starts orbiting
+    dot(L(qx,CX,zo),L(qy,CY-360,zo),L(qr,15,zo))}
+  }}
+ // ===== 4–6 · SHAPE MORPHING =====
+ else if(t<6.0){bg(BK);hc=WH;
+  const [k,u]=morphAt(t);const rot0=eIO(p(t,5.0,5.36))*Math.PI*2/3*0+eIO(p(t,4.5,4.86))*Math.PI/2;
+  // follow-through echo: a thin outline that lags behind by 70 ms
+  const [k2,u2]=morphAt(t-.07);const rot2=eIO(p(t-.07,4.5,4.86))*Math.PI/2;x.strokeStyle=GR;x.lineWidth=3;morphPath(k2[0],k2[1],u2,300,rot2);x.stroke();
+  morphPath(k[0],k[1],u,300,rot0);x.fillStyle=WH;x.fill();
+  // the ring fills on the downbeat (4.0–4.2)
+  const fill=eOut(p(t,4.0,4.22));if(fill<1){x.fillStyle=BK;x.beginPath();x.arc(CX,CY,238*(1-fill),0,7);x.fill()}
+  // tick ring: 24 marks, steps a notch on every beat
+  const bi=Math.floor((t-4)/BEAT),bu=eOut(p(t,4+bi*BEAT,4+bi*BEAT+.3));const ang=(bi+bu)*Math.PI/12;
+  x.strokeStyle=WH;x.lineWidth=3;for(let i=0;i<24;i++){const a=ang+i*Math.PI/12;const r0=i%6===0?452:462;x.globalAlpha=i%6===0?.9:.4;x.beginPath();x.moveTo(CX+Math.cos(a)*r0,CY+Math.sin(a)*r0);x.lineTo(CX+Math.cos(a)*480,CY+Math.sin(a)*480);x.stroke()}x.globalAlpha=1;
+  x.font=FONT(600,20);x.fillStyle=WH;x.globalAlpha=.6;x.textAlign='center';x.fillText(['CERCHIO','QUADRATO','TRIANGOLO','ROMBO','QUADRATO'][[4,4.5,5,5.5,5.75].filter(q=>t>=q).length-1],CX,CY+560);x.globalAlpha=1;
+  // the orange dot orbits, one station per beat, then dives into the square at 5.75
+  const st=b=>-Math.PI/2+b*Math.PI*.42;const da=L(st(Math.max(0,bi-1)),st(bi),bi===0?1:eIO(p(t,4+bi*BEAT,4+bi*BEAT+.32)));const dive=eIn(p(t,5.75,5.98));
+  dot(L(CX+Math.cos(da)*370,CX,dive),L(CY+Math.sin(da)*370,CY,dive),15*(1-dive))}
+ // ===== 6–8 · 2D → 3D =====
+ else if(t<8.0){bg(BK);hc=WH;const cols={front:WH,side:GR,top:LG};
+  const tilt=eIO(p(t,6.0,6.42)),spin=eIO(p(t,6.5,6.92));let rx=L(0,-.48,tilt),ry=L(0,.62,tilt)+spin*Math.PI/2;
+  if(t<7.0){const S=528,dep=L(0,S,eOut(p(t,6.0,6.36)));cuboid(0,S/2,S,S,Math.max(1,dep),rx,ry,cols)}
+  else{const sp=eIO(p(t,7.0,7.4)),up=eIO(p(t,7.5,7.88)),fr=eIO(p(t,7.6,8.0));rx=L(-.48,0,fr);ry=L(.62+Math.PI/2,Math.PI,fr);
+   const S=L(528,BAR_W,sp),dep=L(528,BAR_W,sp)*(1-fr)+1*fr;const by=L(264,BASE-CY,sp);
+   const items=[0,1,2,3,4].map(i=>{const cx=L(0,(i-2)*GAP,sp);return {i,cx,z:rot([cx,0,0],rx,ry)[2]}}).sort((a,b)=>a.z-b.z);
+   items.forEach(({i,cx})=>{const h=L(S,barH(i),up);cuboid(cx,by,S,h,dep,rx,ry,cols)})}}
+ // ===== 8–10 · DATA =====
+ else if(t<10.0){bg(BK);hc=WH;
+  const so=eIO(p(t,8.5,8.86));const order=[0,1,2,3,4].sort((a,b)=>DATA[a]-DATA[b]);
+  const bx=i=>CX+L(-(i-2)*GAP,(order.indexOf(i)-2)*GAP,so);// mirrored after the 180° turn, then sorted
+  const shrink=eIO(p(t,9.0,9.32)),str=eIO(p(t,9.68,10.0));
+  const bl=eOut(p(t,8.0,8.3)),blx=eIn(p(t,9.62,9.85));x.fillStyle=WH;if(blx<1)x.fillRect(L(CX,150,bl),BASE,L(0,780,bl)*(1-blx),3);
+  const pts=[];[0,1,2,3,4].forEach(i=>{const h=barH(i),top=BASE-h;const bh=L(h,18,shrink);const X=bx(i);if(str<1){x.fillStyle=WH;x.globalAlpha=1;x.fillRect(X-BAR_W/2*(1-shrink*.85),top,BAR_W*(1-shrink*.85),bh*(1-eIn(p(t,9.62,9.8))))}pts.push([X,top+9])});
+  pts.sort((a,b)=>a[0]-b[0]);
+  // the line chart straightens into the top edge of the card that comes next
+  const cy0=CY-280;const P=pts.map((q,i)=>[L(q[0],170+i*185,str),L(q[1],cy0,str)]);
+  const ln=eOut(p(t,9.02,9.42));if(ln>0){x.strokeStyle=WH;x.lineWidth=6;x.lineJoin='round';x.lineCap='round';x.beginPath();const lim=ln*(P.length-1);
+   for(let i=0;i<=Math.floor(lim)&&i<P.length;i++)x[i?'lineTo':'moveTo'](P[i][0],P[i][1]);const fi=Math.floor(lim);if(fi<P.length-1){const f=lim-fi;x.lineTo(L(P[fi][0],P[fi+1][0],f),L(P[fi][1],P[fi+1][1],f))}x.stroke()}
+  // counter: frames actually rendered for this reel (20 s x 60 fps)
+  const cu=eOut(p(t,8.0,9.5));const n=Math.round(1200*cu);const txt=n>=1000?Math.floor(n/1000)+'.'+String(n%1000).padStart(3,'0'):String(n);
+  const cx_=eIn(p(t,9.66,9.86));x.save();x.beginPath();x.rect(0,180,W,380);x.clip();
+  const cin=eOut(p(t,8.0,8.25));x.font=FONT(800,200);x.fillStyle=WH;x.textAlign='center';x.fillText(txt,CX,450+(1-cin)*260-cx_*300);
+  x.font=FONT(600,34);x.globalAlpha=.6;x.fillText(t<9.5?'frame':'frame, uno per uno',CX,512+(1-cin)*260-cx_*300+(t>=9.5?(1-eOut(p(t,9.5,9.7)))*40:0));x.globalAlpha=1;x.restore();
+  // the dot rides the last point of the line, then the start of the card edge
+  if(t>=9.3){const q=P[P.length-1];const a=eOut(p(t,9.3,9.45));dot(str>0?L(q[0],170,str):q[0],q[1],15*a)}}
+ // ===== 10–12 · UI =====
+ else if(t<12.0){bg(BK);hc=WH;const x0=170,cw=740,y0=CY-280,ch=560;
+  const brd=eOut(p(t,10.0,10.3)),fillU=eOut(p(t,10.12,10.36)),grow=eIO(p(t,11.74,12.0));
+  // the lime-free, all-white border is drawn by the dot travelling around the card
+  const per=(cw+ch)*2;const pos=s=>{s=((s%per)+per)%per;if(s<cw)return [x0+s,y0];s-=cw;if(s<ch)return [x0+cw,y0+s];s-=ch;if(s<cw)return [x0+cw-s,y0+ch];s-=cw;return [x0,y0+ch-s]};
+  if(fillU<1){x.strokeStyle=WH;x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(x0,y0);const N=60;const bl=L(cw,per,brd);for(let i=1;i<=N;i++){const q=pos(bl*i/N);x.lineTo(q[0],q[1])}x.stroke()}
+  if(fillU>0){x.save();x.beginPath();x.roundRect(x0,y0,cw,ch*fillU,24);x.clip();x.fillStyle=WH;x.beginPath();x.roundRect(x0,y0,cw,ch,24);x.fill();x.restore()}
+  if(t>10.14){const u=eOut(p(t,10.14,10.42));x.save();x.beginPath();x.rect(x0,y0,cw,ch);x.clip();x.textAlign='left';x.font=FONT(800,64);x.fillStyle=BK;x.fillText('Render',x0+56,y0+112+(1-u)*60);
+   x.font=FONT(500,28);const sub2=' Code  ·  20 s  ·  60 fps';x.fillStyle=OR;x.fillText('Claude',x0+58,y0+160+(1-u)*60);x.fillStyle=GR;x.fillText(sub2,x0+58+x.measureText('Claude').width,y0+160+(1-u)*60);x.restore()}
+  const rowY=[y0+262,y0+362,y0+462];const row=(lab,yy,t0)=>{const u=eOut(p(t,t0,t0+.28));x.save();x.beginPath();x.rect(x0,yy-50,cw,80);x.clip();x.font=FONT(600,34);x.fillStyle=BK;x.textAlign='left';x.fillText(lab,x0+56,yy+12+(1-u)*60);x.restore();return u};
+  let knob=null;
+  if(t>10.38){const u=row('Motion blur',rowY[0],10.38);const on=eIO(p(t,10.5,10.7));const tx=x0+cw-56-120;x.fillStyle=on>.5?BK:LG;x.globalAlpha=u;x.beginPath();x.roundRect(tx,rowY[0]-28,120,56,28);x.fill();x.globalAlpha=1;knob=[tx+28+on*64,rowY[0],20]}
+  if(t>10.88){const u=row('Qualità',rowY[1],10.88);const sv=eIO(p(t,11.0,11.38));const sx0=x0+300,sw=cw-300-56;x.globalAlpha=u;x.fillStyle=LG;x.fillRect(sx0,rowY[1]-3,sw,6);x.fillStyle=BK;x.fillRect(sx0,rowY[1]-3,sw*sv,6);x.beginPath();x.arc(sx0+sw*sv,rowY[1],18,0,7);x.fill();
+   x.font=FONT(700,26);x.textAlign='right';x.fillText(Math.round(sv*100),x0+cw-56,rowY[1]-30);x.globalAlpha=1}
+  if(t>11.38){const u=row('Export',rowY[2],11.38);const pv=eIO(p(t,11.5,11.74));const ex0=x0+300,ew=cw-300-56;x.globalAlpha=u;x.fillStyle=LG;x.beginPath();x.roundRect(ex0,rowY[2]-14,ew,28,14);x.fill();x.globalAlpha=1;
+   const gx=L(ex0,-10,grow),gy=L(rowY[2]-14,-10,grow),gw=L(Math.max(28,ew*pv),W+20,grow),gh=L(28,H+20,grow);x.fillStyle=BK;x.beginPath();x.roundRect(gx,gy,gw,gh,L(14,0,grow));x.fill();
+   x.font=FONT(700,26);x.fillStyle=BK;x.textAlign='right';x.globalAlpha=1-grow;x.fillText(Math.round(pv*100)+'%',x0+cw-56,rowY[2]-30);x.globalAlpha=1}
+  // dot: draws the border, then becomes the toggle knob
+  let d;if(t<10.3)d=[...pos(L(cw,per,brd)),15];else{const k2=knob||[x0+cw-56-92,rowY[0],20];const u=eIO(p(t,10.3,10.42));const s=pos(per);d=[L(s[0],k2[0],u),L(s[1],k2[1],u),L(15,k2[2],u)]}
+  if(grow<.6)dot(d[0],d[1],d[2]*(1-p(t,11.74,11.9)))}
+ // ===== 12–14 · STRONGEST: zoom through the counter of every "o", one world per beat =====
+ else if(t<14.0){const WL=[[12.0,'Testo',BK,WH],[12.5,'Forma',WH,BK],[13.0,'Spazio',BK,WH],[13.5,'Tempo',WH,BK]];
+  let wi=0;for(let i=0;i<4;i++)if(t>=WL[i][0])wi=i;const [t0,wd,bc,fc]=WL[wi];bg(bc);hc=fc;
+  const S=o.wS;const mk=i=>{const w2=WL[i];const ls=word(w2[1],S,CX,CY+S*.36,800,-.05,w2[3]);const oL=[...ls].reverse().find(l=>l.ch==='o');x.font=FONT(800,S);const m=x.measureText('o');
+   return {ls,pcx:oL.x+oL.w/2,pcy:oL.base-(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2,pr:Math.max(4,(m.actualBoundingBoxRight+m.actualBoundingBoxLeft)/2-S*.118)}};
+  const cur=mk(wi);
+  const drawWord=(wo,col,entry)=>wo.ls.forEach((l,i)=>{if(entry){const u=eOut(p(t,12.0+i*.028,12.2+i*.028));if(t<12.0+i*.028)return;const s=L(1.28,1,u);glyph(l,col,0,0,s,s)}else glyph(l,col)});
+  if(wi<3){const nx=mk(wi+1);const Z=2400/nx.pr*0+2600/cur.pr;const zu=p(t,t0+.22,t0+.5);const zs=Math.exp(eIn(zu)*Math.log(Z));
+   const zs2=Math.exp(eIn(p(t-1/120,t0+.22,t0+.5))*Math.log(Z));const spd=(zs-zs2)/zs;// relative speed
+   x.save();x.translate(cur.pcx,cur.pcy);x.scale(zs,zs);x.translate(-cur.pcx,-cur.pcy);if(spd>.02)x.filter=`blur(${Math.min(10,spd*40)/zs}px)`;
+   drawWord(cur,fc,wi===0);x.filter='none';
+   const pu=eOut(p(t,t0+.06,t0+.2));x.fillStyle=WL[wi+1][2];x.beginPath();x.arc(cur.pcx,cur.pcy,cur.pr*pu,0,7);x.fill();x.restore();
+   // the next world lives inside the portal, already in place, and lands at scale 1 when the zoom ends
+   if(pu>0){x.save();x.beginPath();x.arc(cur.pcx,cur.pcy,cur.pr*pu*zs,0,7);x.clip();const k=zs/Z;x.translate(cur.pcx,cur.pcy);x.scale(k,k);x.translate(-cur.pcx,-cur.pcy);
+    x.translate(cur.pcx-nx.pcx,cur.pcy-nx.pcy);// keep the next word's portal on this portal
+    const relax=eIO(p(t,t0+.36,t0+.5));x.translate((nx.pcx-cur.pcx)*relax,(nx.pcy-cur.pcy)*relax);
+    drawWord(nx,WL[wi+1][3],false);x.restore()}}
+  else drawWord(cur,fc,false)}
+ // ===== 14–16 · THE CLAIM =====
+ else if(t<15.86){bg(WH);hc=BK;const S=o.wS;const tw=word('Tempo',S,CX,CY+S*.36,800,-.05,BK);const T0=tw[0],T1=o.fin[0];
+  const push=1+.035*eOut(p(t,14.3,16.0));x.save();x.translate(CX,CY);x.scale(push,push);x.translate(-CX,-CY);
+  rise(tw.slice(1),t,-9,14.0,.0,.3,.17,BK);
+  const m=eIO(p(t,14.0,14.32));const ex=eIn(p(t,15.6,15.78));
+  if(ex<1){x.save();const tx=L(T0.x+T0.w/2,T1.x+T1.w/2,m),ty=L(T0.base,T1.base,m),sz=L(T0.size,T1.size,m);x.font=FONT(800,sz);x.fillStyle=BK;x.textAlign='center';x.fillText('T',tx,ty-ex*sz*1.2);x.restore()}
+  const l0=o.fin.filter(l=>l.line===0).slice(1),l1=o.fin.filter(l=>l.line===1),l2=o.fin.filter(l=>l.line===2);
+  rise(l0,t,14.12,15.6,.012,.3,.14);rise(l1,t,14.28,15.62,.012,.3,.14);rise(l2,t,14.48,15.64,.014,.3,.14);
+  const cl=l2.filter(l=>inWord('a Claude',l.i,'Claude'));underline(cl[0].x,lastRight(cl),cl[0].base+o.fS*.15,9,p(t,15.0,15.22),p(t,15.58,15.7));
+  const [qx,qy,qr]=periodOf(o.fin,o.fS,2);x.restore();
+  const pq=[CX+(qx-CX)*push,CY+(qy-CY)*push];dot(pq[0],pq[1]-ex*300,qr*eOut(p(t,14.7,14.85))*(1+.4*bump(p(t,15.5,15.72))))}
+ // ===== 16–18.5 · CALL TO ACTION =====
+ else if(t<18.44){const wipe=eIO(p(t,15.86,16.1));bg(WH);if(wipe>0){x.fillStyle=BK;x.fillRect(0,H*(1-wipe),W,H*wipe+2)}hc=wipe>.5?WH:BK;
+  const push=1+.09*p(t,16.3,18.44);x.save();x.translate(CX,CY);x.scale(push,push);x.translate(-CX,-CY);
+  rise(o.cta1,t,16.0,18.18,.012,.3,.14);
+  o.cta2.forEach((l,i)=>{const u=eOut(p(t,16.5+i*.03,16.72+i*.03));const ex=eIn(p(t,18.26+i*.01,18.38+i*.01));if(t<16.5+i*.03||ex>=1)return;const s=L(1.3,1,u);const rr=eIO(p(t,17.2+i*.045,17.2+i*.045+.34));
+   if(rr>0&&rr<1){const hh=l.size*1.05;x.save();x.beginPath();x.rect(l.x-l.size*.1,l.base-l.size*.745,l.w+l.size*.2,l.size*.765);x.clip();glyph(l,WH,0,-rr*hh);glyph(l,WH,0,(1-rr)*hh);x.restore()}
+   else glyph(l,WH,0,-ex*l.size*1.3,s,s)});
+  rise(o.cta3,t,17.0,18.18,.006,.3,.14);
+  const mo=o.cta2;underline(mo[0].x,lastRight(mo),mo[0].base+o.ctaS*.1,8,p(t,17.5,17.72),p(t,18.22,18.36),WH);
+  x.restore();const [qx,qy,qr]=periodOf(o.cta2,o.ctaS);const e2=eOut(p(t,16.66,16.86));
+  // the dot leaves the claim, and lands as the full stop after MOTION
+  dot(L(CX,CX+(qx-CX)*push,e2),L(CY-200,CY+(qy-CY)*push,e2),qr*e2*(1+.45*bump(p(t,18.0,18.22)))*(1-eIn(p(t,18.4,18.5))))}
+ // ===== 18.5–19.4 · END TITLE, then everything collapses back into the dot =====
+ else{bg(BK);hc=WH;const ls=o.end;const dI=ls.findIndex(l=>l.ch==='.');const dl=ls[dI];const r=o.endS*.085;const dcx=dl.x+dl.w/2,dcy=dl.base-r;
+  const col=Math.pow(p(t,19.0,19.28),2.6);
+  ls.forEach((l,k)=>{if(k===dI)return;const u=eOut(p(t,18.44+k*.01,18.7+k*.01));if(t<18.44+k*.01)return;const cx0=l.x+l.w/2;const toX=(dcx-cx0)*col;
+   x.save();x.beginPath();x.rect(l.x-20+toX,l.base-l.size*.98,l.w+40,l.size*1.3);x.clip();const sc=1-col;
+   if(sc>.02){x.translate(cx0+toX,l.base-l.size*.3);x.scale(sc,sc);x.translate(-cx0,-(l.base-l.size*.3));glyph(l,WH,0,(1-u)*l.size*1.1)}x.restore()});
+  const e=eOut(p(t,18.44,18.64));dot(L(CX,dcx,e),L(CY-200,dcy,e),r*(.6+.4*e)*(1+.3*bump(p(t,19.25,19.4))))}
+ hud(t,hc);
+};
+document.fonts.load('800 100px G').then(()=>document.fonts.load('700 100px G')).then(()=>document.fonts.ready).then(()=>{seek(0);window.ready=true});
+</script></body></html>

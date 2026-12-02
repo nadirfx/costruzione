@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script>
+// "Il punto" soundtrack, written in code with the Web Audio API (OfflineAudioContext). 120 BPM, 20 s.
+// mode 'full' = 120 BPM track + sound design; mode 'sfx' = sound design only (for a user-picked 120 BPM song).
+async function renderAudio(mode){
+const SR=48000,DUR=20,BEAT=.5;const ac=new OfflineAudioContext(2,SR*DUR,SR);
+const master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);
+const musicBus=ac.createGain();musicBus.gain.value=mode==='full'?1:0;musicBus.connect(master);
+const sfxBus=ac.createGain();sfxBus.gain.value=mode==='full'?.8:1;sfxBus.connect(master);
+// seeded noise
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647*2-1};
+const nb=ac.createBuffer(1,SR*2,SR);{const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd()}
+function out(node,bus,pan=0){const p=ac.createStereoPanner();p.pan.value=pan;node.connect(p);p.connect(bus)}
+function env(g,t,a,peak,dec,sus=0.0001){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(sus,t+a+dec)}
+function noise(t,dur,type,f0,f1,q,peak,a=.005,bus=sfxBus,pan=0,shape='exp'){const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type=type;f.Q.value=q;
+ f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=ac.createGain();
+ if(shape==='swell'){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+dur*.92);g.gain.exponentialRampToValueAtTime(0.0001,t+dur+.03)}else env(g,t,a,peak,dur);
+ s.connect(f);f.connect(g);out(g,bus,pan);s.start(t,Math.abs(rnd())*1.5);s.stop(t+dur+.1)}
+function tone(t,f0,f1,dur,peak,type='sine',a=.003,bus=sfxBus,pan=0,glide=.04){const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+glide);
+ const g=ac.createGain();env(g,t,a,peak,dur);o.connect(g);out(g,bus,pan);o.start(t);o.stop(t+a+dur+.05)}
+// ---- building blocks ----
+const tick=(t,p=.5,pan=0)=>{tone(t,3200,2400,.03,p*.5,'square',.001,sfxBus,pan,.01);noise(t,.025,'highpass',6000,6000,.7,p*.5,.001,sfxBus,pan)};
+const pop=(t,p=.6)=>{tone(t,900,420,.09,p,'sine',.002,sfxBus,0,.05);tick(t,p*.5)};
+const swish=(t,d=.18,p=.25,pan=0,up=true)=>noise(t,d,'bandpass',up?900:5000,up?6500:900,1.4,p,.03,sfxBus,pan);
+const whoosh=(t,d=.3,p=.35,pan=0)=>noise(t,d,'bandpass',400,4200,.9,p,d*.6,sfxBus,pan);
+const suck=(t,d=.26,p=.35)=>noise(t,d,'bandpass',5000,500,1.2,p,0,sfxBus,0,'swell');
+const zip=(t,d=.22,p=.3,pan=0)=>{noise(t,d,'bandpass',600,7000,4,p,.01,sfxBus,pan);tone(t,300,2400,d*.8,p*.25,'triangle',.005,sfxBus,pan,d)};
+const thump=(t,p=.9,f=70)=>{tone(t,f*2.2,f,.35,p,'sine',.002,sfxBus,0,.06);noise(t,.06,'lowpass',1200,300,.7,p*.3,.001)};
+const hit=(t,p=.8)=>{thump(t,p,55);noise(t,.5,'highpass',2500,2500,.5,p*.18,.002);noise(t,.12,'bandpass',1800,900,1,p*.3,.001)};
+const click=(t,p=.35,pan=0)=>{noise(t,.012,'bandpass',2500,2500,2,p,.0005,sfxBus,pan);tone(t,1600,1400,.02,p*.4,'square',.0005,sfxBus,pan,.01)};
+const blip=(t,f,p=.3)=>{tone(t,f*.5,f,.32,p,'sine',.004,sfxBus,0,.05);tone(t,f*2,f*2,.12,p*.25,'sine',.004)};
+// ---- MUSIC (full mode) ----
+const kick=(t,p=1)=>{const o=ac.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.09);const g=ac.createGain();env(g,t,.002,p,.38);o.connect(g);out(g,musicBus);o.start(t);o.stop(t+.45);
+ noise(t,.02,'highpass',3000,3000,.7,p*.15,.0005,musicBus)};
+const hat=(t,p=.12,pan=.15)=>noise(t,.05,'highpass',8000,8000,.7,p,.001,musicBus,pan);
+const clap=(t,p=.3)=>{for(let k=0;k<3;k++)noise(t+k*.011,.1+(k==2?.1:0),'bandpass',1500,1200,1.2,p,.001,musicBus)};
+const bassN=[[45,45,41,43],[45,45,41,40]];const hz=m=>440*Math.pow(2,(m-69)/12);
+function bass(t,m,d=.22,p=.32){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=hz(m);const f=ac.createBiquadFilter();f.type='lowpass';f.Q.value=6;f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(180,t+d);
+ const g=ac.createGain();env(g,t,.004,p,d);o.connect(f);f.connect(g);out(g,musicBus);o.start(t);o.stop(t+d+.05)}
+function pad(t,ms,d,p=.05){ms.forEach((m,i)=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=(i%2?7:-7);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1100;const g=ac.createGain();
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(p,t+.25);g.gain.setValueAtTime(p,t+d-.2);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(f);f.connect(g);out(g,musicBus,(i%2?.3:-.3));o.start(t);o.stop(t+d+.05)})}
+for(let b=0;b<40;b++){const t=b*BEAT;const bar=Math.floor(b/4);
+ const drop=(t>=11.5&&t<12.0);// breath before the strongest bar
+ if(!drop)kick(t,t<2?.75:1);
+ if(t>=2&&!drop){hat(t+.25,.1);if(t>=8)hat(t+.125,.04,-.2),hat(t+.375,.04,-.2)}
+ if(t>=4&&(b%4==1||b%4==3)&&!drop)clap(t,.22);
+ const root=bassN[bar%2][Math.floor((b%4))]-12+12;if(t>=2&&!drop){bass(t,root-12+12*0,.2);bass(t+.25,root,.16,.22)}}
+const chords=[[57,60,64],[57,60,64],[53,57,60],[55,59,62]];for(let bar=0;bar<10;bar++)pad(bar*2,chords[bar%4],2,bar<1?.03:.045);
+// riser into the strongest bar (10 -> 12), drop at 12
+{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(400,10);f.frequency.exponentialRampToValueAtTime(9000,12);
+ const g=ac.createGain();g.gain.setValueAtTime(0.0001,10);g.gain.exponentialRampToValueAtTime(.32,11.96);g.gain.exponentialRampToValueAtTime(0.0001,12.02);s.connect(f);f.connect(g);out(g,master);s.start(10);s.stop(12.05);
+ const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(110,10);o.frequency.exponentialRampToValueAtTime(880,12);const lf=ac.createBiquadFilter();lf.type='lowpass';lf.frequency.value=2500;const g2=ac.createGain();g2.gain.setValueAtTime(0.0001,10);g2.gain.exponentialRampToValueAtTime(.06,11.96);g2.gain.exponentialRampToValueAtTime(0.0001,12.02);o.connect(lf);lf.connect(g2);out(g2,mode==='full'?musicBus:sfxBus);o.start(10);o.stop(12.05)}
+// ---- SOUND DESIGN: every visible action has its sound ----
+// 0-2 hook: the dot ticks on frame 0 (same tick closes the loop at the end)
+pop(0.0,.55);swish(.5,.16,.16,-.2);swish(.66,.2,.2,0,false);swish(.84,.22,.22,.2);suck(1.5,.27,.38);pop(1.77,.5);
+// 2-4 type
+zip(2.0,.22,.3);whoosh(2.2,.3,.3);swish(2.44,.2,.22,-.2);swish(3.0,.18,.2,.2,false);swish(3.04,.2,.2,-.1);whoosh(3.4,.3,.3);swish(3.52,.2,.2,.1);whoosh(3.76,.24,.32,0);
+// 4-6 shapes: each new shape is a step up in pitch
+thump(4.0,.7,62);blip(4.5,880,.22);blip(5.0,1047,.22);blip(5.5,1319,.22);blip(5.75,1760,.2);for(let b=0;b<4;b++)click(4+b*BEAT,.18,(b%2?.3:-.3));suck(5.75,.23,.22);
+// 6-8 3D
+thump(6.0,.9,48);tone(6.0,120,240,.4,.12,'triangle',.02,sfxBus,0,.4);whoosh(6.5,.42,.32,-.2);for(let i=0;i<5;i++)click(7.0+i*.035,.3,(i-2)*.25);noise(7.5,.38,'lowpass',200,1400,1,.3,.05);whoosh(7.6,.4,.25,.2);
+// 8-10 data: counter ticks slow down with the counter
+{let prev=-1;for(let k=0;k<160;k++){const tt=8+k/160*1.5;const u=1-Math.pow(2,-10*(k/160));const n=Math.round(u*40);if(n!==prev){click(tt,.12+.08*(n%2),(n%2?.15:-.15));prev=n}}}
+swish(8.5,.3,.22,.2);zip(9.02,.4,.2);pop(9.32,.35);blip(9.5,1319,.15);whoosh(9.66,.3,.22);
+// 10-12 UI: pen, toggle, slider, export
+zip(10.0,.3,.22,-.1);click(10.5,.4);click(10.68,.3);for(let i=0;i<10;i++)click(11.0+i*.035*(1+i*.08),.14);click(11.38,.3);
+noise(11.5,.24,'bandpass',300,2400,6,.16,.02);whoosh(11.72,.28,.4);
+// 12-14 strongest: impact on every world, whoosh through every portal
+hit(12.0,.9);[12.0,12.5,13.0].forEach((t0,i)=>{noise(t0+.2,.3,'bandpass',300,8000,1.2,.38,0,sfxBus,0,'swell');hit(t0+.5,.75+i*.08)});
+// 14-16 the claim
+thump(14.0,.8,44);swish(14.12,.2,.2,-.2);swish(14.28,.2,.2,.2);swish(14.48,.22,.22,0);pop(14.72,.45);swish(15.0,.18,.18,.2);pop(15.5,.35);
+// 16-18.5 CTA
+whoosh(15.84,.3,.32);swish(16.0,.2,.2,-.2);for(let i=0;i<6;i++)click(16.5+i*.03,.35,(i-2.5)*.2);thump(16.5,.6,60);pop(16.7,.4);swish(17.0,.2,.16,.2);swish(17.5,.18,.16,-.2);pop(18.0,.4);
+// 18.5-20 end title, collapse, and the hook comes back (loop)
+whoosh(18.2,.26,.26);swish(18.44,.24,.22);suck(19.0,.28,.36);pop(19.28,.45);swish(19.46,.3,.2);
+const buf=await ac.startRendering();
+// WAV encode
+const L=buf.getChannelData(0),R=buf.getChannelData(1),n=L.length;const ab=new ArrayBuffer(44+n*4);const v=new DataView(ab);
+const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};ws(0,'RIFF');v.setUint32(4,36+n*4,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,SR,true);v.setUint32(28,SR*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*4,true);
+for(let i=0;i<n;i++){v.setInt16(44+i*4,Math.max(-1,Math.min(1,L[i]))*32767,true);v.setInt16(46+i*4,Math.max(-1,Math.min(1,R[i]))*32767,true)}
+let s='';const u8=new Uint8Array(ab);for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)}
+</script></body></html>
