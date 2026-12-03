@@ -1,6 +1,6 @@
 # V4 "Non ci credo" — voice-led mix: synthesized score (120 BPM) + frame-synced sound design (earshot SFX, MIT) + code-made CRACK.
 import numpy as np,wave,subprocess,os,sys
-SR=48000;DUR=20.5;N=int(SR*DUR);O=os.path.dirname(os.path.abspath(__file__))+'/';X=O+'../amz/sfx/'
+SR=48000;DUR=21.0;N=int(SR*DUR);O=os.path.dirname(os.path.abspath(__file__))+'/';X=O+'../amz/sfx/'
 rng=np.random.default_rng(11)
 def tt(n):return np.arange(n)/SR
 def lpf(x,fc):F=np.fft.rfft(x);f=np.fft.rfftfreq(len(x),1/SR);F*=1/(1+(f/fc)**4);return np.fft.irfft(F,n=len(x))
@@ -10,7 +10,12 @@ def rd(f):
   if w.getframerate()!=SR:a=np.interp(np.arange(0,len(a),w.getframerate()/SR),np.arange(len(a)),a)
   return a
 MUS=np.zeros((N,2));SFX=np.zeros((N,2))
-def add(B,sig,t0,g=1.0,pan=0.0):
+import json
+WA=json.load(open(O+'anchors.json'))
+def un(t):
+  return float(np.interp(t,[b for a,b in WA],[a for a,b in WA]))   # animation time -> new voice time
+def add(B,sig,t0,g=1.0,pan=0.0,raw=False):
+  if not raw:t0=un(t0)
   i=int(round(t0*SR))
   if i<0:sig=sig[-i:];i=0
   if i>=N:return
@@ -25,7 +30,7 @@ def S(t,name,g=-14,lp=None,hp=None,pan=0,dur=None,rev=False,rate=1.0):
   if rev:a=a[::-1]
   if lp:a=lpf(a,lp)
   if hp:a=hpf(a,hp)
-  a=a/(np.abs(a).max()+1e-6);add(SFX,a,t-(len(a)/SR if rev else 0),db(g),pan)
+  a=a/(np.abs(a).max()+1e-6);add(SFX,a,un(t)-(len(a)/SR if rev else 0),db(g),pan,raw=True)
 hz=lambda m:440*2**((m-69)/12)
 # ---------- synth voices ----------
 def kick(g=1):n=int(.42*SR);t=tt(n);f=46+110*np.exp(-t*38);return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*7.5)*g
@@ -62,7 +67,7 @@ for t0 in [1.12,1.53,2.24]:S(t0,'whoosh_airy_1',-27,5000,pan=-.3,dur=.25)       
 for k in range(0,29,1):S(1.42+(2.6-1.42)*k/29,f'keyboard_mechanical_{k%8+1}',-27,9000,pan=((k%7)-3)*.06,dur=.12)
 S(2.94,'switch_panel_1',-14);S(2.94,'thump_soft_2',-16)                              # send
 for k in range(6):S(2.98+k*.08,f'whoosh_airy_{k%6+1}',-24,7000,pan=((k%3)-1)*.5,dur=.3)  # characters lift off
-S(3.5,'whoosh_rope',-20,4000);add(SFX,riser(1.18,.42),3.2);add(SFX,sub(60,1.2,.35,170),3.2,db(-14))   # vortex charges
+S(3.5,'whoosh_rope',-20,4000);add(SFX,riser(un(4.38)-un(3.2),.42),3.2);add(SFX,sub(60,1.2,.35,170),3.2,db(-14))   # vortex charges
 S(4.38,'cymbal_reverse',-17,9000,rev=True,dur=.7)
 S(4.38,'boom_heavy',-8,200);S(4.38,'stamp_press_2',-11);S(4.38,'hit_drop_2',-12,2600);S(4.39,'switch_panel_2',-16)   # COSÌ.
 S(4.45,'whoosh_low_1',-22,2000,dur=.6)                                                # marquee rows start
