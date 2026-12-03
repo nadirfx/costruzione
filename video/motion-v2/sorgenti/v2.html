@@ -104,8 +104,8 @@ function software(t){// 1.3–5.3
  // depth field: perspective dot floor, the camera travels forward through it
  const travel=L(0,1,eIO(p(t,3.55,4.25)));x.fillStyle=WH;for(let i=0;i<14;i++)for(let j=-6;j<=6;j++){const zz=-((i*260+(t-1.3)*180+travel*900)%3640)+400;const pt=P3([j*170,520,zz],{x:0,y:0,z:0,rx:0,ry:0,ox:CX,oy:860});if(pt[3]>380)continue;x.globalAlpha=clamp(pt[2]*.35)*.5;x.beginPath();x.arc(pt[0],pt[1],2.2*pt[2],0,7);x.fill()}x.globalAlpha=1;
  // narration (Space Grotesk, left-aligned, asymmetric)
- const l1=letters('Questo video',F('SG',72,700),80,330,-1.5),l2=letters('è stato creato',F('SG',72,700),80,410,-1.5);
- riseLine(l1,WH,t,V.questo-.08,.012,.3,4.95,.2);riseLine(l2,G3,t,V.creato-.12,.012,.3,4.97,.2);
+ const l1=letters('QUESTO VIDEO',F('A',104),80,340,1.5),l2=letters('È STATO CREATO',F('A',104),80,462,1.5);
+ riseLine(l1,WH,t,V.questo-.08,.012,.3,4.95,.2);riseLine(l2,G3,t,V.creato-.12,.012,.3,4.97,.2,1,104*1.12);
  // AFTER EFFECTS: floats in from depth, then perspective compression + layer separation + fast exit left
  const aIn=e3(p(t,1.3,2.1));const aeAng=-.55+.75*Math.sin((t-1.3)*1.9);const bob=Math.sin((t-1.3)*3.1)*26;const dolly=(t-1.3)*90;
  if(t<4.0){const ex=eIn(p(t,3.55,3.92));const comp=eIO(p(t,3.05,3.5));const sep=eOut(p(t,3.05,3.3))*(1-ex*.5);
@@ -118,10 +118,10 @@ function software(t){// 1.3–5.3
   const slice=dis>0?(f=>{const r=rnd(Math.floor(f*90/6)*3.1);const go=e3(p(dis,r*.45,r*.45+.55));if(go>=1)return null;return [(r-.5)*go*900,(f-.5)*go*260]}):null;
   slab(LOGO.hf,LOGO.hfSide,cx,cy,410,410,rotA,'y',z,70,1-eIn(p(dis,.7,1)),0,p(t,3.9,4.6),slice)}
  // "senza After Effects" / "senza Higgsfield": oversize line, orange strike drawn on the word
- const sz=88;const sA=letters('senza',F('SG',44,500),80,1180),aeL=letters('After Effects',F('SG',sz,700),80,1280,-2),hfL=letters('Higgsfield',F('SG',sz,700),80,1280,-2);
+ const sz=128;const sA=letters('SENZA',F('A',60),80,1150,1.5),aeL=letters('AFTER EFFECTS',F('A',sz),80,1300,2),hfL=letters('HIGGSFIELD',F('A',sz),80,1300,2);
  riseLine(sA,G3,t,V.senza1-.06,.01,.26,5.0,.2);
  riseLine(aeL,WH,t,V.after-.1,.012,.28,4.15,.18);riseLine(hfL,WH,t,V.senza2-.02,.014,.3,5.05,.2);
- const strike=(ls,t0,t1,out)=>{const a=e3(p(t,t0,t1)),b=eIn(p(t,out,out+.16));if(a<=0||b>=1)return;const x0=ls[0].x-8,x1=ls[ls.length-1].x+ls[ls.length-1].w+8;x.fillStyle=OR;x.fillRect(L(x0,x1,b),1280-sz*.3,(x1-x0)*(a-b),10)};
+ const strike=(ls,t0,t1,out)=>{const a=e3(p(t,t0,t1)),b=eIn(p(t,out,out+.16));if(a<=0||b>=1)return;const x0=ls[0].x-8,x1=ls[ls.length-1].x+ls[ls.length-1].w+8;x.fillStyle=OR;x.fillRect(L(x0,x1,b),1300-sz*.4,(x1-x0)*(a-b),14)};
  strike(aeL,V.effects,V.effects+.22,4.08);strike(hfL,4.95,5.15,5.12);
  return WH}
 function timeline(t){// 5.3–8.3
@@ -152,7 +152,7 @@ function timeline(t){// 5.3–8.3
   Z1.forEach(l=>g(l,WH));Z2.forEach(l=>g(l,OR));x.restore();
   txt('KEYFRAME ANIMATI A MANO: 0',F('PM',24),G3,CX,1160,'center',e3(p(t,7.95,8.15)))}
  // narration
- const n1=letters('senza animare',F('SG',64,700),80,1260,-1.2),n2=letters('un singolo frame',F('SG',64,700),80,1332,-1.2);
+ const n1=letters('SENZA ANIMARE',F('A',104),80,1220,1.5),n2=letters('UN SINGOLO FRAME',F('A',104),80,1340,1.5);
  riseLine(n1,WH,t,V.senza3-.06,.012,.28,7.4,.2);riseLine(n2,OR,t,V.singolo-.1,.012,.28,7.42,.2);
  return WH}
 const PROMPT='Crea un reel 9:16 in motion design: tipografia cinetica, loghi 3D, sound design. 60 fps.';
@@ -175,7 +175,7 @@ function promptScene(t){// 8.3–10.9
  x.strokeStyle=BK;x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(bx,by+16);x.lineTo(bx,by-16);x.moveTo(bx-13,by-3);x.lineTo(bx,by-16);x.lineTo(bx+13,by-3);x.stroke();
  txt('INVIO ↵',F('PM',22),G3,bx-70,by+8,'right');x.restore();x.globalAlpha=1;
  // narration (left aligned, black on white)
- const n1=letters('Mi è bastato',F('SG',72,700),80,330,-1.5),n2=letters('un prompt.',F('SG',72,700),80,410,-1.5);riseLine(n1,BK,t,V.mi-.1,.012,.3,10.6,.2);riseLine(n2,BK,t,V.scrivere,.012,.3,10.62,.2);
+ const n1=letters('MI È BASTATO',F('A',112),80,350,1.5),n2=letters('UN PROMPT.',F('A',112),80,476,1.5);riseLine(n1,BK,t,V.mi-.1,.012,.3,10.6,.2,1,112*1.12);riseLine(n2,OR,t,V.scrivere,.012,.3,10.62,.2);
  // TEXT -> ANIMATION: the typed characters lift off in 3D and re-assemble into ANIMAZIONE
  if(go>0){const T=letters('ANIMAZIONE',F('A',176),CX,1010,4,'center');const src=[];x.font=F('PM',38);lines.forEach((ln,i)=>{let xx=cx0+48;for(const ch2 of ln){src.push([xx+10,cy0+168+i*58-12,ch2]);xx+=x.measureText(ch2).width}});
   src.forEach((s,i)=>{const tgt=T[i%T.length];const own=i<T.length;const r=rnd(i*7.3);const u=e3(p(t,V.prompt+.05+r*.25,V.prompt+.45+r*.25));const lift=Math.sin(u*Math.PI)*(220+r*180);
@@ -205,7 +205,7 @@ function brands(t){// 10.9–14.0 — kinetic type in the hook's typeface (Anton
  return hc}
 function cta(t){// 14.0–19.5
  bg(BK);const push=1+.04*p(t,15,19.5);x.save();x.translate(CX,900);x.scale(push,push);x.translate(-CX,-900);
- const c1=letters('Commenta',F('SG',64,700),80,300,-1.2);riseLine(c1,G3,t,V.commenta-.08,.014,.3);
+ const c1=letters('COMMENTA',F('A',96),80,300,2);riseLine(c1,G3,t,V.commenta-.08,.014,.3);
  // MOTION dominates: oversize Anton slammed on the word
  const M=letters('MOTION',F('A',300),CX,620,6,'center');M.forEach((l,k)=>{const t0=V.motion-.06+k*.025;if(t<t0)return;const u=e3(p(t,t0,t0+.2));const s=L(1.6,1,u);const dy=(1-u)*-90;const rr2=eIO(p(t,17.55+k*.05,17.55+k*.05+.36));
   if(rr2>0&&rr2<1){x.save();x.beginPath();x.rect(l.x-20,620-300*.86,l.w+40,300*.9);x.clip();g(l,WH,0,-rr2*300);g(l,OR,0,(1-rr2)*300);x.restore()}else g(l,rr2>=1?OR:WH,0,dy,s,s)});
