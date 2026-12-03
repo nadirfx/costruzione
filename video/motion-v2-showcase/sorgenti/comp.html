@@ -1,0 +1,87 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SG;src:url(fonts/SpaceGrotesk-700.ttf);font-weight:700}
+@font-face{font-family:SG;src:url(fonts/SpaceGrotesk-500.ttf);font-weight:500}
+@font-face{font-family:A;src:url(fonts/Anton.ttf)}
+@font-face{font-family:PM;src:url(fonts/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05060a}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style></head><body><canvas id="c" width="2160" height="3840"></canvas>
+<script>
+// Showcase frame: headline + comment pill + the reel in a bezel + a laptop running Claude Code. Video is overlaid later by ffmpeg in the hole.
+const W=1080,H=1920,CX=540,DUR=19.5,OR='#FF591F';
+const c=document.getElementById('c'),x=c.getContext('2d');const DPR=2;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp((t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;
+const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const VID={x:309,y:530,w:462,h:821.33};const MASK=new URLSearchParams(location.search).has('mask');
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r)}
+function bokeh(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0f1a');g.addColorStop(.55,'#120d0b');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<70;i++){const r=rnd(i);const bx=(rnd(i+.1)*1.2-.1)*W+Math.sin(t*.25+i)*14,by=L(560,1500,rnd(i+.2))+Math.cos(t*.2+i*1.3)*8;const s=L(8,46,rnd(i+.3)**2);
+  const warm=rnd(i+.4)>.35;const col=warm?`255,${150+Math.floor(rnd(i+.5)*70)},${60+Math.floor(rnd(i+.6)*50)}`:`170,200,255`;const a=L(.05,.28,rnd(i+.7))*(.8+.2*Math.sin(t*1.3+i));
+  const gr=x.createRadialGradient(bx,by,0,bx,by,s);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(.7,`rgba(${col},${a*.6})`);gr.addColorStop(1,`rgba(${col},0)`);x.fillStyle=gr;x.beginPath();x.arc(bx,by,s,0,7);x.fill()}
+ const v=x.createRadialGradient(CX,900,300,CX,900,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=v;x.fillRect(0,0,W,H)}
+function fitA(str,max,size){x.font=size+'px A';const w=x.measureText(str).width;return w>max?size*max/w:size}
+function headline(){x.textAlign='left';
+ // line 1: CLAUDE (orange) HA CREATO ; line 2: QUESTO MOTION DESIGN — Anton, uppercase, centred, inside the safe zone
+ const l1a='CLAUDE',l1b=' HA CREATO',l2='QUESTO MOTION DESIGN';const s1=fitA(l1a+l1b,756,108),s2=fitA(l2,756,108),sz=Math.min(s1,s2);
+ x.font=sz+'px A';const wa=x.measureText(l1a).width,wb=x.measureText(l1b).width;const x0=CX-(wa+wb)/2;
+ x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=30;x.fillStyle=OR;x.fillText(l1a,x0,300);x.fillStyle='#F5F5F5';x.fillText(l1b,x0+wa,300);x.textAlign='center';x.fillText(l2,CX,300+sz*1.02);x.restore();
+ // comment pill: Anton, orange keyword
+ const ps=40;x.font=ps+'px A';const t1='COMMENTA ',t2='“MOTION”';const w1=x.measureText(t1).width,w2=x.measureText(t2).width;const pw=w1+w2+110,px=CX-pw/2,py=300+sz*1.02+34;
+ x.fillStyle='rgba(12,12,14,.85)';rr(px,py,pw,70,35);x.fill();x.strokeStyle='rgba(255,89,31,.7)';x.lineWidth=2.5;x.stroke();
+ const ix=px+44,iy=py+35;x.strokeStyle='#F5F5F5';x.lineWidth=3;rr(ix-15,iy-13,30,22,6);x.stroke();x.beginPath();x.moveTo(ix-6,iy+9);x.lineTo(ix-10,iy+17);x.lineTo(ix+2,iy+9);x.stroke();x.fillStyle='#F5F5F5';[-7,0,7].forEach(d=>{x.beginPath();x.arc(ix+d,iy-2,2,0,7);x.fill()});
+ x.textAlign='left';x.fillStyle='#F5F5F5';x.fillText(t1,px+76,py+50);x.fillStyle=OR;x.fillText(t2,px+76+w1,py+50)}
+function bezel(){const b=14,{x:X,y:Y,w,h}=VID;x.save();x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=60;x.shadowOffsetY=24;x.fillStyle='#EDEDED';rr(X-b,Y-b,w+2*b,h+2*b,30);x.fill();x.restore();
+ const gl=x.createRadialGradient(CX,Y+h/2,100,CX,Y+h/2,700);gl.addColorStop(0,'rgba(255,89,31,.10)');gl.addColorStop(1,'rgba(255,89,31,0)');x.fillStyle=gl;x.fillRect(0,300,W,1300);
+ x.fillStyle='#EDEDED';rr(X-b,Y-b,w+2*b,h+2*b,30);x.fill();x.fillStyle='#000';rr(X,Y,w,h,18);x.fill()}
+// laptop: screen panel (Claude Code) + keyboard in perspective
+const CODE=[[1, "const W=1080,H=1920,CX=540,DUR=19.5;"], [2, "const BK='#0A0A0A',WH='#F5F5F5',OR='#FF591F',G1='#161616',G2='#2A2A2"], [0, "A',G3='#8A8A8A';"], [3, "const c=document.getElementById('c'),x=c.getContext('2d');const DPR="], [0, "c.width/W;"], [4, "const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp("], [0, "(t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;"], [5, "const eOut=t=>{t=clamp(t);return t>=1?1:1-Math.pow(2,-10*t)},eIn=t=>"], [0, "{t=clamp(t);return t<=0?0:Math.pow(2,10*(t-1))};"], [6, "const eIO=t=>{t=clamp(t);return t<=0?0:t>=1?1:t<.5?Math.pow(2,20*t-1"], [0, "0)/2:(2-Math.pow(2,-20*t+10))/2};"], [7, "const e3=t=>1-Math.pow(1-clamp(t),3),i3=t=>Math.pow(clamp(t),3);"], [8, "const spr=(t,w=18)=>t<=0?0:1-(1+w*t)*Math.exp(-w*t);               /"], [0, "/ critically damped"], [9, "const wob=(t,f=9,d=7)=>t<=0?0:Math.exp(-d*t)*Math.sin(2*Math.PI*f*t)"], [0, ";  // controlled elastic decay (hook only)"], [10, "const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Ma"], [0, "th.floor(v)};"], [11, "const V={porca:.25,mis:.64,acc:1.02,questo:1.57,creato:2.41,senza1:2"], [0, ".89,after:3.01,effects:3.49,senza2:4.27,higgs:4.67,e:5.31,senza3:5.5"], [0, "3,animare:5.91,singolo:6.69,frame:7.09,manual:7.39,manualEnd:8.31,"], [12, " mi:8.71,scrivere:9.43,prompt:9.99,ora:10.97,immagina:11.19,cosa:11."], [0, "75,potresti:11.95,creare:12.55,brand:13.23,commenta:14.05,motion:14."], [0, "59,mando:15.63,prompt2:16.01,dm:17.11};"], [13, "const F=(fam,s,w='')=>`${w} ${s}px ${fam}`.trim();"], [14, "function tw(txt,font,track=0){x.font=font;return x.measureText(txt)."], [0, "width+track*(txt.length-1)}"], [15, "function letters(txt,font,x0,base,track=0,align='left'){x.font=font;"], [0, "const n=txt.length;const pre=i=>x.measureText(txt.slice(0,i)).width+"], [0, "track*i;const tot=pre(n)-track;"], [16, " const lx=align==='center'?x0-tot/2:align==='right'?x0-tot:x0;return"], [0, " [...txt].map((ch,i)=>({ch,x:lx+pre(i),w:x.measureText(ch).width,bas"], [0, "e,font,i}))}"], [17, "function g(l,col,dx=0,dy=0,sx=1,sy=1){x.save();x.translate(l.x+l.w/2"], [0, "+dx,l.base+dy);x.scale(sx,sy);x.font=l.font;x.fillStyle=col;x.textAl"], [0, "ign='center';x.fillText(l.ch,0,0);x.restore()}"], [18, "function txt(s,font,col,X,Y,align='left',a=1){x.font=font;x.fillStyl"], [0, "e=col;x.textAlign=align;x.globalAlpha=a;x.fillText(s,X,Y);x.globalAl"], [0, "pha=1}"], [19, "function riseLine(ls,col,t,tin,st=.018,dur=.34,tout=99,dout=.22,dir="], [0, "1,capH){ls.forEach((l,k)=>{const a=p(t,tin+k*st,tin+k*st+dur),b=p(t,"], [0, "tout+k*st*.5,tout+k*st*.5+dout);if(a<=0||b>=1)return;"], [20, "  const sz=parseFloat(l.font.match(/(\\d+(\\.\\d+)?)px/)[1]);const hh=s"], [0, "z*1.2;const off=(u,v)=>(1-e3(u))*hh*dir-eIn(v)*hh*dir;const dy=off(a"], [0, ",b);"], [21, "  const dy2=off(p(t-1/120,tin+k*st,tin+k*st+dur),p(t-1/120,tout+k*st"], [0, "*.5,tout+k*st*.5+dout));const v=dy-dy2;"], [22, "  x.save();x.beginPath();x.rect(l.x-sz*.15,l.base-(capH||sz*.95),l.w"]];
+// timeline: prompt -> Write(v2.html) with code typed live (wraps + scrolls) -> mix -> render -> export
+const T_CODE0=1.1,T_CODE1=11.0,T_MIX=11.2,T_REN=12.0,T_REN1=17.4,T_FF=17.6,T_DONE=18.3;
+const CPS=(()=>{let n=0;CODE.forEach(c=>n+=c[1].length+4);return n/(T_CODE1-T_CODE0)})();
+const PROMPT='> Crea un reel 9:16 "Porca miseria" in motion design: 4K, 60 fps, sound design';
+function term(t){const off=document.createElement('canvas');const TWp=1000,THp=440;off.width=TWp*2;off.height=THp*2;const o=off.getContext('2d');o.scale(2,2);
+ o.fillStyle='#0E0F12';o.fillRect(0,0,TWp,THp);o.fillStyle='#1A1C21';o.fillRect(0,0,TWp,34);[0,1,2].forEach(i=>{o.fillStyle=['#ff5f57','#febc2e','#28c840'][i];o.beginPath();o.arc(20+i*20,17,6,0,7);o.fill()});
+ o.font='15px PM';o.fillStyle='#8a8a8a';o.textAlign='center';o.fillText('claude — ~/reel',TWp/2,22);o.textAlign='left';
+ // build the visible log
+ const L2=[];L2.push(['g',PROMPT.slice(0,Math.floor(PROMPT.length*p(t,0,.85)))]);
+ if(t>=.95)L2.push(['b','● Write(v2.html)']);
+ let cur=null;
+ if(t>=T_CODE0){let budget=(Math.min(t,T_CODE1)-T_CODE0)*CPS;for(const [n,txt] of CODE){if(budget<=0)break;const take=Math.min(txt.length,Math.floor(budget));L2.push(['c',txt.slice(0,take),n]);budget-=txt.length+4;if(take<txt.length){cur=L2.length-1;break}}}
+ if(t>=T_CODE1)L2.push(['d','  ⎿  '+CODE.length+' righe scritte · 6 scene']);
+ if(t>=T_MIX)L2.push(['b','● Bash(python3 mix_v2.py)']),L2.push(['d','  ⎿  voce + effetti sincronizzati']);
+ if(t>=T_REN)L2.push(['b','● Bash(node renderpunto.js v2.html v2_frames 0 1170)']),L2.push(['p','']);
+ if(t>=T_FF)L2.push(['b','● Bash(ffmpeg … motion-v2-4k.mp4)']);
+ if(t>=T_DONE)L2.push(['d','  ⎿  2160×3840 · 60 fps · fatto ✓']);
+ const LH=23,top=58,maxL=Math.floor((THp-70-top)/LH);const vis=L2.slice(-maxL);let y=top+16;
+ vis.forEach((l,idx)=>{const [k,s,n]=l;o.font='15px PM';
+  if(k==='g'){o.fillStyle='#fff';o.fillText(s,20,y)}
+  else if(k==='b'){o.fillStyle='#28c840';o.fillText('●',20,y);o.fillStyle='#e8e8e8';o.fillText(s.slice(1),20,y)}
+  else if(k==='d'){o.fillStyle='#8f8f8f';o.fillText(s,20,y)}
+  else if(k==='c'){o.fillStyle='rgba(40,200,72,.10)';o.fillRect(14,y-16,TWp-28,22);o.fillStyle='#5a5f66';o.textAlign='right';o.fillText(n?String(n):'',62,y);o.textAlign='left';o.fillStyle='#3ddc84';o.fillText('+',72,y);
+   // light syntax colour: keywords orange, strings green-ish
+   let xx=90;for(const tok of s.split(/(\s+|[(){}\[\],;=+*\/<>]|'[^']*')/)){if(!tok)continue;o.fillStyle=/^(const|function|let|return|if|else|for|new|async|await)$/.test(tok)?'#FF8A5B':/^'/.test(tok)?'#a5d6a7':/^[0-9.]+$/.test(tok)?'#c6a6ff':'#d8d8d8';o.fillText(tok,xx,y);xx+=o.measureText(tok).width}
+   if(L2.indexOf(l)===L2.length-1&&t<T_CODE1&&Math.floor(t*6)%2===0){o.fillStyle='#e8e8e8';o.fillRect(xx+1,y-14,8,17)}}
+  else if(k==='p'){const pr=p(t,T_REN+.2,T_REN1);const nn=Math.floor(pr*3510);const bw=420;o.fillStyle='#2a2a2a';o.fillRect(40,y-13,bw,15);o.fillStyle=OR;o.fillRect(40,y-13,bw*pr,15);o.fillStyle='#cfcfcf';o.fillText(`Rendering  ${String(nn).padStart(4,' ')}/3510 frame`,40+bw+18,y)}
+  y+=LH});
+ o.strokeStyle='#33363d';o.lineWidth=1.5;o.strokeRect(20,THp-52,TWp-40,36);o.fillStyle='#6b6b6b';o.font='14px PM';o.fillText('✻ Claude sta lavorando… (esc per interrompere)',34,THp-29);
+ return off}
+function persp(im,cx,top,wTop,wBot,h){// trapezoid via horizontal strips
+ const n=120;for(let i=0;i<n;i++){const u0=i/n,u1=(i+1)/n;const w=L(wTop,wBot,(u0+u1)/2);const y0=top+h*u0;x.drawImage(im,0,im.height*u0,im.width,im.height/n+1,cx-w/2,y0,w,h/n+.8)}}
+function laptop(t){const top=1395,h=290;// screen lid
+ x.fillStyle='#16171b';x.beginPath();x.moveTo(CX-420,top-18);x.lineTo(CX+420,top-18);x.lineTo(CX+462,top+h+16);x.lineTo(CX-462,top+h+16);x.closePath();x.fill();
+ persp(term(t),CX,top,800,880,h);
+ // reflection sheen
+ const sh=x.createLinearGradient(CX-400,top,CX+400,top+h);sh.addColorStop(0,'rgba(255,255,255,.05)');sh.addColorStop(.5,'rgba(255,255,255,0)');x.fillStyle=sh;x.beginPath();x.moveTo(CX-400,top);x.lineTo(CX+400,top);x.lineTo(CX+440,top+h);x.lineTo(CX-440,top+h);x.closePath();x.fill();
+ // hinge + deck
+ const d0=top+h+16;x.fillStyle='#24262c';x.beginPath();x.moveTo(CX-470,d0);x.lineTo(CX+470,d0);x.lineTo(CX+640,H+40);x.lineTo(CX-640,H+40);x.closePath();x.fill();
+ // keys in perspective
+ const rows=5,cols=14;for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const v0=(r+.12)/rows*.62,v1=(r+.88)/rows*.62;const y0=L(d0+14,H+40,v0),y1=L(d0+14,H+40,v1);const wl=v=>L(880,1220,v);
+  const xa=(v,u)=>CX+(u-.5)*wl(v);const u0=(k+.1)/cols,u1=(k+.9)/cols;x.fillStyle='#0d0e11';x.beginPath();x.moveTo(xa(v0,u0),y0);x.lineTo(xa(v0,u1),y0);x.lineTo(xa(v1,u1),y1);x.lineTo(xa(v1,u0),y1);x.closePath();x.fill()}
+ // screen glow on the deck
+ const gl=x.createRadialGradient(CX,d0,10,CX,d0,500);gl.addColorStop(0,'rgba(255,140,80,.10)');gl.addColorStop(1,'rgba(255,140,80,0)');x.fillStyle=gl;x.fillRect(0,d0,W,500)}
+window.seek=function(t){x.setTransform(DPR,0,0,DPR,0,0);
+ if(MASK){x.fillStyle='#000';x.fillRect(0,0,W,H);x.fillStyle='#fff';rr(VID.x,VID.y,VID.w,VID.h,18);x.fill();return}
+ bokeh(t);laptop(t);bezel();headline()};
+document.fonts.load('50px A').then(()=>document.fonts.load('700 50px SG')).then(()=>document.fonts.load('16px PM')).then(()=>document.fonts.ready).then(()=>{seek(0);window.ready=true});
+</script></body></html>
