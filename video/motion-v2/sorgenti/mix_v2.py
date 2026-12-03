@@ -95,11 +95,16 @@ for k in range(0,chars,2):S(tt0+(tt1-tt0)*k/chars,f'keyboard_mechanical_{k%8+1}'
 S(9.99,'switch_panel_1',-14);S(9.99,'thump_soft_2',-15)                                 # enter
 for k in range(6):S(10.05+k*.06,f'whoosh_airy_{k%6+1}',-24,7000,pan=((k%3)-1)*.5,dur=.3)  # characters lift off
 S(10.42,'stamp_press_2',-15)                                                            # ANIMAZIONE assembles
-# BRAND
-S(10.9,'whoosh_low_1',-17,1500);S(11.05,'sparkle_burst_1',-27,10000,dur=.7)            # bottle rises, light sweep
-S(11.72,'whoosh_heavy_3',-16,3000,pan=.5,dur=.35)                                      # orange wipe
-S(11.95,'hover_tone_2',-23);S(12.3,'lock_latch_4',-18);S(12.42,'tick_metal_1',-20);S(12.46,'tick_metal_2',-22);S(12.5,'tick_metal_3',-22)  # identity builds
-S(12.72,'whoosh_low_3',-16,1600,dur=.3);S(12.95,'timpani_hit',-14,1800);S(13.0,'whoosh_rope',-21,3000,pan=-.4)  # 3D ad, camera orbit
+# BRAND — one slam per word, a cut on every chromatic inversion
+S(10.91,'whoosh_heavy_1',-15,2600,pan=-.5,dur=.25);S(10.97,'stamp_press_1',-13);S(10.97,'thump_soft_1',-15)          # ORA (from the left)
+S(11.17,'whoosh_low_2',-18,1500,dur=.2);S(11.19,'stamp_press_2',-14);add(SFX,sub(60,.35,.45),11.19,db(-12))        # IMMAGINA (from below)
+S(11.72,'switch_panel_2',-15);S(11.74,'hit_drop_2',-14,2600)                                                         # inversion to white
+S(11.75,'stamp_press_1',-15);S(11.93,'whoosh_stick_3',-20,5000,dur=.2);S(11.95,'stamp_press_2',-15)                  # COSA / POTRESTI
+S(12.53,'whoosh_heavy_3',-17,2600,pan=.5,dur=.22);S(12.55,'stamp_press_1',-13);S(12.55,'thump_appear_2',-16)         # CREARE
+for k in range(4):S(12.62+k*.08,f'tick_metal_{k%3+1}',-24,8000,pan=-.4+k*.25)                                          # micro list ticks in
+S(12.95,'cymbal_reverse',-19,9000,rev=True,dur=.28)
+S(13.2,'switch_industrial',-17,5000);S(13.23,'boom_heavy',-11,200);S(13.23,'stamp_press_2',-12);S(13.23,'hit_drop_1',-13,2600)  # inversion to orange + BRAND.
+S(13.74,'impact_suck',-13,6000,rev=True,dur=.26)                                                                        # punched through the full stop
 S(13.96,'cymbal_reverse',-18,9000,rev=True,dur=.6)
 # CTA
 S(14.02,'hit_drop_1',-14,2600)

@@ -184,38 +184,24 @@ function promptScene(t){// 8.3–10.9
    if(!mid){x.font=F('PM',L(38,90,u*2));x.fillStyle=BK;x.textAlign='center';x.fillText(s[2],px,py+12)}else{const s2=L(.5,1,(u-.5)*2);x.save();x.translate(px,py+176*.42*s2);x.scale(s2,s2);x.font=F('A',176);x.fillStyle=OR;x.textAlign='center';x.fillText(tgt.ch,0,0);x.restore()}});
   txt('TESTO → ANIMAZIONE',F('PM',24),G3,CX,1100,'center',e3(p(t,10.45,10.65)))}
  return BK}
-function brands(t){// 10.9–14.0
- let hc=WH;const lab=(s,t0)=>{const u=e3(p(t,t0,t0+.25));txt(s,F('PM',24),hc,80,1236+(1-u)*20,'left',u)};
- // (a) product spot 10.9–11.9: a premium bottle rises out of the dark, a light sweep crosses it
- if(t<11.95){bg(BK);hc=WH;const up=e3(p(t,10.9,11.3));const cy=L(1500,900,up);const sweep=p(t,11.05,11.7);const tiltc=Math.sin((t-10.9)*2)*.04;
-  // floor reflection
-  const by=cy+262;const gr=x.createRadialGradient(CX,by,0,CX,by,260);gr.addColorStop(0,'rgba(255,89,31,.35)');gr.addColorStop(1,'rgba(255,89,31,0)');x.save();x.translate(CX,by);x.scale(1,.16);x.translate(-CX,-by);x.fillStyle=gr;x.beginPath();x.arc(CX,by,260,0,7);x.fill();x.restore();
-  x.save();x.translate(CX,cy);x.rotate(tiltc);
-  const bw=300,bh=520;x.fillStyle='#1E1E1E';rr(-bw/2,-bh/2+80,bw,bh-80,60);x.fill();const bod=x.createLinearGradient(-bw/2,0,bw/2,0);bod.addColorStop(0,'#2b2b2b');bod.addColorStop(.35,'#575757');bod.addColorStop(.5,'#1b1b1b');bod.addColorStop(1,'#0e0e0e');x.fillStyle=bod;rr(-bw/2,-bh/2+80,bw,bh-80,60);x.fill();
-  x.fillStyle=OR;rr(-58,-bh/2-40,116,130,18);x.fill();x.fillStyle='#C9461A';x.fillRect(-58,-bh/2+50,116,40);
-  x.font=F('A',78);x.fillStyle=WH;x.textAlign='center';x.fillText('AURA',0,40);x.font=F('PM',18);x.fillStyle=G3;x.fillText('EAU DE PARFUM · 50 ML',0,82);
-  x.save();rr(-bw/2,-bh/2+80,bw,bh-80,60);x.clip();const sx=L(-bw,bw,sweep);const sg=x.createLinearGradient(sx-120,-bh,sx+120,bh);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.35)');sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.fillRect(-bw,-bh,bw*2,bh*2);x.restore();
-  x.restore();lab('01 — SPOT PRODOTTO',11.0);
-  // the light sweep turns into an orange wipe (motivated transition)
-  const wipe=eIO(p(t,11.72,11.95));if(wipe>0){x.fillStyle=OR;x.fillRect(0,0,W*wipe,H)}}
- // (b) animated identity 11.95–12.95 on orange: circle draws, a slice turns, wordmark slides out
- else if(t<12.95){bg(OR);hc=BK;const cx=CX,cy=860,R=210;const d=e3(p(t,11.95,12.3));x.strokeStyle=BK;x.lineWidth=46;x.lineCap='butt';x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*d);x.stroke();
-  const cut=eIO(p(t,12.3,12.55));x.save();x.translate(cx,cy);x.rotate(cut*Math.PI/2);x.fillStyle=OR;x.fillRect(-R-40,-20,R*2+80,40*cut);x.restore();
-  x.fillStyle=BK;x.beginPath();x.arc(cx,cy,L(0,70,e3(p(t,12.35,12.55))),0,7);x.fill();
-  const wm=letters('ORBITA',F('A',120),cx,cy+R+200,10,'center');riseLine(wm,BK,t,12.42,.03,.3,99,.2);
-  lab('02 — BRAND IDENTITY',12.0);
-  // the ring zooms out of frame into the next composition
-  const z=eIn(p(t,12.72,12.95));if(z>0){x.fillStyle=BK;x.beginPath();x.arc(cx,cy,L(0,1400,z),0,7);x.fill()}}
- // (c) 3D ad composition 12.95–14.0: extruded headline on a podium, camera orbits
- else{bg(BK);hc=WH;const orb=L(-.5,.35,eIO(p(t,12.95,13.95)));const cam={x:0,y:0,z:0,rx:-.18,ry:orb,ox:CX,oy:880};
-  // podium (cylinder approximated by stacked ellipses)
-  for(let i=0;i<24;i++){const yy=140+i*4;const c0=P3([0,yy,0],cam);x.fillStyle=i===0?'#2c2c2c':'#151515';x.beginPath();x.ellipse(c0[0],c0[1],330*c0[2],70*c0[2],0,0,7);x.fill()}
-  const word='−30%';const ls=letters(word,F('A',260),0,0,6,'center');const dep=40;
-  for(let k=dep;k>=0;k-=2){ls.forEach(l=>{const pt=P3([l.x+l.w/2,120,-k*2],cam);x.save();x.translate(pt[0],pt[1]);x.scale(pt[2]*Math.cos(orb),pt[2]);x.font=l.font;x.fillStyle=k===0?WH:(k<6?'#C9461A':OR);x.textAlign='center';x.fillText(l.ch,0,0);x.restore()})}
-  const n=letters('per il tuo brand.',F('SG',76,700),80,400,-1.5);riseLine(n,WH,t,V.brand-.12,.012,.3,99,.2);
-  lab('03 — ADV 3D',13.0)}
- // narration across the three examples
- if(t<13.1){const n1=letters('Ora immagina',F('SG',72,700),80,330,-1.5);riseLine(n1,hc,t,V.ora-.06,.012,.3,12.9,.2)}
+function brands(t){// 10.9–14.0 — kinetic type in the hook's typeface (Anton), slammed on the voice, chromatic inversions
+ // slam: word arrives already fast, scale cut 1.5 -> 1, directional smear, lands on the syllable
+ const slam=(txt2,size,X,base,col,t0,dirx=0,diry=1,align='left')=>{if(t<t0-.06)return null;const ls=letters(txt2,F('A',size),X,base,size*.02,align);const u=e3(p(t,t0-.06,t0+.16)),u2=e3(p(t-1/120,t0-.06,t0+.16));
+  const off=(1-u)*size*1.4,off2=(1-u2)*size*1.4,v=off2-off;const sc=L(1.45,1,u);
+  ls.forEach(l=>{if(v>2){for(let j=4;j>0;j--){x.globalAlpha=.14;g(l,col,dirx*(off+v*j*.8),diry*(off+v*j*.8),sc,sc)}x.globalAlpha=1}g(l,col,dirx*off,diry*off,sc,sc)});return ls};
+ let hc=WH;
+ if(t<11.72){bg(BK);hc=WH;const pin=1+.05*spr(t-V.immagina,14);x.save();x.translate(CX,860);x.scale(pin,pin);x.translate(-CX,-860);
+  slam('ORA',330,80,760,WH,V.ora,-1,0);slam('IMMAGINA',205,80,990,OR,V.immagina,0,1);x.restore()}
+ else if(t<13.2){bg(WH);hc=BK;const pin=1+.04*spr(t-V.cosa,14)+.04*spr(t-V.creare,14);const sh=t>=V.creare&&t<V.creare+.06?(rnd(Math.floor(t*60))-.5)*14:0;
+  x.save();x.translate(CX+sh,860);x.scale(pin,pin);x.translate(-CX,-860);
+  slam('COSA',228,80,640,BK,V.cosa,1,0);slam('POTRESTI',228,80,860,BK,V.potresti,0,1);slam('CREARE',228,80,1080,OR,V.creare,-1,0);x.restore();
+  // micro detail: what "create" means, mono
+  const items=['SPOT','·','LOGO ANIMATI','·','REEL','·','ADV 3D'];let ix=84;items.forEach((it,i)=>{const u=e3(p(t,12.62+i*.04,12.84+i*.04));txt(it,F('PM',26),BK,ix,1160+(1-u)*24,'left',u*.8);ix+=tw(it,F('PM',26))+18})}
+ else{bg(OR);hc=BK;const pin=1+.07*spr(t-V.brand,16);const sh=t>=V.brand&&t<V.brand+.07?[(rnd(Math.floor(t*60))-.5)*20,(rnd(Math.floor(t*60)+5)-.5)*20]:[0,0];
+  const z=eIn(p(t,13.74,14.0));const B=letters('BRAND.',F('A',290),80,1040,5.8);const dot=B[5];x.font=F('A',290);x.textAlign='center';const dm=x.measureText('.');const qx=dot.x+dot.w/2+(dm.actualBoundingBoxRight-dm.actualBoundingBoxLeft)/2,qy=1040-(dm.actualBoundingBoxAscent-dm.actualBoundingBoxDescent)/2;
+  x.save();if(z>0){const sZ=Math.exp(z*Math.log(120));const sx=380+(qx-380)*pin,sy=860+(qy-860)*pin;x.translate(sx,sy);x.scale(sZ,sZ);x.translate(-sx,-sy)}
+  x.translate(380+sh[0],860+sh[1]);x.scale(pin,pin);x.translate(-380,-860);
+  slam('PER IL TUO',150,84,700,BK,V.brand-.3,0,-1);slam('BRAND.',290,80,1040,BK,V.brand,0,1);x.restore()}
  return hc}
 function cta(t){// 14.0–19.5
  bg(BK);const push=1+.04*p(t,15,19.5);x.save();x.translate(CX,900);x.scale(push,push);x.translate(-CX,-900);
