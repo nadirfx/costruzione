@@ -1,7 +1,7 @@
-# BITCOIN × AI — reel 9:16, 27,6 s, 4K 60 fps
+# BITCOIN × AI — reel 9:16, 33,2 s, 4K 60 fps
 
-- Senza musica. Effetti sonori 7,2 dB sotto la voce (misurato).
-- Voce: ElevenLabs, pause accorciate e velocità +10% (da 32,4 s a 26,7 s).
+- Senza musica. Effetti sonori 8,2 dB sotto la voce (misurato).
+- Voce: ElevenLabs originale, velocità e pause invariate.
 - Fatti verificati (3–5 dicembre 2026): NY Post, Business Insider, IBTimes (via Yahoo Finance).
 - Nel video: "NON È UN CONSIGLIO FINANZIARIO".
 

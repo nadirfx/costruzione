@@ -9,7 +9,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0A0A0A
 canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
 </style></head><body><canvas id="c" width="2160" height="3840"></canvas>
 <script>
-const W=1080,H=1920,CX=540,SC=540,DUR=27.6,NF=1656,TW_MAX=756;
+const W=1080,H=1920,CX=540,SC=540,DUR=33.2,NF=1992,TW_MAX=756;
 const BK='#0A0A0A',WH='#F5F5F5',OR='#FF591F',G1='#161616',G2='#2A2A2A',G3='#8A8A8A';
 const c=document.getElementById('c'),x=c.getContext('2d');const DPR=c.width/W;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp((t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;
@@ -222,7 +222,9 @@ function cta(t){bg(BK);hexRain(t,.1,BTC);const push=1+.04*eIO(p(t,24.3,27.6));x.
  const r1=HL('RICEVI LA GUIDA IN DM',1420,82);riseLine(r1,BTC,t,V.guida-.1,.012,.3);
  x.restore();const da=e3(p(t,25.0,25.4));x.save();x.globalAlpha=da*.5;x.font=F('PM',18);x.fillStyle=WH;x.textAlign='center';x.fillText('NON È UN CONSIGLIO FINANZIARIO',CX,1520);x.restore();return WH}
 // ======================= MASTER =======================
-window.seek=function(T){const t=T;x.setTransform(DPR,0,0,DPR,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.textBaseline='alphabetic';x.lineCap='butt';x.setLineDash([]);let hc=WH;
+const WA=[[0.0, 0.0], [1.16, 0.53], [1.42, 0.78], [2.26, 1.47], [2.38, 1.6], [2.48, 1.69], [2.7, 1.87], [2.98, 2.13], [3.12, 2.27], [3.22, 2.36], [3.46, 2.56], [3.62, 2.73], [4.16, 3.2], [5.22, 4.16], [5.48, 4.42], [5.94, 4.84], [6.46, 5.29], [6.66, 5.49], [7.06, 5.85], [7.26, 6.02], [7.54, 6.29], [7.78, 6.51], [9.34, 7.35], [9.52, 7.51], [9.9, 7.84], [10.06, 7.98], [10.16, 8.09], [10.36, 8.2], [10.44, 8.35], [10.74, 8.6], [11.1, 8.95], [11.28, 9.09], [11.54, 9.35], [11.92, 9.67], [12.08, 9.82], [12.56, 10.29], [13.0, 10.65], [13.46, 11.05], [13.68, 11.27], [13.88, 11.47], [14.66, 11.93], [14.8, 12.09], [14.98, 12.2], [15.12, 12.35], [15.5, 12.71], [15.66, 12.84], [15.94, 13.11], [16.1, 13.24], [16.96, 13.89], [17.14, 14.05], [17.52, 14.38], [17.92, 14.73], [18.26, 15.09], [18.48, 15.25], [18.66, 15.44], [18.82, 15.56], [19.86, 16.33], [20.12, 16.49], [20.3, 16.67], [20.78, 17.09], [21.28, 17.55], [21.54, 17.78], [21.74, 17.98], [22.26, 18.45], [22.5, 18.69], [23.32, 19.2], [23.48, 19.4], [23.68, 19.6], [23.92, 19.8], [24.24, 20.09], [24.62, 20.67], [25.46, 20.8], [25.64, 20.95], [25.8, 21.07], [26.06, 21.31], [26.8, 21.98], [27.08, 22.22], [27.66, 22.75], [27.9, 22.96], [28.24, 23.29], [28.68, 23.67], [29.58, 24.36], [29.94, 24.69], [30.4, 25.16], [30.64, 25.36], [30.8, 25.53], [31.1, 25.75], [31.18, 25.85], [31.48, 26.11], [31.92, 26.51], [33.2, 27.6]];
+const WARP=T=>{if(T<=0)return T;for(let i=1;i<WA.length;i++)if(T<=WA[i][0]){const q=(T-WA[i-1][0])/(WA[i][0]-WA[i-1][0]);return WA[i-1][1]+(WA[i][1]-WA[i-1][1])*q}return WA[WA.length-1][1]};
+window.seek=function(T){const t=WARP(T);x.setTransform(DPR,0,0,DPR,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.textBaseline='alphabetic';x.lineCap='butt';x.setLineDash([]);let hc=WH;
  const sw=(a,b,t0,t1,dx,dy)=>{const k=eIO(p(t,t0,t1));x.save();x.translate(-dx*k*W,-dy*k*H);const h1=a(t);x.restore();x.save();x.translate(dx*(1-k)*W,dy*(1-k)*H);const h2=b(t);x.restore();return k>.5?h2:h1};
  if(t<1.3)hc=sCrash(t);
  else if(t<1.5)hc=sw(sCrash,sCausa,1.3,1.5,0,1);
