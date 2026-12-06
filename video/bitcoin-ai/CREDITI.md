@@ -6,10 +6,16 @@
 - Nel video: "NON È UN CONSIGLIO FINANZIARIO".
 
 ## Descrizione del post
-Commenta BITCOIN e ti mando la guida completa con tutte le fonti 📘
+Commenta BITCOIN e ti mando la guida gratuita su come ho fatto questo video con Claude 📘
 
-Bitcoin è sceso sotto i 41.500 $, minimi dalla fine del 2023.
-La paura? Che l'AI possa violare i wallet.
-La verità? Nessuno ha dimostrato che sia possibile.
+Bitcoin crolla, la colpa sembra dell'AI… ma la verità è un'altra 👀
+E tutto questo video (animazioni, grafici, effetti) l'ha animato Claude partendo da un prompt.
 
-Non è un consiglio finanziario.
+Nella guida trovi:
+→ la struttura che tiene incollati fino alla fine
+→ il prompt da copiare
+→ 5 trucchi per farne uno anche tu
+
+⚠️ Non è un consiglio finanziario.
+
+#claude #ai #motiondesign #bitcoin #intelligenzaartificiale #contentcreator #reels
