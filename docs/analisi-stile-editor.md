@@ -49,3 +49,20 @@ Timeline multi-traccia (testi, prompt AI, clip, montaggio, colore, zoom, control
 
 ## Nota sul font
 SF Pro è di Apple e la sua licenza ne permette l'uso solo per progettare interfacce per piattaforme Apple. Per i video conviene **Inter**, quasi identico e libero.
+
+---
+
+# Stile "Studio verde" (prova After Effects dell'utente, 8 dic 2026)
+
+File: Composizione 1 · 1920×1080 · 60 fps · contenuto 0–7 s (dopo i 7 s è nero per un errore di render, da ignorare).
+
+## Look
+- Talking head in uno studio con **luce verde neon**. Sfondo verde scuro (circa #0C4B03), parole chiave in **verde neon #00FE38**, in tema con lo sfondo.
+- **Due livelli di testo:**
+  1. **Testo parlato:** piccolo, **bianco, SF Pro Semibold** (circa 28 px a 1080p), **scritto lettera per lettera** come una macchina da scrivere, a gruppi di 2–3 parole. Le righe vecchie salgono e **sfumano in grigio**. Sta nello spazio vuoto accanto alla testa e cambia lato a seconda dell'inquadratura.
+  2. **Parola chiave:** **SF Pro Heavy/Black Italic**, verde neon, con **bagliore esterno** verde e una **luce bianca** al centro delle lettere. Entra da **sfocata**, quasi trasparente e un po' più grande, poi diventa nitida. Esce sfocandosi. Esempi: "ABILITÀ", "super ricercata", "OPPORTUNITÀ".
+- **Camera:** punch-in **+8% in 0,35 s** sulla prima frase; **taglio a un'inquadratura più stretta** a 3,9 s; **zoom out / taglio largo** intorno a 5,4–5,8 s.
+
+## Da correggere / volontà dell'utente
+- "OPPURTUNITA'" → **OPPORTUNITÀ**; usare **À** al posto di "A'" (ABILITÀ).
+- L'utente voleva che "OPPORTUNITÀ" **scorresse da sinistra verso destra** (slide orizzontale) invece di comparire sul posto.
