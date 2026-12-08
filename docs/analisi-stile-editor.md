@@ -66,3 +66,10 @@ File: Composizione 1 · 1920×1080 · 60 fps · contenuto 0–7 s (dopo i 7 s è
 ## Da correggere / volontà dell'utente
 - "OPPURTUNITA'" → **OPPORTUNITÀ**; usare **À** al posto di "A'" (ABILITÀ).
 - L'utente voleva che "OPPORTUNITÀ" **scorresse da sinistra verso destra** (slide orizzontale) invece di comparire sul posto.
+
+## Studio verde — dettagli verificati fotogramma per fotogramma (dopo il feedback)
+- Blocco di testo compatto in ordine di lettura: righe piccole una sopra l'altra, la parola chiave subito sotto, il testo continua sotto la parola chiave.
+- Parola chiave: entra sfocata e si mette a fuoco in circa 0,35 s, senza ingrandirsi; poi una **luce bianca scorre da sinistra a destra** sulle lettere (light sweep, circa 0,6 s).
+- Cambio di frase: il blocco vecchio si spegne (grigio, poi trasparente) mentre il nuovo si scrive in alto. Niente esplosioni sfocate.
+- Camera: usare la curva misurata dal render dell'utente (`his_cam.json`): 1,31× → 1,59× nei primi 2,5 s, panoramica sull'inquadratura di lato, zoom out veloce sull'ultima.
+- Solo audio originale, niente effetti sonori.
