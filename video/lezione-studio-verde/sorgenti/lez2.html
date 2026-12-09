@@ -30,11 +30,11 @@ function size(i){if(SZ[i])return SZ[i];const l=LN[i];if(l.ref!==undefined)return
 function drawLine(l,i,t){const [t0,t1]=l.ty;if(t<t0)return;const fa=1-p(t,l.f[0],l.f[1]);if(fa<=0)return;const S=size(i);x.font=`600 ${S}px IS`;
  const full=l.s;const n=full.length;const shown=(t-t0)/(t1-t0)*n;const fw=x.measureText(full).width;const X=l.al==='c'?l.x(t)-fw/2:l.x(t);const Y=l.y(t)+S*.73;
  const dim=t>l.dim?L(1,.55,p(t,l.dim,l.dim+.2)):1;const g=Math.round(L(255,200,1-dim));
- x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=12;x.shadowOffsetY=2;
+ x.save();
  for(let k=0;k<n;k++){const u=clamp(shown-k);if(u<=0)break;if(full[k]===' ')continue;const cx=X+x.measureText(full.slice(0,k)).width;
   // centered lines grow from the middle while typing (as measured)
   let ox=0;if(l.al==='c'){const cur=x.measureText(full.slice(0,Math.min(n,Math.ceil(shown)))).width;ox=(fw-cur)/2}
-  x.globalAlpha=fa*dim*Math.min(1,u*2.5);x.fillStyle=`rgb(${g},${g},${g})`;x.fillText(full[k],cx+ox,Y)}
+  x.globalAlpha=fa*dim*Math.min(1,u*2.5);x.fillStyle=`rgb(${g},${g},${g})`;for(const [b,al] of (window.GLOW||[[95,.8],[50,.25]])){x.shadowColor=`rgba(255,255,255,${al})`;x.shadowBlur=b;x.fillText(full[k],cx+ox,Y)}x.shadowBlur=0;x.fillText(full[k],cx+ox,Y)}
  x.restore()}
 const KS={};
 function drawKW(k,i,t){if(t<k.a)return;const fo=1-eIO(p(t,k.f[0],k.f[1]));if(fo<=0)return;

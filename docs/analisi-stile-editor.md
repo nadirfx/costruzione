@@ -78,4 +78,5 @@ File: Composizione 1 · 1920×1080 · 60 fps · contenuto 0–7 s (dopo i 7 s è
 - "OPPORTUNITÀ" (e le parole chiave che scorrono) si muove **da sinistra verso destra**, anche se il suo render di prova la muove al contrario.
 - Le scritte non coprono mai la faccia.
 - Niente effetti sonori se non richiesti; l'audio originale va normalizzato a −14 LUFS (volume da social).
-- Copiare il suo stile **misurando il suo render** (camera, tempi, posizioni, dimensioni), non a occhio. Le sue istruzioni esplicite vincono sulla copia.
+- Copiare il suo stile **misurando il suo render** (camera, tempi, posizioni, dimensioni, bagliori, luce che scorre), non a occhio, **sempre e per ogni effetto**, prima di consegnare. Le sue istruzioni esplicite vincono sulla copia.
+- Scritte bianche "Studio verde": **bagliore esterno bianco** misurato (alone che va da +83 a 1–3 px fino a +3 a 32–45 px dal bordo delle lettere, a 1080p), nessuna ombra scura.
