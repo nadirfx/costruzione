@@ -42,9 +42,9 @@ function drawKW(k,i,t){if(t<k.a)return;const fo=1-eIO(p(t,k.f[0],k.f[1]));if(fo<
  const a=clamp(p(t,k.a,k.a+.1))*fo;
  k.k.forEach((ln,j)=>{const inn=p(t,k.a+j*.1,k.sh+j*.12);const blur=(1-inn*inn)*26;const w=x.measureText(ln).width;const X=k.x(t),Y=k.bl(S)[j];
   x.save();x.filter=blur>.4?`blur(${blur.toFixed(1)}px)`:'none';x.globalAlpha=a;x.fillStyle=G;
-  for(const [b,al] of [[46,.45],[20,.65],[7,.85]]){x.shadowColor=`rgba(0,254,56,${al})`;x.shadowBlur=b;x.fillText(ln,X,Y)}x.shadowBlur=0;
-  const sp=p(t,k.sh-.1+j*.06,k.sh+.45+j*.06);if(sp>0&&sp<1){const bx=L(X-w*.2,X+w*1.2,eIO(sp));const bw=w*.15;const gr=x.createLinearGradient(bx-bw,Y-S*.8,bx+bw,Y);
-   gr.addColorStop(0,'rgba(0,254,56,0)');gr.addColorStop(.45,'rgba(235,255,240,.95)');gr.addColorStop(.5,'#fff');gr.addColorStop(.55,'rgba(235,255,240,.95)');gr.addColorStop(1,'rgba(0,254,56,0)');x.fillStyle=gr;x.fillText(ln,X,Y)}
+  for(const [b,al] of [[58,.55],[26,.8],[9,.95]]){x.shadowColor=`rgba(0,254,56,${al})`;x.shadowBlur=b;x.fillText(ln,X,Y)}x.shadowBlur=0;
+  const sp=p(t,k.a+.24+j*.06,k.a+.62+j*.06);if(sp>0&&sp<1){const bx=L(X+w*.10,X+w*.56,eOut(sp));const bw=w*.09;const pk=Math.min(.85,Math.sin(Math.PI*sp)*1.0);const gr=x.createLinearGradient(bx-bw,Y-S*.8,bx+bw,Y);
+   gr.addColorStop(0,'rgba(0,254,56,0)');gr.addColorStop(.5,`rgba(255,255,255,${pk})`);gr.addColorStop(1,'rgba(0,254,56,0)');x.fillStyle=gr;x.fillText(ln,X,Y)}
   x.restore()})}
 window.seek=function(t){x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,W,H);LN.forEach((l,i)=>drawLine(l,i,t));KW.forEach((k,i)=>drawKW(k,i,t))};
 Promise.all([document.fonts.load('600 30px IS'),document.fonts.load('100px IK')]).then(()=>document.fonts.ready).then(()=>{seek(0);window.ready=true});
