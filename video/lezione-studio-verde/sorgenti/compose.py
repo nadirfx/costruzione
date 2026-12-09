@@ -18,7 +18,7 @@ def cam(t):
         s=1.22-0.17*eo(p(t,c2,c2+.85));ax,ay=.5,.4
     return s,ax,ay
 rd=subprocess.Popen(['ffmpeg','-v','error','-i','src.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
-wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','src.mp4','-map','0:v','-map','1:a','-c:v','libx264','-preset','slow','-crf','14','-pix_fmt','yuv420p','-profile:v','high','-c:a','aac','-b:a','320k','-movflags','+faststart','-shortest','lezione-studio-verde-4k.mp4'],stdin=subprocess.PIPE)
+wr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','audio_norm.wav','-map','0:v','-map','1:a','-c:v','libx264','-preset','slow','-crf','14','-pix_fmt','yuv420p','-profile:v','high','-c:a','aac','-b:a','320k','-movflags','+faststart','-shortest','lezione-studio-verde-4k.mp4'],stdin=subprocess.PIPE)
 cur=-1;f=None
 for i in range(N):
     need=min(167,int(i/FPS*24+1e-6))

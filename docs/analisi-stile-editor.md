@@ -73,3 +73,9 @@ File: Composizione 1 · 1920×1080 · 60 fps · contenuto 0–7 s (dopo i 7 s è
 - Cambio di frase: il blocco vecchio si spegne (grigio, poi trasparente) mentre il nuovo si scrive in alto. Niente esplosioni sfocate.
 - Camera: usare la curva misurata dal render dell'utente (`his_cam.json`): 1,31× → 1,59× nei primi 2,5 s, panoramica sull'inquadratura di lato, zoom out veloce sull'ultima.
 - Solo audio originale, niente effetti sonori.
+
+## Regole fisse dell'utente (non chiedere di nuovo)
+- "OPPORTUNITÀ" (e le parole chiave che scorrono) si muove **da sinistra verso destra**, anche se il suo render di prova la muove al contrario.
+- Le scritte non coprono mai la faccia.
+- Niente effetti sonori se non richiesti; l'audio originale va normalizzato a −14 LUFS (volume da social).
+- Copiare il suo stile **misurando il suo render** (camera, tempi, posizioni, dimensioni), non a occhio. Le sue istruzioni esplicite vincono sulla copia.

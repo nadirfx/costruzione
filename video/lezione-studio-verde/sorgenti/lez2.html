@@ -24,7 +24,7 @@ const LN=[
 const KW=[
  {k:['ABILITÀ'],w:632,x:t=>321+80*clamp(t-1.4,0,.6),bl:S=>[509],a:1.33,sh:1.65,f:[1.9,2.02]},
  {k:['super','ricercata'],w:585,x:t=>368-110*clamp(t-2.8,-.35,1),bl:S=>[421+.53*S,594],a:2.45,sh:2.9,f:[3.62,3.8]},
- {k:['OPPORTUNITÀ'],w:745,S:85,x:t=>1006-140*clamp(t-5.2,-.05,.7),bl:S=>[499],a:5.15,sh:5.6,f:[5.8,5.9]}];
+ {k:['OPPORTUNITÀ'],w:745,S:85,x:t=>1010+110*clamp(t-5.15,0,.75),bl:S=>[499],a:5.15,sh:5.6,f:[5.6,5.69]}];
 const SZ={};
 function size(i){if(SZ[i])return SZ[i];const l=LN[i];if(l.ref!==undefined)return SZ[i]=size(l.ref);x.font='600 100px IS';return SZ[i]=100*l.w/x.measureText(l.s).width}
 function drawLine(l,i,t){const [t0,t1]=l.ty;if(t<t0)return;const fa=1-p(t,l.f[0],l.f[1]);if(fa<=0)return;const S=size(i);x.font=`600 ${S}px IS`;
