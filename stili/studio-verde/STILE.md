@@ -1,0 +1,45 @@
+# Stile "STUDIO VERDE" — scheda definitiva (approvata dall'utente il 10 dic 2026, alla 7ª versione)
+
+Video di riferimento approvato: `video/lezione-studio-verde/lezione-studio-verde-4k.mp4`
+Prova After Effects originale dell'utente: "Composizione 1" (1920×1080, 60 fps).
+
+## Font (l'utente ha la licenza)
+- **Testo parlato:** SF Pro Display **Semibold**, bianco.
+- **Parole chiave:** SF Pro Display **Black Italic**, verde neon **#00FE38**.
+- Dove trovarli: pacchetto ufficiale Apple `https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg` → estrarre con `7z x` (dmg → SFProFonts.pkg → Payload~ → Library/Fonts). **Non** sostituire con Inter.
+
+## Testo parlato (misurato, valori a 1080p)
+- Dimensione: ricavata dalla larghezza misurata (≈ 60 px). Riga dopo riga **compatte, una sopra l'altra** (≈ 61 px tra le righe).
+- Si scrive **lettera per lettera a velocità costante (~20 lettere/s)**, **non** a tempo di voce (parte anche ~0,5 s dopo la voce).
+- Lettere nitide (entrata di ~0,04 s), nessuna sfocatura.
+- **Bagliore esterno bianco** (profilo misurato: +83 a 1–3 px dal bordo, +55 a 3–6, +45 a 6–10, +33 a 10–15, +23 a 15–22, +14 a 22–32). Canvas: shadow bianca blur 95 alpha .8 + blur 50 alpha .25. **Nessuna ombra scura.**
+- Le righe vecchie diventano **grigie** e poi si spengono; la frase nuova riparte in alto.
+- Inquadratura frontale: blocco allineato a sinistra, a sinistra della testa. Inquadratura di lato: righe **centrate** che si allargano dal centro mentre si scrivono.
+
+## Parole chiave
+- Subito **sotto** le righe (stesso blocco), il testo continua sotto la parola chiave.
+- Entrata: **sfocata → nitida in ~0,3 s, senza ingrandirsi**; su due righe la seconda si mette a fuoco ~0,1 s dopo.
+- **Bagliore esterno verde** forte (3 strati).
+- **Light sweep**: striscia bianca morbida che parte **durante** la messa a fuoco (~0,24 s dopo l'entrata), **rallenta** e si spegne **a metà parola** (~0,38 s), intensità soffusa.
+- Uscita: si spegne in ~0,1 s al cambio frase / al taglio (mai sopra la faccia nell'inquadratura dopo).
+- Le parole chiave che scorrono vanno **da sinistra verso destra** (regola dell'utente).
+
+## Camera e "concatenazione dei null"
+- Camera misurata dal suo render (`kit/camfit.py` → `his_cam.json`): parte da **1,31×**, **zoom lento fino a 1,59× nei primi 2,5 s** (ease-out), **panoramica** sull'inquadratura di lato, **zoom out veloce** (≈1,2× → 1,04×) sull'ultima.
+- Le scritte **non stanno ferme**: il blocco scivola piano come se fosse imparentato a un null che segue la camera (a destra nella 1ª frase, a sinistra nella 2ª, verso l'alto nell'ultima: ~45–125 px/s).
+- Output **60 fps** (anche se il girato è 24 fps), 4K 3840×2160.
+
+## Audio
+- **Solo audio originale**, niente effetti sonori se non richiesti, normalizzato a **−14 LUFS** (picco −1 dB).
+
+## Metodo di lavoro (obbligatorio)
+1. Se l'utente dà un suo render di riferimento: **misurarlo** (camera con `camfit.py`, scritte con `measure.py`, bagliori con `glowprof.py`) e copiare i numeri 1:1, mai a occhio.
+2. Confrontare **fianco a fianco** il suo e il mio negli stessi istanti prima di consegnare.
+3. Le **istruzioni esplicite dell'utente vincono** sulla copia del suo render.
+4. Le scritte non coprono mai la faccia.
+
+## Kit (in `kit/`)
+- `overlay.html` — livello testi (seek(t), canvas 4K trasparente); elementi con tempi/posizioni/dimensioni misurati.
+- `rend_ov.js` — renderizza i fotogrammi del livello testi (PNG trasparenti, 60 fps).
+- `compose.py` — applica la camera al girato 4K, sovrappone i testi, audio normalizzato, codifica.
+- `camfit.py`, `measure.py`, `glowprof.py` — misure dal render dell'utente.
