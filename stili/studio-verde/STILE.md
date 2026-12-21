@@ -29,6 +29,12 @@ Prova After Effects originale dell'utente: "Composizione 1" (1920×1080, 60 fps)
 - Le scritte **non stanno ferme**: il blocco scivola piano come se fosse imparentato a un null che segue la camera (a destra nella 1ª frase, a sinistra nella 2ª, verso l'alto nell'ultima: ~45–125 px/s).
 - Output **60 fps** (anche se il girato è 24 fps), 4K 3840×2160.
 
+## Zoom sulle parole importanti (nota dell'utente, 21 dic 2026)
+- L'utente vuole **zoom in e zoom out sulle parole importanti (quelle colorate)**.
+- Nel suo render di prova (Composizione 1) la misura dice che la camera fa **un solo movimento continuo** (1,31× → 1,59× nei primi 2,5 s, poi panoramica e zoom out finale): **nessun colpo di zoom extra** sulle parole verdi.
+- Valori di riferimento misurati nei reel analizzati (`docs/analisi-stile-editor.md`): **zoom in +9% in ~0,4 s** e **zoom out −7% in ~0,25 s**, circa uno ogni 1,6 s.
+- **Regola:** sui video nuovi, aggiungere un punch-in (+8/9% in ~0,35–0,4 s) quando entra una parola chiave e uno zoom out rapido (~0,25 s) per tornare, **sopra** al movimento di base della camera. Se l'utente dà un suo render con questi colpi, **misurarli** e usare i suoi valori.
+
 ## Audio
 - **Solo audio originale**, niente effetti sonori se non richiesti, normalizzato a **−14 LUFS** (picco −1 dB).
 
