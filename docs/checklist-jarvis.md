@@ -13,8 +13,12 @@ Obiettivo: l'utente manda qui un video parlato o solo la voce; Jarvis (il team d
 - [ ] `neon-titoli` — didascalie bianche con bagliore, titoli due righe con bagliore colorato, wipe a barra, contatori UI (v1).
 - [ ] `faceless-cinetico` — sfondi alternati chiaro/nero, piccolo + parola chiave grande, oggetti 3D, taglio ogni 0,7 s (v2).
 - [ ] `faceless-scuro` — texture scura, rosso/bianco, blur→fuoco, zoom attraverso parola (v3).
+- [ ] `titolo-elegante` — riga piccola sans + parola serif bold italic colorata con bagliore che si accende in 0,25 s (lotto 3, w1).
+- [ ] `hormozi` — didascalie 2 righe bianco/rosso bold italic condensed (lotto 3, w3).
 - [ ] `capitoli` — didascalie bold italic, colore dalla luce della scena, card capitolo numerate (v5).
 - [ ] Regole valide per tutti: vedi `CLAUDE.md` (colore scelto dall'utente, bagliore non ombra, zoom in/out sulle parole chiave, light sweep solo su richiesta, scritte mai sulla faccia).
+
+- Analisi complete: `docs/analisi-stile-editor.md`, `docs/analisi-riferimenti-2.md`, `docs/analisi-riferimenti-3.md`.
 
 ## 3. Team di agenti (ognuno: input → output → controllo)
 | Livello | Agente | Fa | Controllo che lo rende "vero" |
