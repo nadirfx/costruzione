@@ -23,3 +23,8 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - Consegna in **4K** (niente 1080 se non richiesto); commit e push sul branch di lavoro e invio del file.
 - Firma sempre **@nadirdesign.ai**. Solo affermazioni vere e verificate.
 - Reel: hook dal primo fotogramma, testo nella safe zone di Instagram, tutto in Anton maiuscolo centrato per i motion design (stile reel), SF Pro per lo stile Studio verde.
+
+## Jarvis (montaggio automatico dal vivo)
+- App: https://claude.ai/artifact/DUWCTa7T96bp35QYXjZSoh (sorgente `jarvis-studio/v6/jarvis.html`, database: `live/*`, `projects/*`, `commands/*`).
+- Motore: `jarvis-studio/engine/` — leggi `README.md`. Quando l'utente manda un video parlato: `python3 jarvis.py run ...` in background, poi `python3 sync.py <id>` + ArtifactData batch a ogni passo, carica video e anteprime come asset, aggiorna `projects/<id>`.
+- Checklist e stato: `docs/checklist-jarvis.md`. Analisi stili: `docs/analisi-*.md`.
