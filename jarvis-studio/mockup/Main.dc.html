@@ -2,136 +2,175 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Jarvis — Team</title>
+<title>Jarvis — Centro di comando</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0A0C0F}
-a{color:#ECEEF1;text-decoration:none}a:hover{color:#fff}
-.working{box-shadow:0 0 0 4px rgba(90,169,255,.22)}
+body{margin:0;background:#06080A}
+a{color:#E9ECEF;text-decoration:none}a:hover{color:#fff}
 </style>
 </helmet>
-<div style="min-height: 900px; background: #0A0C0F; color: #ECEEF1; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column">
-  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 18px 32px; border-bottom: 1px solid #1E232B">
-    <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.08em">
-      <div style="width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0, #34E27A 40%, #0B5A2E 100%)"></div>JARVIS
-    </div>
-    <nav style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 600">
-      <a href="Main.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #1A1F26; color: #ffffff">Team</a>
-      <a href="Editor.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Editor</a>
-      <a href="Controlli.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Controlli</a>
-      <a href="Clienti.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Clienti</a>
-      <a href="Stili.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Stili</a>
-    </nav>
+<div style="min-height: 940px; background: #06080A; color: #E9ECEF; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 14px 24px; border-bottom: 1px solid #151A20; font-size: 12px; letter-spacing: 0.08em; color: #8E98A3">
+    <span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #34E27A"></span>CLAUDE · COLLEGATO</span>
+    <span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5AA9FF"></span>MOTORE · AL LAVORO</span>
+    <span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3A424C"></span>PREMIERE · NON COLLEGATO</span>
     <div style="flex: 1"></div>
-    <div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #9AA3AE">
-      <span style="width: 8px; height: 8px; border-radius: 50%; background: #34E27A"></span>Collegato dal vivo
-      <span style="padding: 6px 12px; border: 1px solid #1E232B; border-radius: 999px; font-family: 'JetBrains Mono', monospace; color: #ECEEF1">Premiere Pro · non collegato</span>
-    </div>
+    <nav style="display: flex; gap: 4px; letter-spacing: 0.04em; font-size: 13px; font-weight: 600">
+      <a href="Main.dc.html" style="padding: 8px 14px; border: 1px solid #2A323C; border-radius: 8px; color: #fff">Comando</a>
+      <a href="Editor.dc.html" style="padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; color: #8E98A3">Editor</a>
+      <a href="Controlli.dc.html" style="padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; color: #8E98A3">Controlli</a>
+      <a href="Clienti.dc.html" style="padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; color: #8E98A3">Progetti</a>
+      <a href="Stili.dc.html" style="padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; color: #8E98A3">Stili</a>
+    </nav>
   </header>
 
   <div style="display: flex; flex-wrap: wrap; flex: 1">
-    <main style="flex: 999 1 640px; min-width: 0; padding: 32px 40px; display: flex; flex-direction: column; gap: 36px">
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
-        <div>
-          <div style="font-size: 13px; color: #9AA3AE; letter-spacing: 0.06em; text-transform: uppercase">Lavoro in corso</div>
-          <h1 style="margin: 6px 0 0; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">Lezione 02 · Studio verde</h1>
-        </div>
-        <div style="display: flex; gap: 8px; font-size: 13px">
-          <span style="padding: 8px 14px; border-radius: 999px; background: #10251A; color: #34E27A">7 fatti</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #0F1D2E; color: #5AA9FF">2 al lavoro</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #2A1414; color: #FF7A7A">1 bocciato</span>
-          <span style="padding: 8px 14px; border-radius: 999px; background: #161A20; color: #9AA3AE">8 in attesa</span>
-        </div>
+    <aside style="flex: 1 1 280px; max-width: 320px; border-right: 1px solid #151A20; padding: 22px; display: flex; flex-direction: column; gap: 22px">
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.12em; color: #8E98A3">LAVORO IN CORSO</div>
+        <div style="font-size: 22px; font-weight: 700; margin-top: 8px">Lezione 02</div>
+        <div style="font-size: 13px; color: #8E98A3; margin-top: 2px">Studio verde · 4K · 60 fps</div>
+        <div style="height: 6px; background: #151A20; border-radius: 3px; margin-top: 14px"><div style="width: 58%; height: 6px; background: #5AA9FF; border-radius: 3px"></div></div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #8E98A3; margin-top: 6px"><span>Passo 5 di 9</span><span>58%</span></div>
       </div>
-
-      <section style="display: flex; flex-direction: column; align-items: center; gap: 10px">
-        <div style="font-size: 12px; color: #9AA3AE; letter-spacing: 0.1em">LIVELLO 1 · DIRETTORE</div>
-        <div class="working" style="width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0, #5AA9FF 38%, #0B2C55 100%)"></div>
-        <div style="font-size: 20px; font-weight: 800">JARVIS</div>
-        <div style="font-size: 14px; color: #9AA3AE">Piano pronto · assegna il montaggio</div>
-        <div style="width: 2px; height: 28px; background: #2A313B"></div>
-      </section>
-
-      <div style="font-size: 12px; color: #9AA3AE; letter-spacing: 0.1em; text-align: center; margin-top: -24px">LIVELLO 2 · CAPI REPARTO   ·   LIVELLO 3 · OPERATIVI</div>
-
-      <section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
-        <sc-for list="{{ depts }}" as="d" hint-placeholder-count="4">
-          <div style="background: #111419; border: 1px solid #1E232B; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
-            <div style="display: flex; align-items: center; gap: 14px">
-              <div class="{{ d.cls }}" style="width: 52px; height: 52px; flex: none; border-radius: 50%; background: {{ d.sphere }}"></div>
-              <div>
-                <div style="font-size: 17px; font-weight: 700">{{ d.name }}</div>
-                <div style="font-size: 13px; color: {{ d.stateColor }}">{{ d.state }}</div>
-              </div>
-            </div>
-            <div style="height: 1px; background: #1E232B"></div>
-            <sc-for list="{{ d.ops }}" as="o" hint-placeholder-count="3">
-              <div style="display: flex; align-items: center; gap: 12px">
-                <div class="{{ o.cls }}" style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: {{ o.sphere }}"></div>
-                <div style="min-width: 0">
-                  <div style="font-size: 14px; font-weight: 600">{{ o.name }}</div>
-                  <div style="font-size: 12px; color: {{ o.stateColor }}">{{ o.state }}</div>
-                </div>
-              </div>
-            </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="font-size: 11px; letter-spacing: 0.12em; color: #8E98A3">PASSI</div>
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="9">
+          <div style="display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: {{ s.c }}"></span>
+            <span style="color: {{ s.tc }}">{{ s.n }}</span>
+            <span style="font-size: 11px; color: #8E98A3">{{ s.t }}</span>
           </div>
         </sc-for>
-      </section>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 11px; letter-spacing: 0.12em; color: #8E98A3">PROGETTI SALVATI</div>
+        <sc-for list="{{ saved }}" as="p" hint-placeholder-count="4">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #151A20; border-radius: 10px; font-size: 13px">
+            <span>{{ p.n }}</span><span style="color: #8E98A3">{{ p.s }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </aside>
+
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 18px 12px">
+      <div style="font-size: 26px; font-weight: 800; letter-spacing: 0.18em">JARVIS</div>
+      <div style="font-size: 12px; letter-spacing: 0.14em; color: #8E98A3; margin-top: 4px">STUDIO DI MONTAGGIO · @nadirdesign.ai</div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; font-size: 12px">
+        <span style="padding: 6px 12px; border: 1px solid #1F5A36; border-radius: 999px; color: #34E27A">● 9 fatti</span>
+        <span style="padding: 6px 12px; border: 1px solid #1E3E66; border-radius: 999px; color: #5AA9FF">● 2 al lavoro</span>
+        <span style="padding: 6px 12px; border: 1px solid #5A2222; border-radius: 999px; color: #FF7A7A">● 1 bocciato</span>
+        <span style="padding: 6px 12px; border: 1px solid #252C35; border-radius: 999px; color: #8E98A3">● 4 in attesa</span>
+      </div>
+
+      <div style="position: relative; width: 640px; height: 640px; max-width: 100%; margin-top: 10px">
+        <div style="position: absolute; left: 20px; top: 20px; width: 600px; height: 600px; border-radius: 50%; border: 1px dashed #1C232B"></div>
+        <div style="position: absolute; left: 80px; top: 80px; width: 480px; height: 480px; border-radius: 50%; border: 1px solid #1A2027"></div>
+        <div style="position: absolute; left: 170px; top: 170px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid #1F2730"></div>
+        <div style="position: absolute; left: 254px; top: 4px; width: 132px; text-align: center; font-size: 11px; letter-spacing: 0.14em; color: #8E98A3; background: #06080A">STILI E STRUMENTI</div>
+        <div style="position: absolute; left: 264px; top: 70px; width: 112px; text-align: center; font-size: 11px; letter-spacing: 0.14em; color: #8E98A3; background: #06080A">OPERATIVI</div>
+        <div style="position: absolute; left: 254px; top: 160px; width: 132px; text-align: center; font-size: 11px; letter-spacing: 0.14em; color: #8E98A3; background: #06080A">CAPI REPARTO</div>
+
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="40">
+          <div style="position: absolute; left: {{ d.x }}px; top: {{ d.y }}px; width: 4px; height: 4px; border-radius: 50%; background: {{ d.c }}; opacity: {{ d.o }}"></div>
+        </sc-for>
+
+        <div style="position: absolute; left: 260px; top: 260px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffffff 0, #8FC6FF 18%, #2A6FD6 45%, #071A36 100%); box-shadow: 0 0 60px rgba(90,169,255,.45); display: flex; flex-direction: column; align-items: center; justify-content: center">
+          <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.1em; color: #fff">JARVIS</span>
+          <span style="font-size: 11px; color: #D8E9FF">direttore</span>
+        </div>
+
+        <sc-for list="{{ chiefs }}" as="h" hint-placeholder-count="4">
+          <div style="position: absolute; left: {{ h.x }}px; top: {{ h.y }}px; width: 120px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <div style="width: 34px; height: 34px; border-radius: 50%; background: {{ h.sphere }}; box-shadow: 0 0 22px {{ h.glow }}"></div>
+            <span style="font-size: 12px; font-weight: 700; background: #06080A; padding: 1px 6px; border-radius: 4px">{{ h.n }}</span>
+          </div>
+        </sc-for>
+
+        <sc-for list="{{ ops }}" as="o" hint-placeholder-count="15">
+          <div style="position: absolute; left: {{ o.x }}px; top: {{ o.y }}px; width: 16px; height: 16px; border-radius: 50%; background: {{ o.sphere }}; box-shadow: 0 0 10px {{ o.glow }}" title="{{ o.n }}"></div>
+        </sc-for>
+
+        <sc-for list="{{ outer }}" as="u" hint-placeholder-count="10">
+          <div style="position: absolute; left: {{ u.x }}px; top: {{ u.y }}px; width: 96px; text-align: center">
+            <span style="display: inline-block; font-size: 11px; padding: 4px 8px; border: 1px solid #2A323C; border-radius: 999px; background: #0B0E12; color: {{ u.c }}">{{ u.n }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 12px; color: #8E98A3; letter-spacing: 0.06em">Trascina per ruotare · clic su un agente per vedere cosa sta facendo</div>
     </main>
 
-    <aside style="flex: 1 1 340px; max-width: 420px; border-left: 1px solid #1E232B; padding: 32px 28px; display: flex; flex-direction: column; gap: 16px; background: #0D1014">
-      <div style="display: flex; align-items: center; justify-content: space-between">
-        <h2 style="margin: 0; font-size: 18px; font-weight: 700">Log dal vivo</h2>
-        <span style="font-size: 12px; color: #9AA3AE; font-family: 'JetBrains Mono', monospace">aggiornato ora</span>
+    <aside style="flex: 1 1 300px; max-width: 340px; border-left: 1px solid #151A20; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+      <div style="font-size: 11px; letter-spacing: 0.12em; color: #8E98A3">ADESSO</div>
+      <div style="padding: 14px; border: 1px solid #1E3E66; border-radius: 12px; background: #0A1220">
+        <div style="font-size: 12px; color: #5AA9FF; font-weight: 700">GRAFICO · 00:01.38</div>
+        <div style="font-size: 14px; margin-top: 6px; line-height: 1.45">Aggiungo "ABILITÀ" verde #00FE38, bagliore esterno, zoom in +8%</div>
       </div>
-      <sc-for list="{{ log }}" as="l" hint-placeholder-count="8">
-        <div style="display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #1A1F26">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AE; padding-top: 2px">{{ l.t }}</div>
+      <div style="font-size: 11px; letter-spacing: 0.12em; color: #8E98A3; margin-top: 4px">LOG DAL VIVO</div>
+      <sc-for list="{{ log }}" as="l" hint-placeholder-count="7">
+        <div style="display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #12171C">
+          <span style="font-size: 11px; color: #8E98A3; font-variant-numeric: tabular-nums; padding-top: 2px">{{ l.t }}</span>
           <div>
-            <div style="font-size: 13px; font-weight: 700; color: {{ l.color }}">{{ l.who }}</div>
-            <div style="font-size: 14px; line-height: 1.45; color: #D5D9DE">{{ l.msg }}</div>
+            <div style="font-size: 12px; font-weight: 700; color: {{ l.c }}">{{ l.w }}</div>
+            <div style="font-size: 13px; line-height: 1.4; color: #CDD3D9">{{ l.m }}</div>
           </div>
         </div>
       </sc-for>
-      <label style="display: flex; flex-direction: column; gap: 8px; margin-top: auto; font-size: 13px; color: #9AA3AE">Comando a Jarvis
-        <input type="text" placeholder="es. monta la lezione 03 in stile Studio verde, parole chiave in verde" style="background: #111419; border: 1px solid #2A313B; border-radius: 12px; padding: 14px; color: #ECEEF1; font-family: inherit; font-size: 14px">
+      <label style="display: flex; flex-direction: column; gap: 8px; margin-top: auto; font-size: 11px; letter-spacing: 0.12em; color: #8E98A3">COMANDO A JARVIS
+        <input type="text" placeholder="monta la lezione 03 in Studio verde" style="background: #0B0E12; border: 1px solid #2A323C; border-radius: 10px; padding: 12px; color: #E9ECEF; font: inherit; font-size: 14px; letter-spacing: 0">
       </label>
     </aside>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
 class Component extends DCLogic {
   renderVals() {
-    const S = {
-      done: ['radial-gradient(circle at 35% 30%, #ffffff 0, #34E27A 40%, #0B4A26 100%)', '#34E27A', ''],
-      work: ['radial-gradient(circle at 35% 30%, #ffffff 0, #5AA9FF 40%, #0B2C55 100%)', '#5AA9FF', 'working'],
-      fail: ['radial-gradient(circle at 35% 30%, #ffffff 0, #FF5C5C 40%, #5A1010 100%)', '#FF7A7A', ''],
-      wait: ['radial-gradient(circle at 35% 30%, #8A939E 0, #3A414B 45%, #15191E 100%)', '#9AA3AE', '']
-    };
-    const n = (name, st, state) => ({ name, state, sphere: S[st][0], stateColor: S[st][1], cls: S[st][2] });
-    const d = (name, st, state, ops) => Object.assign(n(name, st, state), { ops });
+    const C = 320;
+    const pol = (r, a) => [C + r * Math.cos(a * Math.PI / 180), C + r * Math.sin(a * Math.PI / 180)];
+    const col = { done: ['#34E27A', 'rgba(52,226,122,.5)'], work: ['#5AA9FF', 'rgba(90,169,255,.6)'], fail: ['#FF5C5C', 'rgba(255,92,92,.6)'], wait: ['#4A535E', 'rgba(0,0,0,0)'] };
+    const sph = (st) => 'radial-gradient(circle at 35% 30%, #ffffff 0, ' + col[st][0] + ' 42%, #05070A 120%)';
+    const depts = [
+      { n: 'Regista', a: -150, st: 'done', ops: ['done', 'done'] },
+      { n: 'Montaggio', a: -30, st: 'work', ops: ['done', 'done', 'work', 'work', 'wait', 'wait'] },
+      { n: 'Audio', a: 90, st: 'wait', ops: ['wait', 'wait'] },
+      { n: 'Controllo', a: 150, st: 'fail', ops: ['fail', 'done', 'done'] }
+    ];
+    const chiefs = [], ops = [], dots = [];
+    depts.forEach((d, di) => {
+      const [x, y] = pol(150, d.a);
+      chiefs.push({ n: d.n, x: x - 60, y: y - 17, sphere: sph(d.st), glow: col[d.st][1] });
+      d.ops.forEach((s, i) => {
+        const a = d.a + (i - (d.ops.length - 1) / 2) * 12;
+        const [ox, oy] = pol(240, a);
+        ops.push({ n: d.n, x: ox - 8, y: oy - 8, sphere: sph(s), glow: col[s][1] });
+      });
+      for (let k = 0; k < 46; k++) {
+        const r = 185 + ((k * 37 + di * 11) % 40);
+        const a = d.a - 22 + ((k * 53 + di * 7) % 44);
+        const [px, py] = pol(r, a);
+        dots.push({ x: px - 2, y: py - 2, c: col[d.st === 'wait' ? 'wait' : d.st][0], o: d.st === 'wait' ? 0.5 : 0.35 + (k % 5) * 0.12 });
+      }
+    });
+    const tools = [['Studio verde', '#00FE38'], ['Titolo elegante', '#FFD23F'], ['Hormozi', '#FF5C7A'], ['Neon titoli', '#FF7A7A'], ['Faceless', '#C9CED4'], ['Capitoli', '#B59CFF'], ['Whisper', '#8E98A3'], ['Render 4K', '#8E98A3'], ['Premiere Pro', '#5A636E'], ['ElevenLabs', '#8E98A3']];
+    const outer = tools.map((t, i) => { const [x, y] = pol(300, -90 + 18 + i * 36); return { n: t[0], c: t[1], x: x - 48, y: y - 12 }; });
+    const st = (n, s, t) => ({ n, t, c: col[s][0], tc: s === 'wait' ? '#8E98A3' : '#E9ECEF' });
     return {
-      depts: [
-        d('Regista', 'done', 'Struttura approvata', [n('Analista riferimenti', 'done', 'Preset Studio verde caricato'), n('Sceneggiatore', 'done', '4 sezioni, 3 parole chiave')]),
-        d('Capo montaggio', 'work', 'Coordina 6 operativi', [n('Trascrittore', 'done', '41 parole con i secondi'), n('Tagliatore', 'done', '3 pause tolte'), n('Operatore camera', 'work', 'Zoom in su ABILITÀ'), n('Grafico', 'work', 'Scritte riga 2 di 4'), n('Animatore faceless', 'wait', 'In attesa'), n('B-roll', 'wait', 'In attesa')]),
-        d('Capo audio', 'wait', 'Parte dopo il montaggio', [n('Sound designer', 'wait', 'In attesa'), n('Mixer', 'wait', 'Target −14 LUFS')]),
-        d('Controllo qualità', 'fail', 'Rimandato al Grafico', [n('Sincronizzazione', 'fail', 'Riga 3 in ritardo di 0,12 s'), n('Safe zone e movimento', 'wait', 'In attesa'), n('Audio', 'wait', 'In attesa')])
-      ],
+      chiefs, ops, dots, outer,
+      steps: [st('Ricevo il video', 'done', '0,4 s'), st('Trascrizione', 'done', '6,1 s'), st('Taglio pause', 'done', '2,0 s'), st('Regia e parole chiave', 'done', '1,2 s'), st('Scritte e camera', 'work', 'ora'), st('Controllo sincronizzazione', 'fail', 'ritento'), st('Sound design', 'wait', ''), st('Mix −14 LUFS', 'wait', ''), st('Render 4K', 'wait', '')],
+      saved: [{ n: 'Lezione 02', s: 'in corso' }, { n: 'Lezione studio verde', s: 'v7 · approvato' }, { n: 'Bitcoin × AI', s: 'consegnato' }, { n: 'Superpowers', s: 'consegnato' }],
       log: [
-        { t: '18:04:12', who: 'Controllo qualità', color: '#FF7A7A', msg: 'Bocciato: "super ricercata" entra 0,12 s dopo la voce. Rimando al Grafico.' },
-        { t: '18:04:09', who: 'Grafico', color: '#5AA9FF', msg: 'Scrivo la riga 2: "spendibile / e" con bagliore bianco.' },
-        { t: '18:04:02', who: 'Operatore camera', color: '#5AA9FF', msg: 'Punch-in +8% in 0,38 s su ABILITÀ, zoom out 0,25 s.' },
-        { t: '18:03:51', who: 'Tagliatore', color: '#34E27A', msg: '3 pause tolte (0,4 s, 0,6 s, 0,3 s). Nessuna sillaba tagliata.' },
-        { t: '18:03:40', who: 'Trascrittore', color: '#34E27A', msg: 'Trascrizione pronta: 41 parole, 7,1 s.' },
-        { t: '18:03:22', who: 'Regista', color: '#34E27A', msg: 'Preset Studio verde, parole chiave verde #00FE38.' },
-        { t: '18:03:10', who: 'JARVIS', color: '#ECEEF1', msg: 'Ricevuto il video. Piano in 9 passi.' }
+        { t: '18:04:12', w: 'CONTROLLO', c: '#FF7A7A', m: '"super ricercata" in ritardo di 0,12 s. Torna al Grafico.' },
+        { t: '18:04:09', w: 'GRAFICO', c: '#5AA9FF', m: 'Riga 2 "spendibile / e", bagliore bianco.' },
+        { t: '18:04:02', w: 'CAMERA', c: '#5AA9FF', m: 'Punch-in +8% in 0,38 s, ritorno 0,25 s.' },
+        { t: '18:03:51', w: 'TAGLIATORE', c: '#34E27A', m: '3 pause tolte, nessuna sillaba tagliata.' },
+        { t: '18:03:40', w: 'TRASCRITTORE', c: '#34E27A', m: '41 parole con i secondi.' },
+        { t: '18:03:10', w: 'JARVIS', c: '#E9ECEF', m: 'Video ricevuto. Piano in 9 passi.' }
       ]
     };
   }

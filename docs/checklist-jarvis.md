@@ -158,3 +158,17 @@ Mockup approvati da usare come base: https://claude.ai/artifact/XPRFRxtzmzqqLu45
 5. Passaggi faccia ↔ faceless e preset faceless.
 6. Collegamento Premiere Pro (Mac collegato).
 7. Gestione clienti.
+
+## 12. Direzione design v2 (richiesta utente 21 dic 2026, riferimento "AI OS")
+- [ ] Look da centro di comando: fondo quasi nero, bordi sottili, etichette piccole maiuscole spaziate, tre colonne (stato a sinistra, grafo al centro, log a destra).
+- [ ] **Grafo orbitale 3D al centro**: JARVIS nel nucleo, anello dei capi reparto, anello degli operativi, anello esterno di stili e strumenti; nuvole di punti per reparto = lavori fatti; ruota trascinando, clic su un agente = dettaglio.
+- [ ] Colori di stato uguali ovunque: verde fatto, blu al lavoro, rosso bocciato, grigio in attesa.
+- [ ] Font: SF Pro Display (non monospace); numeri con cifre tabellari.
+- [ ] Colonna sinistra: lavoro in corso con barra, i 9 passi con tempi veri, progetti salvati.
+- [ ] Colonna destra: "Adesso" (cosa sta facendo l'agente, a che secondo del video), log dal vivo, comando a Jarvis.
+- [ ] **Editor dal vivo secondo per secondo**: mentre lavoro si vede ogni elemento che aggiungo comparire sulla timeline e nell'anteprima (scritta, parola chiave, zoom, taglio, effetto), con il secondo esatto e l'agente che l'ha messo.
+- [ ] Anteprima aggiornata a ogni passo (fotogramma renderizzato vero, non disegnato).
+- [ ] Progetti salvati: ogni lavoro resta con versioni, file, valori usati e video finale; si riapre e si modifica.
+- [ ] Esportazione sempre da qui (render 4K + commit/push + invio file); controllo che il file esportato sia identico all'anteprima approvata.
+- [ ] Ogni pulsante, finestra e campo collegato a un'azione vera; nessun pulsante finto. Elenco pulsanti → azione → verifica, testato uno per uno.
+- [ ] Nulla si perde: stato in database dell'artifact + file nel repo; ripresa dopo chiusura della pagina o della chat.
