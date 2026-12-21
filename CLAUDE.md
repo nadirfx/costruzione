@@ -6,6 +6,13 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - **Studio verde** (talking head, scritte SF Pro + parole chiave verde neon, zoom e scritte che si seguono): **leggi `stili/studio-verde/STILE.md` prima di montare qualsiasi video parlato.** Kit riutilizzabile in `stili/studio-verde/kit/`.
 - Analisi dei reel di riferimento (formato "notizia + 3 step"): `docs/analisi-stile-editor.md`.
 
+## Regole delle scritte per TUTTI i video (decise dall'utente, 21 dic 2026)
+- **Parole importanti evidenziate:** usare sempre il **colore che indica l'utente** (se non lo dice: quello dello stile del video).
+- **Light sweep** (luce bianca che scorre sulla parola): solo **quando l'utente lo chiede**; quando lo chiede, come nello stile Studio verde (parte durante la messa a fuoco, rallenta, si spegne a metà parola, morbido).
+- **Effetto sulle scritte:** **bagliore esterno** (alone luminoso dello stesso colore della scritta), **non ombra esterna scura**. Nel render dell'utente le scritte bianche hanno il bagliore bianco e nessuna ombra.
+- **Zoom:** zoom in quando entra una parola evidenziata, zoom out per tornare.
+- Valori di riferimento misurati: `stili/studio-verde/STILE.md`.
+
 ## Regole fisse dell'utente
 - Copia uno stile **misurando** il render di riferimento (camera, tempi, posizioni, dimensioni, bagliori, light sweep), mai a occhio; confronta fianco a fianco prima di consegnare.
 - Le istruzioni esplicite dell'utente vincono sulla copia; non fargliele ripetere.
