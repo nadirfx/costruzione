@@ -9,7 +9,7 @@ Prova After Effects originale dell'utente: "Composizione 1" (1920×1080, 60 fps)
 - Dove trovarli: pacchetto ufficiale Apple `https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg` → estrarre con `7z x` (dmg → SFProFonts.pkg → Payload~ → Library/Fonts). **Non** sostituire con Inter.
 
 ## Testo parlato (misurato, valori a 1080p)
-- Dimensione: ricavata dalla larghezza misurata (≈ 60 px). Riga dopo riga **compatte, una sopra l'altra** (≈ 61 px tra le righe).
+- Dimensione: ricavata dalla larghezza misurata: **73–80 px a 1080p** (correzione 21 dic 2026: il vecchio "≈ 60 px" era sbagliato; il motore usa 76 px). Parole chiave: ABILITÀ ≈ 162 px, super ricercata ≈ 128 px. Riga dopo riga **compatte, una sopra l'altra** (≈ 61 px tra le righe).
 - Si scrive **lettera per lettera a velocità costante (~20 lettere/s)**, **non** a tempo di voce (parte anche ~0,5 s dopo la voce).
 - Lettere nitide (entrata di ~0,04 s), nessuna sfocatura.
 - **Bagliore esterno bianco** (profilo misurato: +83 a 1–3 px dal bordo, +55 a 3–6, +45 a 6–10, +33 a 10–15, +23 a 15–22, +14 a 22–32). Canvas: shadow bianca blur 95 alpha .8 + blur 50 alpha .25. **Nessuna ombra scura.**

@@ -597,7 +597,7 @@ def step_layout_caps(S, args, meta, shots, phrases, sty, flip=()):
             lines = [{'t': cap_t, 'c': '#FFFFFF'}]
         size = min(size, 0.86 * W / max(0.01, wcap / 100 * (0.55 if sty['two_lines'] and len(lines) > 1 else 1)))
         hb = size * (1 + 1.0 * (len(lines) - 1))
-        y = min(max(fy1 + 0.03 * H, 0.12 * H), (0.86 if land else 0.72) * H - hb)
+        y = min(max(fy1 + 0.08 * H, 0.12 * H), (0.88 if land else 0.72) * H - hb)   # below the chin even when the head drops
         x_ = cx if not side else (0.75 * W if cx < W / 2 else 0.25 * W)
         if land:
             x_ = min(max(x_, 0.06 * W + 300), W - 0.06 * W - 300)
@@ -623,7 +623,7 @@ def cam_face(f, land):
     s = (STYLE['base_zoom'] if land else STYLE['base_zoom_v']) + STYLE['push'] + STYLE['punch']  # worst case: end of the push + a punch
     cx, cy = (f[0] + f[2]) / 2, (f[1] + f[3]) / 2
     hw, hh = (f[2] - f[0]) / 2 * s, (f[3] - f[1]) / 2 * s
-    return [cx - hw, cy - hh, cx + hw, cy + hh]
+    return [cx - hw, cy - hh, cx + hw, cy + hh * 1.3]   # the detector stops at the mouth: keep the chin free too
 
 
 def kw_lines(kw):
@@ -758,7 +758,7 @@ def face_overlap(plan, shots, cam, fps, bx):
             s, ax, ay = cam[i]
             f = sh_['face']
             fx0 = (s * f[0] + ax * (1 - s)) * W; fx1 = (s * f[2] + ax * (1 - s)) * W
-            fy0 = (s * f[1] + ay * (1 - s)) * H; fy1 = (s * f[3] + ay * (1 - s)) * H
+            fy0 = (s * f[1] + ay * (1 - s)) * H; fy1 = (s * (f[3] + 0.15 * (f[3] - f[1])) + ay * (1 - s)) * H
             ix = min(fx1, b['x1']) - max(fx0, b['x0']); iy = min(fy1, b['y1']) - max(fy0, b['y0'])
             if ix > 4 and iy > 4:
                 bad.append((b['id'], round(float(t), 2)))

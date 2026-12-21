@@ -172,3 +172,12 @@ Mockup approvati da usare come base: https://claude.ai/artifact/XPRFRxtzmzqqLu45
 - [ ] Esportazione sempre da qui (render 4K + commit/push + invio file); controllo che il file esportato sia identico all'anteprima approvata.
 - [ ] Ogni pulsante, finestra e campo collegato a un'azione vera; nessun pulsante finto. Elenco pulsanti → azione → verifica, testato uno per uno.
 - [ ] Nulla si perde: stato in database dell'artifact + file nel repo; ripresa dopo chiusura della pagina o della chat.
+
+## 13. Stato al 21 dic 2026 (sera)
+- [x] Motore `jarvis-studio/engine/` (vedi README): trascrizione, inquadrature e volto, regia, scritte, camera, audio −14 LUFS, render 4K/60, controlli misurati, esportazione.
+- [x] Stili nel motore: Studio verde, Titolo elegante, Hormozi, Neon titoli (tutti in SF Pro / New York di Apple).
+- [x] Jarvis v6 (stesso link): centro di comando con grafo 3D, editor con timeline che si riempie, controlli, progetti, stili, comandi in coda.
+- [x] Prova dal vivo in 4K sulla lezione: Jarvis aggiornato passo per passo.
+- [ ] Stili faceless, capitoli, notizia + 3 step.
+- [ ] Taglio pause, effetti sonori, B-roll.
+- [ ] Premiere Pro (serve il Mac collegato).
