@@ -79,7 +79,8 @@ form.cmd input,.inp{background:var(--p1);border:1px solid var(--ln2);border-radi
 .hint{font-size:12px;color:var(--mut)}
 /* editor: Premiere / After Effects layout */
 #v-editor{padding:10px max(10px,env(safe-area-inset-right,0px)) 10px max(10px,env(safe-area-inset-left,0px))}
-.ed{height:100%;min-height:640px;display:grid;grid-template-columns:300px minmax(0,1fr) 360px;grid-template-rows:minmax(300px,1fr) minmax(260px,40%);gap:6px}
+.ed{height:100%;min-height:700px;display:grid;grid-template-columns:280px minmax(0,1fr) 380px;grid-template-rows:minmax(340px,1.25fr) minmax(300px,1fr);gap:6px}
+#v-editor:fullscreen{background:var(--bg);padding:10px;overflow:auto}#v-editor:fullscreen .ed{min-height:calc(100vh - 20px)}
 .pan{background:#0B0E12;border:1px solid var(--ln);border-radius:6px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .ph{display:flex;align-items:center;gap:8px;padding:0 10px;height:32px;border-bottom:1px solid var(--ln);font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--mut);flex:none;background:#0D1116}
 .ph b{color:var(--ink);font-weight:600}.ph .sp{flex:1}
@@ -113,11 +114,11 @@ form.cmd input,.inp{background:var(--p1);border:1px solid var(--ln2);border-radi
 .tb:hover{background:#151A21}.tb[aria-pressed=true]{color:#3D8BFF;border-color:#1E3E66}
 .tb svg{width:16px;height:16px}
 /* code panel */
-.code{font:12px/1.65 var(--mono);padding:6px 0;counter-reset:ln}
+.code{font:12px/1.75 var(--mono);padding:6px 0;width:max-content;min-width:100%}
 .cl{display:grid;grid-template-columns:38px minmax(0,1fr);padding:0 8px 0 0;cursor:pointer;border:0;background:none;text-align:left;width:100%;color:#C9CED4;font:inherit}
 .cl:hover{background:#0F141A}.cl.sel{background:#14202E}
 .cl span:first-child{color:#3A434D;text-align:right;padding-right:10px;user-select:none}
-.cl code{white-space:pre-wrap;word-break:break-word;font:inherit}
+.cl code{white-space:pre;font:inherit}
 .cl.new code{animation:type .6s steps(24) both}
 @keyframes type{from{clip-path:inset(0 100% 0 0)}}
 .k1{color:#C586C0}.k2{color:#4FC1FF}.k3{color:#CE9178}.k4{color:#B5CEA8}.k5{color:#6A9955}.k6{color:#DCDCAA}
@@ -139,10 +140,10 @@ form.cmd input,.inp{background:var(--p1);border:1px solid var(--ln2);border-radi
 .zm input{width:110px;accent-color:#3D8BFF}
 .tls{flex:1;min-height:0;overflow:auto;position:relative}
 .tin{position:relative;min-width:100%}
-.row{display:flex;height:34px;border-bottom:1px solid #0F1318}
+.row{display:flex;height:42px;border-bottom:1px solid #0F1318}
 .row.ru{height:26px;position:sticky;top:0;z-index:4;background:#0D1116}
 .row.rb{height:5px;position:sticky;top:26px;z-index:4;background:#0D1116;border:0}
-.th{position:sticky;left:0;z-index:3;width:176px;flex:none;display:flex;align-items:center;gap:6px;padding:0 6px;background:#0D1116;border-right:1px solid var(--ln);font-size:12px}
+.th{position:sticky;left:0;z-index:3;width:176px;flex:none;display:flex;align-items:center;gap:6px;padding:0 6px;background:#0D1116;border-right:1px solid var(--ln);font-size:12.5px}
 .th b{font:600 11px var(--mono);width:24px;height:20px;display:grid;place-items:center;border-radius:3px;background:#151A21;color:#C9CED4}
 .th span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#AEB7C1}
 .th button{width:22px;height:22px;border:0;background:none;color:#6B7580;border-radius:3px;display:grid;place-items:center;padding:0}
@@ -153,7 +154,7 @@ form.cmd input,.inp{background:var(--p1);border:1px solid var(--ln2);border-radi
 .rt::before{content:"";position:absolute;left:-3px;bottom:0;width:1px;height:9px;background:#3A434D}
 .rm{position:absolute;bottom:0;width:1px;height:4px;background:#2A313B}
 .rbar{position:absolute;top:0;bottom:0;left:0}
-.clip{position:absolute;top:3px;bottom:3px;border-radius:3px;padding:0 6px;font:600 11px/26px -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight",sans-serif;color:#05070A;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:0;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.25)}
+.clip{position:absolute;top:4px;bottom:4px;border-radius:3px;padding:0 7px;font:600 12px/32px -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight",sans-serif;color:#05070A;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:0;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.25)}
 .clip i{position:absolute;bottom:3px;width:7px;height:7px;margin-left:-3.5px;background:#FFC531;transform:rotate(45deg);border:1px solid rgba(0,0,0,.6)}
 .clip svg{position:absolute;inset:0;width:100%;height:100%}
 .clip.new{animation:grow .45s cubic-bezier(.2,.8,.2,1) both}
@@ -242,7 +243,7 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
       <div class="pb" id="fx"><div class="empty" style="padding:12px">Seleziona un elemento sulla timeline o una riga di codice: qui vedi font, posizione, effetti e keyframe.</div></div>
     </div>
     <div class="pan">
-      <div class="ph"><b>PROGRAMMA</b><span id="seqn">—</span><span class="sp"></span><button class="tb" id="bSafe" aria-pressed="false" title="Guide safe zone" style="width:auto;height:24px;padding:0 8px;font:600 11px var(--mono)">GUIDE</button></div>
+      <div class="ph"><b>PROGRAMMA</b><span id="seqn">—</span><span class="sp"></span><button class="tb" id="bSafe" aria-pressed="false" title="Guide safe zone" style="width:auto;height:24px;padding:0 8px;font:600 11px var(--mono)">GUIDE</button><button class="tb" id="bFull" title="Editor a schermo intero" style="width:auto;height:24px;padding:0 8px;font:600 11px var(--mono)">SCHERMO INTERO</button></div>
       <div class="scr" id="scr"><div id="pv"><div class="empty">Il monitor si accende quando il motore monta il primo fotogramma.</div></div>
         <div class="safe" id="safe1" hidden style="inset:5%"></div><div class="safe" id="safe2" hidden style="inset:10%"></div>
         <div class="rec" id="rec" hidden>● RENDER</div>
@@ -494,6 +495,8 @@ $('bStart').addEventListener('click',()=>seek(0));$('bEnd').addEventListener('cl
 $('bPrev').addEventListener('click',()=>{if(vid)vid.pause();setPlay(false);seek(cur()-1/fpsOf())});
 $('bNext').addEventListener('click',()=>{if(vid)vid.pause();setPlay(false);seek(cur()+1/fpsOf())});
 $('bLoop').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
+$('bFull').addEventListener('click',()=>{const v=$('v-editor');if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else if(v.requestFullscreen){v.requestFullscreen().catch(()=>{$('bFull').textContent='NON DISPONIBILE QUI'})}else{$('bFull').textContent='NON DISPONIBILE QUI'}});
+document.addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscreenElement?'ESCI':'SCHERMO INTERO';requestAnimationFrame(()=>{rTl();safeBox();place()})});
 $('bSafe').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('safe1').hidden=!on;$('safe2').hidden=!on;safeBox()});
 addEventListener('keydown',e=>{if($('v-editor').hidden||e.target.closest('input,textarea,select'))return;
  if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='ArrowLeft'){e.preventDefault();$('bPrev').click()}else if(e.key==='ArrowRight'){e.preventDefault();$('bNext').click()}else if(e.key==='Home')seek(0);else if(e.key==='End')seek(durOf())});

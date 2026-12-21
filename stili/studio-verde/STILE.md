@@ -54,3 +54,12 @@ Prova After Effects originale dell'utente: "Composizione 1" (1920×1080, 60 fps)
 - `rend_ov.js` — renderizza i fotogrammi del livello testi (PNG trasparenti, 60 fps).
 - `compose.py` — applica la camera al girato 4K, sovrappone i testi, audio normalizzato, codifica.
 - `camfit.py`, `measure.py`, `glowprof.py` — misure dal render dell'utente.
+
+## Regole del motore Jarvis prese dal render approvato (21 dic 2026, dopo le correzioni dell'utente)
+- **Light sweep sempre acceso** in questo stile.
+- **Lato:** 1ª inquadratura frontale → blocco **a sinistra** della testa; inquadratura di lato → righe **centrate** a destra; l'utente può imporre il lato (`--side`).
+- **Blocchi:** le parole che portano alla prossima parola chiave aprono il suo blocco ("spendibile / e" sopra "super ricercata"); sotto la parola chiave resta solo la frase che chiude ("dal mercato").
+- **Tenuta:** una parola chiave resta almeno 0,8 s; la riga dopo può partire **fino a 0,5 s dopo la voce** (misurato: nel render parte ~0,5 s dopo).
+- **Ultima frase** ("Ogni singolo giorno"): **una riga grande** (~870 px di larghezza a 1080p, ~100 px), **centrata sotto la faccia**, sale di 74 px in 1 s (ease-out), iniziale maiuscola.
+- **Scorrimento del blocco** verso la faccia (~45 px/s, come un null che segue la camera), le parole chiave scorrono da sinistra a destra.
+- **Niente punteggiatura** nelle scritte.

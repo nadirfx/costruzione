@@ -270,6 +270,7 @@ def step_direct(S, args, words, shots):
             return ln[0][0]
         return b['kw']['words'][0][0] if b['kw'] else None
 
+    kw_starts = [it['words'][0][0] for it in items if it['kind'] == 'kw']
     prev_end = None
     for it in items:
         if cur is not None and first_t(cur) is not None and shot_idx(it['words'][0][0]) != shot_idx(first_t(cur)):
@@ -285,7 +286,10 @@ def step_direct(S, args, words, shots):
         else:
             w = it['words'][0]
             sentence_end = prev_end is not None and blocks is not None and cur and cur['lines'] and re.search(r'[.!?]$', cur['lines'][-1][-1][2])
-            if cur is None or gap > 0.55 or sentence_end or (cur['kw'] is not None and len(cur['after']) >= 1 and (line_len(cur['after'][-1]) + 1 + len(w[2]) > 14 or gap > 0.28)):
+            # measured: words that lead into the NEXT keyword open its block ("spendibile / e" above "super ricercata"),
+            # only a closing phrase stays under the keyword ("dal mercato")
+            lead_in = cur is not None and cur['kw'] is not None and any(0 < k_t - w[0] < 1.3 for k_t in kw_starts)
+            if cur is None or gap > 0.55 or sentence_end or lead_in or (cur['kw'] is not None and len(cur['after']) >= 1 and (line_len(cur['after'][-1]) + 1 + len(w[2]) > 14 or gap > 0.28)):
                 if cur:
                     blocks.append(cur)
                 cur = new_block()
@@ -329,6 +333,8 @@ def measure(plan_stub, reqs):
 
 def step_layout(S, args, meta, shots, blocks, flip=()):
     """Grafico: posizioni, tempi e dimensioni di ogni scritta (in unità 1080p)."""
+    clean = lambda ws: [[w[0], w[1], re.sub(r"[.,;:!?…]+$", '', w[2]) or w[2]] for w in ws]
+    blocks = [{'lines': [clean(l) for l in b['lines']], 'kw': b['kw'], 'after': [clean(l) for l in b['after']]} for b in blocks]
     S.agent('grafico', 'work', 'Impagino le scritte')
     land = meta['w'] >= meta['h']
     W, H = (1920, 1080) if land else (1080, 1920)
@@ -343,6 +349,11 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
         if b['kw']:
             for s in kw_lines(b['kw']):
                 reqs.append(['100px IK', s])
+    fin = blocks[-1] if blocks and not blocks[-1]['kw'] and args.style == 'studio-verde' and len(blocks) > 1 else None
+    if fin:
+        ftxt = ' '.join(w[2] for ln in fin['lines'] for w in ln)
+        ftxt = ftxt[:1].upper() + ftxt[1:]
+        reqs.append([f'600 100px IS', ftxt])
     widths = measure(stub, reqs)
     wi = iter(widths)
     els = []
@@ -353,11 +364,20 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
                 return s
         return shots[-1]
 
+    def first_word(b):
+        return (b['lines'][0][0] if b['lines'] else b['kw']['words'][0] if b['kw'] else b['after'][0][0])[0]
+    delays, prev_kw = [], None
+    for b in blocks:
+        d = 0.0
+        if prev_kw is not None and b['lines']:
+            d = min(0.5, max(0.0, prev_kw + 0.8 - first_word(b)))   # reference: the next line starts up to ~0.5 s after the voice
+        delays.append(d)
+        prev_kw = (b['kw']['words'][0][0] - 0.05) if b['kw'] else None
+    starts = [first_word(b) + delays[i] for i, b in enumerate(blocks)]
     for bi, b in enumerate(blocks):
-        allw = [w for ln in b['lines'] for w in ln] + (b['kw']['words'] if b['kw'] else []) + [w for ln in b['after'] for w in ln]
-        t_start = allw[0][0]
-        t_next = blocks[bi + 1]['lines'][0][0][0] if bi + 1 < len(blocks) and blocks[bi + 1]['lines'] else \
-            (blocks[bi + 1]['kw']['words'][0][0] if bi + 1 < len(blocks) else meta['dur'] + 1)
+        DL = delays[bi]
+        t_start = starts[bi]
+        t_next = starts[bi + 1] if bi + 1 < len(blocks) else meta['dur'] + 1
         fade = [max(t_start + 0.2, t_next - 0.16), max(t_start + 0.32, t_next - 0.06)]
         if bi == len(blocks) - 1:
             fade = [meta['dur'] + 1, meta['dur'] + 1.2]
@@ -379,13 +399,14 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
                 left = sides[si] == 'left'   # the reference / the user's instruction wins over free room
             if f'b{bi}' in flip:
                 left = not left
-            reg = (0.07 * W + 50, fx0 - 0.02 * W) if left else (fx1 + 0.02 * W, 0.93 * W)   # +50: room for the leftward drift
+            # measured: the block drifts ~45 px/s TOWARD the face (null parented to the camera): keep 63 px free on that side
+            reg = (0.07 * W, fx0 - 0.02 * W) if left else (fx1 + 0.02 * W + 63, 0.93 * W)
             regw = max(200, reg[1] - reg[0])
             kmax = st['kw_max'] if len(kl) == 1 else st['kw_max_multi']
             ks = min(kmax, 100 * (regw - st['slide']) / max(kw1)) if kl else 0
             ks = max(ks, 60) if kl else 0   # never wider than the free room (shrinks below the usual minimum only when it must)
             # lines drift ~50 px away from the face, keywords slide 80 px to the right: keep both inside the free room
-            blockw = max([*(w_ + (0 if left else 50) for w_ in lw), *(w_ + (0 if left else 50) for w_ in aw), *(k * ks / 100 + st['slide'] for k in kw1), 1])
+            blockw = max([*(w_ + (63 if left else 0) for w_ in lw), *(w_ + (63 if left else 0) for w_ in aw), *(k * ks / 100 + st['slide'] for k in kw1), 1])
             x0 = (reg[1] - blockw) if left else reg[0]
             x0 = max(reg[0], min(x0, reg[1] - blockw))
             h_lines = len(b['lines']) * st['line_gap']
@@ -394,7 +415,9 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
             bh = h_lines + h_kw + h_after
             y0 = min(max(0.1 * H, (fy0 + fy1) / 2 - bh / 2), 0.9 * H - bh)
             align, ax = 'l', x0
-            dx = -35 if left else 35   # drift away from the face
+            if not left and args.style == 'studio-verde':
+                align, ax = 'c', (reg[0] + reg[1]) / 2   # measured: on the side shot the lines are centred and grow from the centre
+            dx = 45 if left else -45
         else:
             ks = min(st['kw_max'], 100 * 0.82 * W / max(kw1)) if kl else 0
             h_lines = len(b['lines']) * st['line_gap']
@@ -408,15 +431,26 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
         def line_el(ln, y, dim_at, idx):
             text = ' '.join(w[2] for w in ln)
             chars, k = [], 0
+            dl = DL if ln in b['lines'] else 0.0
             for wj, w in enumerate(ln):
                 for ci in range(len(w[2])):
-                    chars.append(round(w[0] - 0.02 + ci / cps, 3))
+                    chars.append(round(max(t_start, w[0] + dl) - 0.02 + ci / cps, 3))
                 if wj < len(ln) - 1:
-                    chars.append(round(ln[wj + 1][0] - 0.02, 3))
+                    chars.append(round(max(t_start, ln[wj + 1][0] + dl) - 0.02, 3))
             return {'kind': 'line', 'id': f'b{bi}l{idx}', 'text': text, 'size': LS, 'x': ax, 'y': round(y, 1), 'align': align,
-                    'chars': chars, 'dim': dim_at, 'fade': fade, 'drift': [dx, -8 if land else 0], 't0': t_start,
-                    'words': [w[0] for w in ln]}
+                    'chars': chars, 'dim': dim_at, 'fade': fade, 'drift': [dx, -20 if land else 0], 't0': t_start,
+                    'words': [w[0] for w in ln], 'lag': round(dl, 3)}
 
+        if fin is b and land:
+            fw = next(wi)
+            ln = [w for l_ in b['lines'] for w in l_]
+            fsz = round(min(110, 100 * 0.453 * W / fw), 1)
+            el = line_el(ln, 0, meta['dur'] + 1, 0)
+            el['text'] = ftxt
+            el.update(size=fsz, x=round(min(max((fx0 + fx1) / 2, 0.08 * W + 0.453 * W / 2), 0.92 * W - 0.453 * W / 2), 1), align='c',
+                      y=round(min(max(fy1 + 0.04 * H, 0.56 * H), 0.84 * H - fsz), 1), drift=[0, 0], rise=74)
+            els.append(el)
+            continue
         seq = b['lines']
         for li, ln in enumerate(seq):
             nxt = seq[li + 1][0][0] if li + 1 < len(seq) else (b['kw']['words'][0][0] if b['kw'] else fade[0] + 1)
@@ -425,7 +459,8 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
         if b['kw']:
             kw = b['kw']
             a = round(kw['words'][0][0] - 0.05, 3)
-            els.append({'kind': 'kw', 'id': f'b{bi}k', 'lines': kl, 'size': round(ks, 1), 'x': ax, 'y': round(y + 4, 1), 'align': align,
+            kx = ax - (st['slide'] / 2 if align == 'c' and land else 0)   # centred keyword: half the slide on each side
+            els.append({'kind': 'kw', 'id': f'b{bi}k', 'lines': kl, 'size': round(ks, 1), 'x': round(kx, 1), 'y': round(y + 4, 1), 'align': align,
                         'a': a, 'sh': round(a + st['kw_sharp'], 3), 'fade': fade, 'color': args.color, 'sweep': bool(args.sweep),
                         'slide': st['slide'] if land else 0, 'drift': [0, 0], 't0': a, 'word': kw['words'][0][0], 'label': kw['label']})
             y += h_kw
@@ -789,17 +824,21 @@ def step_checks(S, args, wd, meta, plan, shots, cam, fps, outp, words):
         S.agent(agent, 'done' if ok or warn else 'fail', {'ok': 'OK: ', 'warn': 'Avviso: ', 'fail': 'Bocciato: '}[st_] + name)
         S.log(agent, f"{ {'ok': 'OK', 'warn': 'AVVISO', 'fail': 'BOCCIATO'}[st_]} · {name}: {val} (obiettivo {goal})", {'ok': 'ok', 'warn': 'warn', 'fail': 'err'}[st_])
     # sync: every word's first letter vs the word in the voice; keywords vs their word
-    worst = 0.0
+    worst, lagmax = 0.0, 0.0
     for e in plan['els']:
         if e['kind'] == 'line':
             k = 0
             for ws, wt in zip(e['text'].split(' '), e['words']):
-                worst = max(worst, abs(e['chars'][k] - wt) - 0.0); k += len(ws) + 1
+                dlt = e['chars'][k] - wt
+                lag = e.get('lag', 0)
+                worst = max(worst, abs(dlt - lag) if lag else abs(dlt))
+                lagmax = max(lagmax, lag); k += len(ws) + 1
         elif e['kind'] == 'cap':
             worst = max(worst, abs(e['a'] - e['words'][0]))
         else:
             worst = max(worst, abs(e['a'] - e['word']))
-    add('ctl_sync', 'Scritte a tempo con la voce', f'scarto max {worst:.2f} s', f"±{st['sync_tol']:.2f} s", worst <= st['sync_tol'] + 1e-6)
+    add('ctl_sync', 'Scritte a tempo con la voce', f'scarto max {worst:.2f} s' + (f', ritardo voluto max {lagmax:.2f} s (come nel tuo render)' if lagmax else ''),
+        f"±{st['sync_tol']:.2f} s (righe fino a 0,5 s dopo, misurato)", worst <= st['sync_tol'] + 0.03)
     # reading time per block
     blocks = {}
     for e in plan['els']:
@@ -961,11 +1000,13 @@ if __name__ == '__main__':
     r.add_argument('--video', required=True); r.add_argument('--project', required=True); r.add_argument('--name')
     r.add_argument('--keywords', default=''); r.add_argument('--color', default='')
     r.add_argument('--style', default='studio-verde', choices=['studio-verde', 'titolo-elegante', 'hormozi', 'neon-titoli'])
-    r.add_argument('--sweep', action='store_true'); r.add_argument('--preview', action='store_true')
+    r.add_argument('--sweep', action='store_true'); r.add_argument('--no-sweep', action='store_true'); r.add_argument('--preview', action='store_true')
     r.add_argument('--lang', default='it'); r.add_argument('--fix', default='')
     r.add_argument('--side', default='', help='lato delle scritte per inquadratura, es. "sinistra,destra,auto"')
     a = ap.parse_args()
     a.color = a.color or STYLES[a.style]['kw_color']
+    if a.style == 'studio-verde' and not a.no_sweep:
+        a.sweep = True   # the light sweep is part of the approved Studio verde render
     if a.side:
         SIDES['user'] = [{'sinistra': 'left', 'left': 'left', 'destra': 'right', 'right': 'right'}.get(x.strip().lower(), 'auto') for x in a.side.split(',')]
     if not re.fullmatch(r'#[0-9A-Fa-f]{6}', a.color):

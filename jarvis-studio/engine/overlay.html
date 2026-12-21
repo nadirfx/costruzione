@@ -16,7 +16,7 @@ let P,W,H,x,c=document.getElementById('c');
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp((t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;
 const eOut=t=>1-Math.pow(1-clamp(t),3),eIO=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 const hex=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
-function drift(e,t){const d=e.drift||[0,0];const u=clamp(t-e.t0,0,1.4);return [d[0]*u,d[1]*u]}
+function drift(e,t){const d=e.drift||[0,0];const u=clamp(t-e.t0,0,1.4);return [d[0]*u,d[1]*u+(e.rise?e.rise*(1-eOut(p(t,e.t0,e.t0+1))):0)]}
 function drawLine(e,t){
   if(t<e.chars[0])return;const fa=1-p(t,e.fade[0],e.fade[1]);if(fa<=0)return;
   x.font=`600 ${e.size}px IS`;const [dx,dy]=drift(e,t);
