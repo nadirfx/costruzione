@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Jarvis — Editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0C0F}
+a{color:#ECEEF1;text-decoration:none}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #0A0C0F; color: #ECEEF1; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 18px 32px; border-bottom: 1px solid #1E232B">
+    <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.08em">
+      <div style="width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0, #34E27A 40%, #0B5A2E 100%)"></div>JARVIS
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 600">
+      <a href="Main.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Team</a>
+      <a href="Editor.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #1A1F26; color: #ffffff">Editor</a>
+      <a href="Controlli.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Controlli</a>
+      <a href="Clienti.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Clienti</a>
+      <a href="Stili.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Stili</a>
+    </nav>
+    <div style="flex: 1"></div>
+    <div style="font-size: 14px; color: #9AA3AE">Lezione 02 · Studio verde · 3840×2160 · 60 fps</div>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px 0">
+    <section style="flex: 1 1 280px; max-width: 340px; background: #111419; border: 1px solid #1E232B; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">Trascrizione</h2>
+      <sc-for list="{{ words }}" as="w" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: baseline">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA3AE">{{ w.t }}</span>
+          <span style="font-size: 15px; line-height: 1.4; color: {{ w.color }}; font-weight: {{ w.weight }}">{{ w.text }}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0F1A12">
+        <div data-picture-slot style="position: absolute; inset: 0; background: #12201A; color: #5E6F64; font-size: 14px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 16px">Anteprima video</div>
+        <div style="position: absolute; left: 9%; top: 34%; display: flex; flex-direction: column; gap: 2px">
+          <div style="font-size: 26px; font-weight: 600; color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,.55), 0 0 26px rgba(255,255,255,.25)">di imparare</div>
+          <div style="font-size: 26px; font-weight: 600; color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,.55), 0 0 26px rgba(255,255,255,.25)">questa</div>
+          <div style="font-size: 64px; font-weight: 900; font-style: italic; line-height: 1; color: #00FE38; text-shadow: 0 0 14px rgba(0,254,56,.7), 0 0 40px rgba(0,254,56,.35)">ABILITÀ</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 14px">
+        <button type="button" aria-label="Riproduci" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ECEEF1; color: #0A0C0F; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>
+        </button>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px">00:01.72 / 00:07.10</span>
+      </div>
+    </section>
+
+    <section style="flex: 1 1 280px; max-width: 340px; background: #111419; border: 1px solid #1E232B; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">Parola selezionata · ABILITÀ</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="font-size: 13px; color: #9AA3AE">Colore (lo decidi tu)</div>
+        <div style="display: flex; gap: 10px">
+          <button type="button" aria-label="Verde neon" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid #ffffff; background: #00FE38"></button>
+          <button type="button" aria-label="Oro" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; background: #FFC531"></button>
+          <button type="button" aria-label="Rosso" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; background: #FF3B3B"></button>
+          <button type="button" aria-label="Blu" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; background: #3D8BFF"></button>
+        </div>
+      </div>
+      <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+        <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px">
+          <span><span style="display: block">{{ o.name }}</span><span style="display: block; font-size: 12px; color: #9AA3AE">{{ o.sub }}</span></span>
+          <input type="checkbox" defaultChecked="{{ o.on }}" style="width: 20px; height: 20px; accent-color: #34E27A">
+        </label>
+      </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+        <button type="button" style="padding: 13px; border-radius: 12px; border: 1px solid #2A313B; background: #161A20; color: #ECEEF1; font: inherit; font-size: 14px; font-weight: 600">Esporta in Premiere Pro</button>
+        <button type="button" style="padding: 13px; border-radius: 12px; border: 0; background: #34E27A; color: #06210F; font: inherit; font-size: 14px; font-weight: 700">Render 4K</button>
+      </div>
+    </section>
+  </div>
+
+  <section style="margin: 20px 24px 24px; background: #111419; border: 1px solid #1E232B; border-radius: 18px; padding: 16px 20px; overflow-x: auto">
+    <div style="min-width: 900px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA3AE">
+        <span></span>
+        <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr))"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span><span>6s</span><span>7s</span></div>
+      </div>
+      <sc-for list="{{ tracks }}" as="tr" hint-placeholder-count="7">
+        <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center">
+          <span style="font-size: 13px; color: #C9CED4">{{ tr.name }}</span>
+          <div style="position: relative; height: 30px; background: #0C0F13; border-radius: 8px">
+            <sc-for list="{{ tr.clips }}" as="c" hint-placeholder-count="2">
+              <div style="position: absolute; top: 3px; bottom: 3px; left: {{ c.l }}; width: {{ c.w }}; background: {{ tr.color }}; border-radius: 6px; padding: 0 8px; font-size: 11px; font-weight: 600; color: #0A0C0F; display: flex; align-items: center; overflow: hidden; white-space: nowrap">{{ c.t }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = (t, text, k) => ({ t, text, color: k ? '#00FE38' : '#D5D9DE', weight: k ? 800 : 500 });
+    const p = (a, b, t) => ({ l: (a / 7.1 * 100).toFixed(1) + '%', w: ((b - a) / 7.1 * 100).toFixed(1) + '%', t });
+    return {
+      words: [w('00:00.60', 'di imparare questa'), w('00:01.38', 'ABILITÀ', 1), w('00:02.10', 'spendibile e'), w('00:02.62', 'super ricercata', 1), w('00:03.30', 'dal mercato'), w('00:03.95', 'che ti apre porte a nuove'), w('00:05.10', 'OPPORTUNITÀ', 1), w('00:05.98', 'ogni singolo giorno')],
+      opts: [
+        { name: 'Bagliore esterno', sub: 'Stesso colore della scritta', on: true },
+        { name: 'Zoom in / zoom out', sub: '+8% in 0,38 s · ritorno 0,25 s', on: true },
+        { name: 'Light sweep', sub: 'Solo se lo chiedi', on: false },
+        { name: 'A tempo con la voce', sub: '±0,05 s · min 0,8 s a blocco', on: true }
+      ],
+      tracks: [
+        { name: 'Video', color: '#7C8794', clips: [p(0, 3.9, 'Frontale'), p(3.92, 5.9, 'Di lato'), p(5.92, 7.1, 'Larga')] },
+        { name: 'Scritte', color: '#E6E9ED', clips: [p(0.6, 2.0, 'di imparare questa'), p(2.1, 3.8, 'spendibile e'), p(3.95, 5.0, 'che ti apre'), p(5.98, 7.0, 'ogni singolo giorno')] },
+        { name: 'Parole chiave', color: '#00FE38', clips: [p(1.38, 2.0, 'ABILITÀ'), p(2.62, 3.8, 'super ricercata'), p(5.1, 5.9, 'OPPORTUNITÀ')] },
+        { name: 'Camera', color: '#5AA9FF', clips: [p(0, 2.5, '1,31× → 1,59×'), p(3.92, 5.9, 'Pan'), p(5.92, 6.4, 'Zoom out')] },
+        { name: 'Effetti', color: '#B59CFF', clips: [p(1.38, 1.62, 'Bagliore'), p(2.62, 2.86, 'Bagliore'), p(5.1, 5.34, 'Bagliore')] },
+        { name: 'SFX', color: '#FFB547', clips: [] },
+        { name: 'Voce', color: '#2E8B57', clips: [p(0.4, 7.0, '−14 LUFS')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

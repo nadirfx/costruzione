@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Jarvis — Stili</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Playfair+Display:ital,wght@1,800&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0C0F}
+a{color:#ECEEF1;text-decoration:none}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #0A0C0F; color: #ECEEF1; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 18px 32px; border-bottom: 1px solid #1E232B">
+    <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.08em">
+      <div style="width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0, #34E27A 40%, #0B5A2E 100%)"></div>JARVIS
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 600">
+      <a href="Main.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Team</a>
+      <a href="Editor.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Editor</a>
+      <a href="Controlli.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Controlli</a>
+      <a href="Clienti.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Clienti</a>
+      <a href="Stili.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #1A1F26; color: #ffffff">Stili</a>
+    </nav>
+  </header>
+
+  <div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+      <div>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.02em">Stili</h1>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #9AA3AE">Ogni stile ha i valori misurati dai tuoi riferimenti. Il colore delle parole chiave lo scegli tu.</p>
+      </div>
+      <button type="button" style="padding: 13px 18px; border-radius: 12px; border: 1px solid #2A313B; background: #161A20; color: #ECEEF1; font: inherit; font-size: 14px; font-weight: 600">Nuovo stile da un video</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #0E1A12; display: flex; flex-direction: column; justify-content: center; padding: 0 22px">
+          <div style="font-size: 15px; font-weight: 600; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.6)">di imparare questa</div>
+          <div style="font-size: 44px; font-weight: 900; font-style: italic; color: #00FE38; line-height: 1; text-shadow: 0 0 12px rgba(0,254,56,.7)">ABILITÀ</div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Studio verde</span><span style="font-size: 12px; font-weight: 700; color: #34E27A">Approvato</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">SF Pro · scrittura 20 lettere/s · bagliore bianco misurato</span>
+        </div>
+      </article>
+
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #0B0B0E; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 16px; text-align: center">
+          <div style="font-size: 30px; font-weight: 900; color: #fff; line-height: 1; text-shadow: 0 0 10px #FF3030, 0 0 26px #FF3030">NON È LA</div>
+          <div style="font-size: 30px; font-weight: 900; color: #fff; line-height: 1.05; text-shadow: 0 0 10px #FF3030, 0 0 26px #FF3030">RISPOSTA</div>
+          <div style="width: 120px; height: 5px; background: #FF3030; margin-top: 8px"></div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Neon titoli</span><span style="font-size: 12px; font-weight: 700; color: #9AA3AE">Da costruire</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">Bagliore colorato · tendina a barra · contatori UI</span>
+        </div>
+      </article>
+
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #1A120D; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 16px; text-align: center">
+          <div style="font-size: 13px; color: #fff">Quando tudo sai</div>
+          <div style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 38px; color: #FFD23F; line-height: 1.05; text-shadow: 0 0 12px rgba(255,210,63,.65)">Do controle</div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Titolo elegante</span><span style="font-size: 12px; font-weight: 700; color: #9AA3AE">Da costruire</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">Serif corsivo colorato · si accende in 0,25 s</span>
+        </div>
+      </article>
+
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #121212; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+          <div style="font-family: 'Oswald', sans-serif; font-weight: 700; font-style: italic; font-size: 30px; color: #fff; line-height: 1; text-shadow: 2px 2px 0 #000">OKAY, SO</div>
+          <div style="font-family: 'Oswald', sans-serif; font-weight: 700; font-style: italic; font-size: 30px; color: #FF2E4D; line-height: 1.05; text-shadow: 2px 2px 0 #000">I'M 17 NOW.</div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Hormozi</span><span style="font-size: 12px; font-weight: 700; color: #9AA3AE">Da costruire</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">2 righe bianco/rosso · condensato corsivo</span>
+        </div>
+      </article>
+
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #F2EEE6; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+          <div style="font-size: 15px; color: #222">still stuck at</div>
+          <div style="font-size: 40px; font-weight: 900; color: #E3262B; line-height: 1">growth?</div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Faceless cinetico</span><span style="font-size: 12px; font-weight: 700; color: #9AA3AE">Da costruire</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">Taglio ogni 0,7 s · sfondi chiaro/nero · oggetti 3D</span>
+        </div>
+      </article>
+
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #140C0C; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+          <div style="font-size: 14px; color: #8C8C8C">the more</div>
+          <div style="font-size: 34px; font-weight: 900; color: #FF2A2A; line-height: 1; text-shadow: 0 0 14px rgba(255,42,42,.6)">opportunities</div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Faceless scuro</span><span style="font-size: 12px; font-weight: 700; color: #9AA3AE">Da costruire</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">Rosso/bianco · sfocato → a fuoco · zoom nella parola</span>
+        </div>
+      </article>
+
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #241240; display: flex; align-items: center; justify-content: center; gap: 14px">
+          <div style="width: 56px; height: 64px; border-radius: 10px 10px 18px 18px; background: #8E4DFF; box-shadow: 0 0 22px rgba(142,77,255,.7); display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900">3</div>
+          <div style="font-size: 22px; font-weight: 800; font-style: italic; line-height: 1.1">Curiosity<br>hook</div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Capitoli</span><span style="font-size: 12px; font-weight: 700; color: #9AA3AE">Da costruire</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">Schede numerate · colore dalla luce della scena</span>
+        </div>
+      </article>
+
+      <article style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="height: 170px; background: #0D0F12; display: flex; flex-direction: column; justify-content: center; padding: 0 20px; gap: 6px">
+          <div style="display: inline-flex; align-self: flex-start; background: #fff; color: #FF7A1A; font-weight: 700; font-size: 15px; padding: 4px 10px; border-radius: 8px">Ventenne genera con l'AI</div>
+          <div style="display: inline-flex; align-self: flex-start; background: #fff; color: #111; font-weight: 700; font-size: 15px; padding: 4px 10px; border-radius: 8px">un film su se stesso</div>
+        </div>
+        <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">Notizia + 3 step</span><span style="font-size: 12px; font-weight: 700; color: #9AA3AE">Da costruire</span></div>
+          <span style="font-size: 13px; color: #9AA3AE; line-height: 1.4">Titolo giornale · cartelli neri · taglio ogni 1,5 s</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

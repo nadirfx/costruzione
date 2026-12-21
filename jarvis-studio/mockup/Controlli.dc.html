@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Jarvis — Controlli</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0C0F}
+a{color:#ECEEF1;text-decoration:none}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #0A0C0F; color: #ECEEF1; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Tight', system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 18px 32px; border-bottom: 1px solid #1E232B">
+    <div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: 0.08em">
+      <div style="width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0, #34E27A 40%, #0B5A2E 100%)"></div>JARVIS
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 600">
+      <a href="Main.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Team</a>
+      <a href="Editor.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Editor</a>
+      <a href="Controlli.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #1A1F26; color: #ffffff">Controlli</a>
+      <a href="Clienti.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Clienti</a>
+      <a href="Stili.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #9AA3AE">Stili</a>
+    </nav>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 32px">
+    <section style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+        <h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.02em">Controlli prima della consegna</h1>
+        <span style="padding: 8px 14px; border-radius: 999px; background: #2A1414; color: #FF7A7A; font-size: 14px; font-weight: 600">Non consegnabile · 1 bocciato</span>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #9AA3AE; max-width: 640px; line-height: 1.5">Il video parte solo quando tutto è verde. Ogni riga è una misura vera, non una spunta a mano.</p>
+      <div style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; overflow: hidden">
+        <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.2fr) 120px; gap: 12px; padding: 14px 20px; font-size: 12px; color: #9AA3AE; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid #1E232B">
+          <span>Controllo</span><span>Misurato</span><span>Obiettivo</span><span>Esito</span>
+        </div>
+        <sc-for list="{{ checks }}" as="c" hint-placeholder-count="9">
+          <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.2fr) 120px; gap: 12px; padding: 15px 20px; align-items: center; border-bottom: 1px solid #1A1F26">
+            <span style="font-size: 15px; font-weight: 600">{{ c.name }}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{ c.val }}</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA3AE">{{ c.goal }}</span>
+            <span style="justify-self: start; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.res }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 360px; max-width: 460px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">Confronto con il riferimento</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #161A20; color: #9AA3AE; font-size: 13px; display: flex; align-items: center; justify-content: center">Tuo render</div>
+          <span style="font-size: 13px; color: #9AA3AE">Riferimento · 1,70 s</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #161A20; color: #9AA3AE; font-size: 13px; display: flex; align-items: center; justify-content: center">Nostro</div>
+          <span style="font-size: 13px; color: #9AA3AE">Jarvis · 1,70 s</span>
+        </div>
+      </div>
+      <div style="background: #111419; border: 1px solid #1E232B; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 15px; font-weight: 700">Bagliore bianco: tuo vs nostro</div>
+        <div style="font-size: 13px; color: #9AA3AE">Luminosità in più per distanza dal bordo (1080p)</div>
+        <sc-for list="{{ glow }}" as="g" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 72px; gap: 10px; align-items: center; font-size: 13px">
+            <span style="font-family: 'JetBrains Mono', monospace; color: #9AA3AE">{{ g.d }}</span>
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <div style="height: 6px; width: {{ g.a }}; background: #ECEEF1; border-radius: 3px"></div>
+              <div style="height: 6px; width: {{ g.b }}; background: #34E27A; border-radius: 3px"></div>
+            </div>
+            <span style="font-family: 'JetBrains Mono', monospace">{{ g.txt }}</span>
+          </div>
+        </sc-for>
+        <div style="display: flex; gap: 16px; font-size: 12px; color: #9AA3AE">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #ECEEF1"></span>Tuo</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #34E27A"></span>Nostro</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ok = ['OK', '#10251A', '#34E27A'], ko = ['Bocciato', '#2A1414', '#FF7A7A'], wt = ['In attesa', '#161A20', '#9AA3AE'];
+    const c = (name, val, goal, r) => ({ name, val, goal, res: r[0], bg: r[1], fg: r[2] });
+    const g = (d, a, b) => ({ d, a: a + '%', b: b + '%', txt: a + ' / ' + b });
+    return {
+      checks: [
+        c('Scritte a tempo con la voce', '+0,12 s riga 3', '±0,05 s', ko),
+        c('Tempo di lettura', '0,9 s minimo', '≥ 0,8 s a blocco', ok),
+        c('Scritte fuori dalla faccia', '0 sovrapposizioni', '0', ok),
+        c('Safe zone Instagram', 'dentro', 'dentro', ok),
+        c('Secondi fermi', '0 su 7', '0', ok),
+        c('Effetti sotto la voce', '—', '≥ 6 dB sotto', wt),
+        c('Volume finale', '—', '−14 LUFS, picco ≤ −1 dB', wt),
+        c('Ortografia', 'ABILITÀ, OPPORTUNITÀ', 'À vere', ok),
+        c('Formato', '3840×2160 · 60 fps', '4K', ok)
+      ],
+      glow: [g('1–3 px', 83, 82), g('3–6 px', 55, 57), g('6–10 px', 45, 44), g('10–15 px', 33, 32), g('15–22 px', 23, 19), g('22–32 px', 14, 10)]
+    };
+  }
+}
+</script>
+</body>
+</html>
