@@ -35,6 +35,11 @@ Prova After Effects originale dell'utente: "Composizione 1" (1920×1080, 60 fps)
 - Valori di riferimento misurati nei reel analizzati (`docs/analisi-stile-editor.md`): **zoom in +9% in ~0,4 s** e **zoom out −7% in ~0,25 s**, circa uno ogni 1,6 s.
 - **Regola:** sui video nuovi, aggiungere un punch-in (+8/9% in ~0,35–0,4 s) quando entra una parola chiave e uno zoom out rapido (~0,25 s) per tornare, **sopra** al movimento di base della camera. Se l'utente dà un suo render con questi colpi, **misurarli** e usare i suoi valori.
 
+## Colore delle parole evidenziate (regola dell'utente, 21 dic 2026)
+- Il verde neon **#00FE38** è il colore **di default** di questo stile (in tema con lo studio verde).
+- **Quando l'utente indica un colore** per le parole evidenziate (per un video o per un cliente), si usa **quel colore**: testo, bagliore esterno e light sweep si adattano al colore scelto (il bagliore usa lo stesso colore, la luce che scorre resta bianca).
+- Se il colore cambia, va ricontrollata la leggibilità sullo sfondo del video.
+
 ## Audio
 - **Solo audio originale**, niente effetti sonori se non richiesti, normalizzato a **−14 LUFS** (picco −1 dB).
 
