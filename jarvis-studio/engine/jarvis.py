@@ -373,9 +373,13 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
         if land:
             # the side with more free room; right side preferred on a tie (keywords then slide away from the face)
             left = (fx0 - 0.07 * W) > 1.1 * (0.93 * W - fx1)
+            si = shots.index(shot)
+            sides = SIDES.get('user') or STYLES[args.style].get('sides') or []
+            if si < len(sides) and sides[si] in ('left', 'right'):
+                left = sides[si] == 'left'   # the reference / the user's instruction wins over free room
             if f'b{bi}' in flip:
                 left = not left
-            reg = (0.07 * W, fx0 - 0.02 * W) if left else (fx1 + 0.02 * W, 0.93 * W)
+            reg = (0.07 * W + 50, fx0 - 0.02 * W) if left else (fx1 + 0.02 * W, 0.93 * W)   # +50: room for the leftward drift
             regw = max(200, reg[1] - reg[0])
             kmax = st['kw_max'] if len(kl) == 1 else st['kw_max_multi']
             ks = min(kmax, 100 * (regw - st['slide']) / max(kw1)) if kl else 0
@@ -440,7 +444,8 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
 
 # ---- other styles measured from the reference videos (docs/analisi-riferimenti-2.md, -3.md) ----
 STYLES = {
-    'studio-verde': {'name': 'Studio verde', 'kw_color': '#00FE38'},
+    # sides: lato delle scritte per inquadratura, misurato sul render approvato (1ª inquadratura frontale: a sinistra)
+    'studio-verde': {'name': 'Studio verde', 'kw_color': '#00FE38', 'sides': ['left']},
     'titolo-elegante': {'name': 'Titolo elegante', 'kw_color': '#FFD23F', 'kw_font': 'NY', 'kw_entry': 'lightup', 'kw_size': 128,
                         'cap_font': 'IS', 'cap_weight': '600 ', 'cap_size': 44, 'cap_upper': False, 'cap_words': 3, 'cap_chars': 18,
                         'cap_glow': [[24, .55, '#FFFFFF'], [10, .7, '#FFFFFF']], 'cap_pop': False, 'two_lines': False},
@@ -626,6 +631,9 @@ def cam_face(f, land):
     return [cx - hw, cy - hh, cx + hw, cy + hh * 1.3]   # the detector stops at the mouth: keep the chin free too
 
 
+SIDES = {}
+
+
 def kw_lines(kw):
     ws = [w[2] for w in kw['words']]
     label = kw['label']
@@ -729,6 +737,10 @@ def step_render(S, args, wd, meta, plan, cam, fps):
         o = (g.astype(np.float32) * (1 - a) + ov[:, :, :3].astype(np.float32) * a).clip(0, 255).astype(np.uint8)
         wr.stdin.write(o.tobytes())
         if i % 60 == 0:
+            # a small frame of the edit just made, so Jarvis can show the video growing while it renders
+            jp = os.path.join(wd, f'live_{i:05d}.jpg')
+            cv2.imwrite(jp, cv2.cvtColor(cv2.resize(o, (640, int(640 * OH / OW))), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 80])
+            S.s.setdefault('live_frames', []).append({'t': round(i / fps, 2), 'file': jp})
             S.agent('montaggio', 'work', f'Video: fotogramma {i} di {n}')
     wr.stdin.close(); wr.wait(); rd.kill()
     if wr.returncode != 0:
@@ -951,8 +963,11 @@ if __name__ == '__main__':
     r.add_argument('--style', default='studio-verde', choices=['studio-verde', 'titolo-elegante', 'hormozi', 'neon-titoli'])
     r.add_argument('--sweep', action='store_true'); r.add_argument('--preview', action='store_true')
     r.add_argument('--lang', default='it'); r.add_argument('--fix', default='')
+    r.add_argument('--side', default='', help='lato delle scritte per inquadratura, es. "sinistra,destra,auto"')
     a = ap.parse_args()
     a.color = a.color or STYLES[a.style]['kw_color']
+    if a.side:
+        SIDES['user'] = [{'sinistra': 'left', 'left': 'left', 'destra': 'right', 'right': 'right'}.get(x.strip().lower(), 'auto') for x in a.side.split(',')]
     if not re.fullmatch(r'#[0-9A-Fa-f]{6}', a.color):
         sys.exit('Colore non valido: usa #RRGGBB')
     os.makedirs(WORK, exist_ok=True)

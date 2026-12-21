@@ -27,4 +27,5 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 ## Jarvis (montaggio automatico dal vivo)
 - App: https://claude.ai/artifact/DUWCTa7T96bp35QYXjZSoh (sorgente `jarvis-studio/v6/jarvis.html`, database: `live/*`, `projects/*`, `commands/*`).
 - Motore: `jarvis-studio/engine/` — leggi `README.md`. Quando l'utente manda un video parlato: `python3 jarvis.py run ...` in background, poi `python3 sync.py <id>` + ArtifactData batch a ogni passo, carica video e anteprime come asset, aggiorna `projects/<id>`.
+- Durante il render: carica l'ultimo `work/<id>/live_*.jpg` come asset e scrivi `work/<id>/live_src.json` ({src,t}) prima di `sync.py`, così il monitor di Jarvis mostra il video che cresce. A fine lavoro cancella gli asset dei fotogrammi live.
 - Checklist e stato: `docs/checklist-jarvis.md`. Analisi stili: `docs/analisi-*.md`.

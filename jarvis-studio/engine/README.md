@@ -12,6 +12,7 @@ python3 jarvis.py run --video IN.mp4 --project lezione-03 --name "Lezione 03" \
 - `--sweep`: light sweep sulle parole chiave (solo quando l'utente lo chiede).
 - `--preview`: anteprima veloce 1920 px / 30 fps. Senza: risoluzione piena (4K) a 60 fps.
 - `--fix "abilita=abilità"`: corregge l'ortografia della trascrizione.
+- `--side "sinistra,destra,auto"`: lato delle scritte per ogni inquadratura (vince sul lato scelto dal motore). Studio verde di default: 1ª inquadratura a sinistra, come nel render approvato.
 
 ## I 10 passi (ogni passo = un agente di Jarvis)
 1. Ricevo il video (JARVIS) · 2. Trascrizione parola per parola (Trascrittore, faster-whisper)
