@@ -1,0 +1,6 @@
+jarvis-studio/engine/fonts/
+jarvis-studio/engine/work/
+__pycache__/
+video/test-*/
+jarvis-studio/projects/test-*/
+jarvis-studio/projects/dbg/

@@ -1,0 +1,8 @@
+# Font necessari al motore (non nel repo: licenza Apple dell'utente).
+# Si scaricano dai pacchetti ufficiali Apple: SF-Pro.dmg e NY.dmg (developer.apple.com/fonts).
+SF-Pro-Display-Semibold.otf
+SF-Pro-Display-BlackItalic.otf
+SF-Pro-Display-HeavyItalic.otf
+SF-Pro-Display-Black.otf
+SF-Pro-Display-Heavy.otf
+NewYorkExtraLarge-BlackItalic.otf

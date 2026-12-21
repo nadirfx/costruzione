@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IS;src:url(fonts/SF-Pro-Display-Semibold.otf);font-weight:600}
+@font-face{font-family:IK;src:url(fonts/SF-Pro-Display-BlackItalic.otf)}
+@font-face{font-family:SFH;src:url(fonts/SF-Pro-Display-HeavyItalic.otf)}
+@font-face{font-family:SFB;src:url(fonts/SF-Pro-Display-Black.otf)}
+@font-face{font-family:SFX;src:url(fonts/SF-Pro-Display-Heavy.otf)}
+@font-face{font-family:NY;src:url(fonts/NewYorkExtraLarge-BlackItalic.otf)}
+html,body{margin:0;background:transparent;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+</style></head><body><canvas id="c"></canvas>
+<script>
+// Generic "Studio verde" text layer. Everything comes from window.PLAN (built by jarvis.py).
+// Units: 1080-tall design space (1920x1080 landscape or 1080x1920 vertical). Measured values: see stili/studio-verde/STILE.md.
+let P,W,H,x,c=document.getElementById('c');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,b)=>clamp((t-a)/(b-a)),L=(a,b,t)=>a+(b-a)*t;
+const eOut=t=>1-Math.pow(1-clamp(t),3),eIO=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const hex=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+function drift(e,t){const d=e.drift||[0,0];const u=clamp(t-e.t0,0,1.4);return [d[0]*u,d[1]*u]}
+function drawLine(e,t){
+  if(t<e.chars[0])return;const fa=1-p(t,e.fade[0],e.fade[1]);if(fa<=0)return;
+  x.font=`600 ${e.size}px IS`;const [dx,dy]=drift(e,t);
+  const fw=x.measureText(e.text).width;const X=(e.align==='c'?e.x-fw/2:e.x)+dx;const Y=e.y+e.size*.73+dy;
+  const dim=t>e.dim?L(1,.55,p(t,e.dim,e.dim+.2)):1;const g=Math.round(L(255,200,1-dim));
+  let shownW=0;for(let k=0;k<e.text.length;k++){if(t>=e.chars[k])shownW=x.measureText(e.text.slice(0,k+1)).width}
+  const ox=e.align==='c'?(fw-shownW)/2:0;
+  for(let k=0;k<e.text.length;k++){const ch=e.text[k];const u=clamp((t-e.chars[k])/0.05);if(u<=0)break;if(ch===' ')continue;
+    const cx=X+x.measureText(e.text.slice(0,k)).width+ox;
+    x.globalAlpha=fa*dim*Math.min(1,u*2.5);x.fillStyle=`rgb(${g},${g},${g})`;
+    for(const [b,al] of P.glowWhite){x.shadowColor=`rgba(255,255,255,${al})`;x.shadowBlur=b;x.fillText(ch,cx,Y)}
+    x.shadowBlur=0;x.fillText(ch,cx,Y)}
+  x.globalAlpha=1}
+function drawKW(e,t){
+  if(t<e.a)return;const fo=1-eIO(p(t,e.fade[0],e.fade[1]));if(fo<=0)return;
+  if(e.entry==='wipe'||e.entry==='lightup')return drawKW2(e,t,fo);
+  x.font=`${e.size}px ${e.font||'IK'}`;const a=clamp(p(t,e.a,e.a+.1))*fo;const col=e.color;
+  e.lines.forEach((ln,j)=>{
+    const sx=e.slide?e.slide*eOut(p(t,e.a,e.a+.75)):0; // keywords that move go left -> right
+    const [dx,dy]=drift(e,t);const inn=p(t,e.a+j*.1,e.sh+j*.12);const blur=(1-inn*inn)*26;const w=x.measureText(ln).width;
+    const X=(e.align==='c'?e.x-w/2:e.x)+sx+dx,Y=e.y+e.size*.78+j*e.size*.86+dy;
+    x.save();x.filter=blur>.4?`blur(${blur.toFixed(1)}px)`:'none';x.globalAlpha=a;x.fillStyle=col;
+    for(const [b,al] of [[58,.55],[26,.8],[9,.95]]){x.shadowColor=hex(col,al);x.shadowBlur=b;x.fillText(ln,X,Y)}x.shadowBlur=0;
+    if(e.sweep){const sp=p(t,e.a+.24+j*.06,e.a+.62+j*.06);if(sp>0&&sp<1){const bx=L(X+w*.10,X+w*.56,eOut(sp));const bw=w*.09;const pk=Math.min(.85,Math.sin(Math.PI*sp));
+      const gr=x.createLinearGradient(bx-bw,Y-e.size*.8,bx+bw,Y);gr.addColorStop(0,hex(col,0));gr.addColorStop(.5,`rgba(255,255,255,${pk})`);gr.addColorStop(1,hex(col,0));x.fillStyle=gr;x.fillText(ln,X,Y)}}
+    x.restore()})}
+
+function glowText(txt,X,Y,col,layers){for(const [b,al,c2] of layers){x.shadowColor=c2?hex(c2,al):hex(col,al);x.shadowBlur=b;x.fillText(txt,X,Y)}x.shadowBlur=0;x.fillText(txt,X,Y)}
+// title-style keywords: "lightup" (dark -> full colour with glow, no scale) and "wipe" (neon bar reveals the text left -> right)
+function drawKW2(e,t,fo){
+  x.font=`${e.size}px ${e.font}`;const [dx,dy]=drift(e,t);
+  e.lines.forEach((ln,j)=>{const w=x.measureText(ln).width;const X=(e.align==='c'?e.x-w/2:e.x)+dx;const Y=e.y+e.size*.8+j*e.size*.92+dy;
+    x.save();
+    if(e.entry==='lightup'){const u=eOut(p(t,e.a+j*.06,e.a+.25+j*.06));if(u<=0){x.restore();return}
+      x.globalAlpha=fo*Math.min(1,u*3);const k=.35+.65*u;const n=parseInt(e.color.slice(1),16);
+      x.fillStyle=`rgb(${Math.round((n>>16&255)*k)},${Math.round((n>>8&255)*k)},${Math.round((n&255)*k)})`;
+      glowText(ln,X,Y,e.color,[[40,.55*u],[16,.8*u]])}
+    else{const u=eOut(p(t,e.a+j*.08,e.a+.32+j*.08));if(u<=0){x.restore();return}
+      x.globalAlpha=fo;x.beginPath();x.rect(X-20,Y-e.size,(w+40)*u,e.size*1.25);x.clip();
+      x.fillStyle=e.text_color||'#FFFFFF';glowText(ln,X,Y,e.color,[[46,.75],[20,.9],[6,1]]);
+      if(j===e.lines.length-1){x.fillStyle=e.color;x.shadowColor=hex(e.color,.8);x.shadowBlur=18;x.fillRect(X,Y+e.size*.16,w*u,Math.max(4,e.size*.06))}}
+    x.restore()})}
+// phrase captions (hormozi / neon / elegant small words): pop in, replaced by the next one
+function drawCap(e,t){
+  if(t<e.a||t>=e.b)return;const u=eOut(p(t,e.a,e.a+.1));const sc=e.pop?(.88+.12*u):1;
+  x.save();x.globalAlpha=Math.min(1,u*2);
+  e.lines.forEach((ln,j)=>{x.font=`${e.weight||''}${e.size}px ${e.font}`;const w=x.measureText(ln.t).width;const Y=e.y+e.size*.82+j*e.size*e.lh;
+    x.save();x.translate(e.x,Y-e.size*.3);x.scale(sc,sc);if(e.skew)x.transform(1,0,-e.skew,1,0,0);
+    const X=-w/2,yy=e.size*.3;
+    if(e.hard){x.fillStyle='rgba(0,0,0,.85)';x.fillText(ln.t,X+e.hard,yy+e.hard)}
+    x.fillStyle=ln.c;if(e.glow)glowText(ln.t,X,yy,ln.g||ln.c,e.glow);else x.fillText(ln.t,X,yy);
+    x.restore()});
+  x.restore()}
+// bounding boxes (design units) for the checks: union over the element's visible life
+window.boxes=function(){const out=[];for(const e of P.els){if(e.kind==='line'){x.font=`600 ${e.size}px IS`;const w=x.measureText(e.text).width;const X=e.align==='c'?e.x-w/2:e.x;const d=e.drift||[0,0];
+    out.push({id:e.id,x0:Math.min(X,X+d[0]*1.4)-6,y0:e.y-6+Math.min(0,d[1]*1.4),x1:Math.max(X+w,X+w+d[0]*1.4)+6,y1:e.y+e.size*1.0+6+Math.max(0,d[1]*1.4),t0:e.chars[0],t1:e.fade[1]})}
+  else if(e.kind==='cap'){x.font=`${e.weight||''}${e.size}px ${e.font}`;const w=Math.max(...e.lines.map(l=>x.measureText(l.t).width));
+    out.push({id:e.id,x0:e.x-w/2-8,y0:e.y-6,x1:e.x+w/2+8,y1:e.y+e.size*(1+e.lh*(e.lines.length-1))+8,t0:e.a,t1:e.b})}
+  else{x.font=`${e.size}px ${e.font||'IK'}`;const w=Math.max(...e.lines.map(s=>x.measureText(s).width));const X=e.align==='c'?e.x-w/2:e.x;
+    out.push({id:e.id,x0:X-6,y0:e.y-6,x1:X+w+(e.slide||0)+6,y1:e.y+e.size*(1+.9*(e.lines.length-1))+14,t0:e.a,t1:e.fade[1]})}}return out};
+window.measure=function(font,txt){x.font=font;return x.measureText(txt).width};
+window.seek=function(t){x.setTransform(P.scale,0,0,P.scale,0,0);x.clearRect(0,0,W,H);for(const e of P.els){e.kind==='line'?drawLine(e,t):e.kind==='cap'?drawCap(e,t):drawKW(e,t)}};
+window.load=async function(plan){P=plan;W=plan.W;H=plan.H;c.width=W*plan.scale;c.height=H*plan.scale;c.style.width=W+'px';c.style.height=H+'px';x=c.getContext('2d');
+  for(const f of ['600 30px IS','100px IK','100px SFH','100px SFB','100px SFX','100px NY'])await document.fonts.load(f);await document.fonts.ready;seek(0);return true};
+window.fontsReady=Promise.all(['600 30px IS','100px IK','100px SFH','100px SFB','100px SFX','100px NY'].map(f=>document.fonts.load(f))).then(()=>{x=c.getContext('2d');window.ready=true});
+</script></body></html>
