@@ -11,6 +11,7 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - **Light sweep** (luce bianca che scorre sulla parola): solo **quando l'utente lo chiede**; quando lo chiede, come nello stile Studio verde (parte durante la messa a fuoco, rallenta, si spegne a metà parola, morbido).
 - **Effetto sulle scritte:** **bagliore esterno** (alone luminoso dello stesso colore della scritta), **non ombra esterna scura**. Nel render dell'utente le scritte bianche hanno il bagliore bianco e nessuna ombra.
 - **Zoom:** zoom in quando entra una parola evidenziata, zoom out per tornare.
+- **Leggibilità e tempo (regola dell'utente, 21 dic 2026):** ogni scritta entra **a tempo con la voce** (sulla parola detta, ±0,05 s) e resta a schermo abbastanza per essere letta: almeno ~0,3 s per parola e mai meno di 0,8 s per blocco, salvo stile misurato diverso. Controllo obbligatorio prima della consegna.
 - Valori di riferimento misurati: `stili/studio-verde/STILE.md`.
 
 ## Regole fisse dell'utente
