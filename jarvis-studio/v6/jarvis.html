@@ -100,6 +100,8 @@ form.cmd input,.inp{background:var(--p1);border:1px solid var(--ln2);border-radi
 .nt.done span{color:#6B7280;text-decoration:line-through}.ntt{border:0;background:rgba(255,209,102,.12);color:#FFD166;font:600 11.5px var(--mono);padding:4px 7px;border-radius:6px}
 .nn{display:inline-block;min-width:16px;font-size:10.5px;color:#0B0C0F;background:#FFD166;border-radius:8px;padding:0 4px;margin-left:3px}.nn:empty{display:none}
 .pt{position:relative}
+.sws{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-left:118px}.sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.15);background:var(--c);box-shadow:0 0 10px var(--c);padding:0}.sw.on{border-color:#fff}
+.del{color:#FF8A8A}
 .rng{font:11.5px var(--mono);color:#9CC2FF}
 .hovf{position:fixed;z-index:50;display:none;width:192px;height:108px;border-radius:8px;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 30px rgba(0,0,0,.5);pointer-events:none}
 .keys{position:absolute;inset:0;z-index:20;background:rgba(5,6,8,.6);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
@@ -336,6 +338,7 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
     <div class="sp sh" data-sp="t" role="separator" aria-orientation="horizontal" aria-label="Ridimensiona timeline"></div>
     <section class="pn pt" aria-label="Timeline">
       <div class="tlh"><h2 style="margin:0;font-size:13px;font-weight:600" id="seqTab">Sequenza</h2><span class="tc" id="tcBig">00:00:00:00</span><span class="adding" id="adding" aria-live="polite"></span>
+        <button class="ib rrb" id="bAddT" title="Aggiungi una scritta al playhead (T)">+ Scritta</button><button class="ib rrb" id="bAddK" title="Aggiungi una parola chiave al playhead (Shift+T)">+ Parola chiave</button>
         <button class="ib rrb" id="bNote" title="Aggiungi una nota al secondo attuale (M)">+ Nota</button>
         <label class="zm" for="zoom">Zoom<input type="range" id="zoom" min="1" max="12" step="0.25" value="1"></label></div>
       <div class="tlb" id="tlb" style="position:relative"><div class="hds" id="heads"></div><div class="tla" id="tla"><div class="spc" id="spc"></div><canvas id="tlCv"></canvas></div><div class="tip" id="tip"></div></div>
@@ -345,7 +348,7 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
    <div class="keys" id="keys" hidden role="dialog" aria-label="Scorciatoie da tastiera"><div class="kbox"><div class="pnh"><h2>Scorciatoie</h2><span class="gap"></span><button class="ib" id="keysX" aria-label="Chiudi">✕</button></div>
     <div class="kgrid"><span><kbd>Spazio</kbd> play / pausa</span><span><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> indietro 1 s · pausa · play</span><span><kbd>←</kbd> <kbd>→</kbd> un fotogramma</span><span><kbd>Home</kbd> <kbd>End</kbd> inizio · fine</span>
     <span><kbd>I</kbd> <kbd>O</kbd> entrata · uscita</span><span><kbd>X</kbd> togli entrata/uscita</span><span><kbd>M</kbd> nota al secondo</span><span><kbd>+</kbd> <kbd>−</kbd> zoom timeline</span>
-    <span><kbd>⌘</kbd> <kbd>Z</kbd> annulla</span><span><kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> ripeti</span><span><kbd>⌘</kbd> + rotella · zoom dove punti</span><span><kbd>?</kbd> questo pannello · <kbd>Esc</kbd> chiudi</span></div>
+    <span><kbd>⌘</kbd> <kbd>Z</kbd> annulla</span><span><kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> ripeti</span><span><kbd>⌘</kbd> + rotella · zoom dove punti</span><span><kbd>T</kbd> nuova scritta · <kbd>⇧</kbd> <kbd>T</kbd> nuova parola chiave</span><span><kbd>⌘</kbd> <kbd>D</kbd> duplica · <kbd>Canc</kbd> elimina</span><span><kbd>?</kbd> questo pannello · <kbd>Esc</kbd> chiudi</span></div>
     <p class="khint">Trascina le scritte nel monitor o i clip sulla timeline: si agganciano alle parole della voce, al playhead e agli altri clip.</p></div></div>
   </section>
   <section class="view" id="v-controlli" hidden>
@@ -573,7 +576,8 @@ $('bSafe').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAt
 $('bFull').addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else if(V.requestFullscreen){V.requestFullscreen().catch(()=>{$('bFull').title='Schermo intero non disponibile qui'})}});
 document.addEventListener('fullscreenchange',()=>{$('bFull').title=document.fullscreenElement?'Esci dallo schermo intero':'Schermo intero';requestAnimationFrame(layoutAll)});
 addEventListener('keydown',e=>{if(!V.hidden&&(e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')&&!e.target.closest('input,textarea')){e.preventDefault();e.shiftKey?redo():undo();return}
- if(V.hidden||e.target.closest('input,textarea,select,button[role=tab]'))return;const k=e.key;if(k==='m'||k==='M'){e.preventDefault();openNote();return}if(k==='i'||k==='I'){setIn();return}if(k==='o'||k==='O'){setOut();return}if(k==='x'||k==='X'){clearRange();return}if(k==='?'){toggleKeys();return}if(k==='Escape'){toggleKeys(false);$('noteBox').hidden=true;return}
+ if(!V.hidden&&(e.metaKey||e.ctrlKey)&&(e.key==='d'||e.key==='D')&&!e.target.closest('input,textarea')){e.preventDefault();dupSel();return}
+ if(V.hidden||e.target.closest('input,textarea,select,button[role=tab]'))return;const k=e.key;if(k==='m'||k==='M'){e.preventDefault();openNote();return}if(k==='i'||k==='I'){setIn();return}if(k==='o'||k==='O'){setOut();return}if(k==='x'||k==='X'){clearRange();return}if(k==='?'){toggleKeys();return}if(k==='t'||k==='T'){e.preventDefault();addEl(e.shiftKey?'kw':'line');return}if((k==='Delete'||k==='Backspace')&&sel){e.preventDefault();delSel();return}if(k==='Escape'){toggleKeys(false);$('noteBox').hidden=true;return}
  if(e.code==='Space'||k==='k'||k==='K'){e.preventDefault();k==='k'||k==='K'?pause():toggle()}else if(k==='ArrowLeft'){e.preventDefault();$('bPrev').click()}else if(k==='ArrowRight'){e.preventDefault();$('bNext').click()}
  else if(k==='j'||k==='J'){pause();seek(cur()-1)}else if(k==='l'||k==='L'){play()}else if(k==='Home')seek(0);else if(k==='End')seek(durOf());else if(k==='+'||k==='='){setZoom(zoom*1.25)}else if(k==='-'){setZoom(zoom/1.25)}});
 // ---------- filmstrip under the monitor ----------
@@ -590,7 +594,11 @@ const TRK=[['Camera','V5','Camera','#4C8DFF'],['Effetti','V4','Effetti','#9B87F5
 const RH=42,RUL=30,RB=4;let zoom=1,dirtyTL=true,hover=null,sel=null,rects=[],seen=new Map(),firstTL=true,flyT=null;
 const EYE='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>';
 const LCK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
-const tracksBy=()=>Object.fromEntries(((S.tl&&S.tl.tracks)||[]).map(t=>[t.name,t]));
+const EDT=new Set(['Scritte','Parole chiave','Camera','Effetti']);
+function tracksBy(){const base=((S.tl&&S.tl.tracks)||[]);if(!Object.keys(PATCH).length)return Object.fromEntries(base.map(t=>[t.name,t]));
+ const out={};base.forEach(t=>{out[t.name]=EDT.has(t.name)?{...t,clips:t.clips.filter(c=>{const id=c[6]?null:(()=>{const e=elFor(t.name,c);return e?e.id:null})();return !(id&&PATCH[id]&&PATCH[id].del)})}:t});
+ Object.entries(PATCH).forEach(([id,p])=>{if(!p.add||p.del)return;const a=p.add,name=a.kind==='kw'?'Parole chiave':'Scritte';const t0=a.kind==='kw'?a.a:a.chars[0];const lab=p.text||(a.kind==='kw'?a.lines.join(' '):a.text);
+  if(!out[name])out[name]={name,clips:[]};out[name]={...out[name],clips:[...out[name].clips,[t0,a.fade[1],lab,'grafico',[t0,a.fade[0]],{},id]]}});return out}
 const colorOf=n=>{const t=TRK.find(x=>x[0]===n);return (t&&t[3])||(okHex((S.job||{}).color)?S.job.color:'#00FE38')};
 function heads(){$('heads').innerHTML=`<div style="height:${RUL+RB}px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;padding:0 10px;font:600 11px var(--mono);color:#6B7280">${smpte(durOf())}</div>`+
  TRK.map(([n,c,l])=>`<div class="hd${hidT.has(n)?' off':''}" style="height:${RH}px"><b>${c}</b><span title="${esc(l)}">${esc(l)}</span><button data-eye="${esc(n)}" aria-pressed="${!hidT.has(n)}" aria-label="Mostra ${esc(l)}">${EYE}</button><button data-lock="${esc(n)}" aria-pressed="${lckT.has(n)}" aria-label="Blocca ${esc(l)}">${LCK}</button></div>`).join('')}
@@ -603,7 +611,7 @@ $('zoom').addEventListener('input',e=>setZoom(+e.target.value));
 function sizeTL(){const D=durOf()||1,w=tla.clientWidth;if(!w)return;$('spc').style.width=Math.max(w,D*pps()+24)+'px';const h=RUL+RB+TRK.length*RH;const dpr=Math.min(2,devicePixelRatio||1);
  tc.style.width=w+'px';tc.style.height=h+'px';tc.width=Math.round(w*dpr);tc.height=Math.round(h*dpr);tla.style.height=h+'px';dirtyTL=true}
 tla.addEventListener('scroll',()=>{dirtyTL=true});
-function rr(x,X,Y,W,H,r){r=Math.min(r,W/2,H/2);x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function rr(x,X,Y,W,H,r){W=Math.max(W,1);H=Math.max(H,1);r=Math.max(0,Math.min(r,W/2,H/2));x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
 function rendered(){const j=S.job;if(!j)return 0;if(j.status==='done')return 1;const m=/fotogramma (\d+) di (\d+)/.exec(((S.agents||{}).montaggio||{}).task||'');return m?m[1]/m[2]:0}
 function drawTL(now){const x=tc.getContext('2d');const dpr=tc.width/(tc.clientWidth||1);const w=tc.clientWidth,h=tc.clientHeight;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
  const D=durOf();const P=pps(),off=tla.scrollLeft,X0=12-off;const T=tracksBy();rects=[];let anim=false;
@@ -628,7 +636,7 @@ function drawTL(now){const x=tc.getContext('2d');const dpr=tc.width/(tc.clientWi
    const isSel=sel&&sel.k===k,isHov=hover&&hover.name===name&&hover.ci===ci;if(isSel||isHov){x.save();rr(x,cx+.5,cy+.5,cw-1,ch-1,6);x.strokeStyle=isSel?'#fff':'rgba(255,255,255,.5)';x.lineWidth=isSel?2:1;x.stroke();x.restore()}})});
  drawRange(x,X0,P,h);drawMarks(x,X0,P);if(snapLine!=null){const sx=X0+snapLine*P;x.fillStyle='#FFD166';x.fillRect(sx-.5,0,1,h)}if(D){const px=X0+cur()*P;x.fillStyle='#4C8DFF';x.fillRect(px-.75,0,1.5,h);x.beginPath();x.moveTo(px-7,0);x.lineTo(px+7,0);x.lineTo(px+7,9);x.lineTo(px,16);x.lineTo(px-7,9);x.closePath();x.fill()}
  if(Object.keys(T).length)firstTL=false;return anim}
-function hit(e){const r=tc.getBoundingClientRect();const X=e.clientX-r.left,Y=e.clientY-r.top;return {X,Y,r:rects.find(q=>X>=q.x0&&X<=q.x1&&Y>=q.y0&&Y<=q.y1)}}
+function hit(e){const r=tc.getBoundingClientRect();const X=e.clientX-r.left,Y=e.clientY-r.top;return {X,Y,r:rects.findLast(q=>X>=q.x0&&X<=q.x1&&Y>=q.y0&&Y<=q.y1)}}
 let scrub=false;
 let cDrag=null;
 tc.addEventListener('pointerdown',e=>{const {X,Y,r}=hit(e);const t=(X-12+tla.scrollLeft)/pps();if(Y<RUL+RB+2||!r){scrub=true;tc.setPointerCapture(e.pointerId);pause();seek(t);return}
@@ -654,7 +662,7 @@ function curves(name,c,e){if(e&&e.id)e=effEl(e.id)||e;const out=[];
  if(e&&e.kind==='cap')out.push(['Opacità','%',t=>t<e.a||t>=e.b?0:100*Math.min(1,2*eOut(pr(t,e.a,e.a+.1)))]);
  return out}
 let selCurves=[];
-function select(name,c,quiet){const k=name+'|'+c[0]+'|'+c[2];sel={k,name,c};dirtyTL=true;const base=elFor(name,c);const e=base?effEl(base.id):null;const col=colorOf(name);const props=c[5]||{};selCurves=curves(name,c,e);if(quiet&&$('insp').contains(document.activeElement)&&document.activeElement.closest('.edf')){drawCurves();return}
+function select(name,c,quiet){const k=name+'|'+c[0]+'|'+c[2];sel={k,name,c};dirtyTL=true;const base=c[6]?baseOf(c[6]):elFor(name,c);const e=base?effEl(base.id):null;const col=colorOf(name);const props=c[5]||{};selCurves=curves(name,c,e);if(quiet&&$('insp').contains(document.activeElement)&&document.activeElement.closest('.edf')){drawCurves();return}
  const rows=Object.entries(props).map(([a,b])=>{const s=String(b);const m=/#[0-9A-Fa-f]{6}/.exec(s);return `<div class="pr2 full"><span>${esc(a)}</span><em>${m?`<span class="sw" style="background:${m[0]}"></span>`:''}${esc(s)}</em></div>`}).join('');
  $('insp').innerHTML=`<div class="ih"><span class="tag"><i style="background:${esc(col)}"></i>${esc(name)} · ${esc((NAME[c[3]]||c[3]||'').toString())}</span><h3>${esc(c[2])}</h3><p>${smpte(c[0])} → ${smpte(c[1])}</p></div>
   ${selCurves.length?`<div class="grp"><b>Keyframe</b>${selCurves.map((q,i)=>`<div class="pr2"><span>${esc(q[0])} <em id="cv${i}v"></em></span><canvas id="cv${i}" width="236" height="52" aria-label="Curva ${esc(q[0])}"></canvas></div>`).join('')}</div>`:''}
@@ -665,24 +673,28 @@ function select(name,c,quiet){const k=name+'|'+c[0]+'|'+c[2];sel={k,name,c};dirt
 function editForm(e,base){const p=PATCH[e.id]||{};const txt=e.kind==='line'?e.text:e.kind==='kw'?e.lines.join(' / '):e.lines.map(l=>l.t).join(' / ');
  return `<div class="grp"><b>Modifica</b><div class="edf" data-id="${esc(e.id)}">
   <label>Testo<input type="text" data-f="text" value="${esc(txt)}"></label>
-  ${e.kind==='kw'?`<label>Colore<span class="row2"><input type="color" data-f="color" value="${esc(e.color)}"><span class="hint">${esc(e.color)}</span></span></label>`:''}
+  ${e.kind==='kw'?`<label>Colore<span class="row2"><input type="color" data-f="color" value="${esc(e.color)}"><span class="hint">${esc(e.color)}</span></span></label>
+  <div class="sws">${SWATCH.map(([c,n])=>`<button class="sw${String(e.color).toUpperCase()===c?' on':''}" data-f="sw" data-c="${c}" style="--c:${c}" title="${n}" aria-label="${n}"></button>`).join('')}<button class="ib rrb" data-f="swall" title="Usa questo colore su tutte le parole chiave">Su tutte</button></div>`:''}
   <label>Dimensione<input type="number" data-f="size" min="20" max="300" step="1" value="${Math.round(e.size)}"></label>
   <label>Posizione X<input type="number" data-f="x" step="1" value="${Math.round(e.x)}"></label>
   <label>Posizione Y<input type="number" data-f="y" step="1" value="${Math.round(e.y)}"></label>
   <label>Sposta (s)<input type="number" data-f="dt" step="${(1/fpsOf()).toFixed(4)}" value="${(+p.dt||0).toFixed(3)}"></label>
   ${e.kind==='kw'?`<label>Light sweep<input type="checkbox" data-f="sweep" ${e.sweep?'checked':''}></label>`:''}
-  <div class="row2"><button class="ib rrb" data-f="reset" ${PATCH[e.id]?'':'disabled'}>Ripristina originale</button><span class="hint">Trascina la scritta nel monitor o il clip sulla timeline.</span></div></div></div>`}
+  <div class="row2"><button class="ib rrb" data-f="dup" title="Duplica (Cmd+D)">Duplica</button><button class="ib rrb del" data-f="del" title="Elimina (Canc)">Elimina</button></div>
+  <div class="row2"><button class="ib rrb" data-f="reset" ${PATCH[e.id]&&!(PATCH[e.id].add&&Object.keys(PATCH[e.id]).length===1)?'':'disabled'}>Ripristina originale</button><span class="hint">Trascina la scritta nel monitor o il clip sulla timeline.</span></div></div></div>`}
 let formSnap=null;
 $('insp').addEventListener('focusin',e=>{if(e.target.closest('.edf'))formSnap=JSON.stringify(PATCH)});
-function formEdit(t,live){const box=t.closest('.edf');if(!box)return;const id=box.dataset.id,f=t.dataset.f;const base=(S.plan.els||[]).find(x=>x.id===id);if(!base)return;
- if(f==='reset'){const sn=JSON.stringify(PATCH);delete PATCH[id];changed();commit(sn);return}
+function formEdit(t,live){const box=t.closest('.edf');if(!box)return;const id=box.dataset.id,f=t.dataset.f;const base=baseOf(id);if(!base)return;
+ if(f==='reset'){const sn=JSON.stringify(PATCH);if(PATCH[id]&&PATCH[id].add)PATCH[id]={add:PATCH[id].add};else delete PATCH[id];changed();commit(sn);return}
+ if(f==='del'){delSel();return}if(f==='dup'){dupSel();return}if(f==='sw'){const sn=JSON.stringify(PATCH);setPatch(id,{color:t.dataset.c.toUpperCase()===String(base.color).toUpperCase()?'':t.dataset.c});commit(sn);return}
+ if(f==='swall'){const sn=JSON.stringify(PATCH);const col=(effEl(id)||{}).color;EP().els.filter(e=>e.kind==='kw').forEach(e=>{const b=baseOf(e.id);setPatch(e.id,{color:b&&String(b.color).toUpperCase()===String(col).toUpperCase()?'':col})});commit(sn);return}
  let ch={};if(f==='text'){const bt=base.kind==='line'?base.text:base.kind==='kw'?base.lines.join(' / '):base.lines.map(l=>l.t).join(' / ');ch.text=t.value.trim()===bt?'':t.value.trim()}
  else if(f==='color')ch.color=t.value.toUpperCase()===String(base.color).toUpperCase()?'':t.value.toUpperCase();else if(f==='size')ch.size=Math.abs(+t.value-base.size)<.5?'':+t.value;
  else if(f==='x')ch.dx=Math.round(+t.value-base.x);else if(f==='y')ch.dy=Math.round(+t.value-base.y);else if(f==='dt')ch.dt=Math.round(+t.value*1000)/1000;else if(f==='sweep')ch.sweep=t.checked===!!base.sweep?null:t.checked;
  setPatch(id,ch);if(!live){commit(formSnap||JSON.stringify(PATCH));formSnap=JSON.stringify(PATCH)}else{drawCurves()}}
 $('insp').addEventListener('input',e=>{if(e.target.matches('input[type=color],input[type=number]'))formEdit(e.target,true)});
 $('insp').addEventListener('change',e=>{if(e.target.matches('.edf input'))formEdit(e.target,false)});
-$('insp').addEventListener('click',e=>{const b=e.target.closest('[data-f=reset]');if(b)formEdit(b,false)});
+$('insp').addEventListener('click',e=>{const b=e.target.closest('[data-f=reset],[data-f=del],[data-f=dup],[data-f=sw],[data-f=swall]');if(b){b.blur();formEdit(b,false)}});
 function drawCurves(){if(!sel)return;const c=sel.c,a=c[0],b=Math.max(c[1],a+.01),t=cur();
  selCurves.forEach((q,i)=>{const el=$('cv'+i);if(!el)return;const x=el.getContext('2d'),W=el.width,H=el.height;x.clearRect(0,0,W,H);const N=80;const vs=[];for(let k=0;k<=N;k++)vs.push(q[2](a+(b-a)*k/N));let mn=Math.min(...vs),mx=Math.max(...vs);if(mx-mn<1e-6){mx=mn+1}
   x.strokeStyle='#4C8DFF';x.lineWidth=2;x.beginPath();vs.forEach((v,k)=>{const X=4+(W-8)*k/N,Y=H-5-(H-10)*(v-mn)/(mx-mn);k?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
@@ -722,7 +734,10 @@ function applyPatch(e,p){const dt=+p.dt||0;if(dt){['a','sh','b','t0','dim','word
  e.x+=+p.dx||0;e.y+=+p.dy||0;if(p.size)e.size=+p.size;if(p.color&&e.kind==='kw'&&okHex(p.color))e.color=p.color;if('sweep' in p&&e.kind==='kw')e.sweep=!!p.sweep;
  if(p.text){const t=String(p.text).slice(0,80);if(e.kind==='line'){const c0=e.chars[0],c1=e.chars[e.chars.length-1];e.text=t;e.chars=[...t].map((_,i)=>c0+(c1-c0)*i/Math.max(1,t.length-1))}
   else if(e.kind==='kw'){e.lines=t.split('/').map(x=>x.trim()).filter(Boolean)}else if(e.kind==='cap'){const ps=t.split('/').map(x=>x.trim());e.lines=e.lines.map((ln,i)=>({...ln,t:ps[i]??ln.t}))}}}
-function EP(){if(epCache)return epCache;const P=S.plan;if(!P||!P.els)return P;epCache={...P,els:P.els.map(e=>{const c=JSON.parse(JSON.stringify(e));const p=PATCH[e.id];if(p)applyPatch(c,p);return c})};return epCache}
+function EP(){if(epCache)return epCache;const P=S.plan;if(!P||!P.els)return P;
+ const els=P.els.filter(e=>!(PATCH[e.id]&&PATCH[e.id].del)).map(e=>{const c=JSON.parse(JSON.stringify(e));const p=PATCH[e.id];if(p)applyPatch(c,p);return c});
+ Object.entries(PATCH).forEach(([id,p])=>{if(p.add&&!p.del){const c=JSON.parse(JSON.stringify(p.add));c.id=id;applyPatch(c,p);els.push(c)}});epCache={...P,els};return epCache}
+const baseOf=id=>((S.plan&&S.plan.els)||[]).find(x=>x.id===id)||(PATCH[id]&&PATCH[id].add?{...PATCH[id].add,id}:null);
 const nEdits=()=>Object.keys(PATCH).length;
 function changed(){epCache=null;dirty=dirtyTL=true;edBadge()}
 function setPatch(id,ch){const p={...(PATCH[id]||{}),...ch};Object.keys(p).forEach(k=>{if(p[k]===0||p[k]===''||p[k]==null)delete p[k]});if(Object.keys(p).length)PATCH[id]=p;else delete PATCH[id];changed()}
@@ -734,10 +749,10 @@ function scheduleSave(){edState='salvataggio…';edBadge();clearTimeout(saveT);s
  try{await DB.doc('edits/'+id).set({patches:PATCH,at:Date.now()});edState='salvate';edBadge()}catch(_){edState='non salvate: su questa pagina puoi solo guardare';edBadge()}},700)}
 function watchEdits(){const id=S.job&&S.job.id;if(!DB||!id||edFor===id)return;edFor=id;if(edUnsub){try{edUnsub()}catch(_){}}
  edUnsub=DB.doc('edits/'+id).onSnapshot(s=>{if(saveT&&edState==='salvataggio…')return;const d=s.exists?s.data():null;const np=(d&&d.patches)||{};if(JSON.stringify(np)!==JSON.stringify(PATCH)){PATCH=JSON.parse(JSON.stringify(np));changed();refreshSel()}if(d&&nEdits())edState='salvate';edBadge()},()=>{})}
-const idOf=(name,c)=>{const e=elFor(name,c);return e?e.id:null};
+const idOf=(name,c)=>{if(c[6])return c[6];const e=elFor(name,c);return e?e.id:null};
 const effEl=id=>{const P=EP();return P&&P.els?P.els.find(e=>e.id===id):null};
 const clipShift=(name,c)=>{const id=idOf(name,c);return id&&PATCH[id]?(+PATCH[id].dt||0):0};
-function refreshSel(){if(sel)select(sel.name,sel.c,true)}
+function refreshSel(){if(!sel)return;const id=idOf(sel.name,sel.c);if(id&&PATCH[id]&&PATCH[id].del){sel=null;return}if(sel.c[6]&&!PATCH[sel.c[6]]){sel=null;return}select(sel.name,sel.c,true)}
 $('bUndo').addEventListener('click',undo);$('bRedo').addEventListener('click',redo);
 $('bRerender').addEventListener('click',async()=>{const j=S.job||{};const msg=$('rrMsg');if(!DB||!j.id){msg.textContent='Collegamento non pronto.';return}
  const d=new Date();try{await DB.collection('commands').add({text:`Rifai il render 4K di "${j.title||j.id}" con le modifiche dell'editor (${nEdits()})`,kind:'render',project:j.id,at:d.getTime(),when:d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),status:'in coda'});
@@ -832,6 +847,21 @@ $('bDl').addEventListener('click',async()=>{const msg=t=>{$('rrMsg').textContent
 function toggleKeys(on){$('keys').hidden=on===undefined?!$('keys').hidden:!on}
 $('bKeys').addEventListener('click',()=>toggleKeys());$('keysX').addEventListener('click',()=>toggleKeys(false));
 
+// ---------- add / duplicate / delete elements ----------
+const SWATCH=[['#00FE38','Verde neon'],['#FFD166','Oro'],['#FF2E4D','Rosso'],['#4C8DFF','Blu'],['#B26BFF','Viola'],['#FFFFFF','Bianco']];
+const selId=()=>sel?idOf(sel.name,sel.c):null;
+function kwColor(){const k=(EP()&&EP().els||[]).find(e=>e.kind==='kw');return k?k.color:'#00FE38'}
+function addEl(kind){const P=S.plan;if(!P||!P.els)return;pause();const t=Math.round(cur()*1000)/1000,D=durOf()||t+2;const end=Math.min(D,t+2);const id='u'+Date.now().toString(36);let a;
+ const sh=(P.shots||[]).find(x=>t>=x.t0&&t<x.t1);const left=!sh||!sh.face||((sh.face[0]+sh.face[2])/2)>.5;const x0=left?P.W*.07:P.W*.62;
+ if(kind==='kw'){a={kind:'kw',lines:['PAROLA'],size:147,x:x0,y:P.H*.36,align:'l',a:t,sh:t+.32,fade:[Math.max(t+.9,end-.1),end],color:kwColor(),sweep:(P.els||[]).some(e=>e.kind==='kw'&&e.sweep),slide:80,drift:[0,0],t0:t,word:t+.05,label:'parola'}}
+ else{const txt='nuova scritta';a={kind:'line',text:txt,size:76,x:x0,y:P.H*.34,align:'l',chars:[...txt].map((_,i)=>t+i*.05),dim:Math.max(t+.9,end-.4),fade:[Math.max(t+.9,end-.1),end],drift:[0,0],t0:t,lag:0}}
+ const sn=JSON.stringify(PATCH);PATCH[id]={add:a};changed();commit(sn);selectId(id);setTimeout(()=>{const i=$('insp').querySelector('.edf input[data-f=text]');if(i){i.focus();i.select()}},60)}
+function selectId(id){const T=tracksBy();for(const [n,t] of Object.entries(T)){if(n!=='Scritte'&&n!=='Parole chiave')continue;const c=t.clips.find(c=>idOf(n,c)===id);if(c){select(n,c);return}}}
+function dupSel(){const id=selId();if(!id)return;const e=effEl(id);if(!e)return;const c=JSON.parse(JSON.stringify(e));delete c.id;c.y+=Math.round(c.size*1.1);const nid='u'+Date.now().toString(36);
+ const sn=JSON.stringify(PATCH);PATCH[nid]={add:c};changed();commit(sn);selectId(nid)}
+function delSel(){const id=selId();if(!id)return;const sn=JSON.stringify(PATCH);if(PATCH[id]&&PATCH[id].add)delete PATCH[id];else PATCH[id]={...(PATCH[id]||{}),del:true};
+ sel=null;$('insp').innerHTML='<div class="iemp">Elemento eliminato. Cmd+Z per annullare.</div>';changed();commit(sn)}
+$('bAddT').addEventListener('click',()=>addEl('line'));$('bAddK').addEventListener('click',()=>addEl('kw'));
 // ---------- frame loop ----------
 function place(){const t=cur(),D=durOf();$('tcCur').textContent=smpte(t);$('tcBig').textContent=smpte(t);$('tcDur').textContent=smpte(D);
  let hit2=-1;for(let i=0;i<words.length;i++){if(words[i][0]<=t+1e-3)hit2=i;else break}const on=document.querySelector('.tw.on');if(on&&on.dataset.i!=hit2)on.classList.remove('on');const el=document.querySelector(`.tw[data-i="${hit2}"]`);if(el)el.classList.add('on');

@@ -675,6 +675,35 @@ def apply_edits(plan, ed):
     """Patches from the editor, per element id: dx, dy (design px), dt (s), text, color, size, sweep."""
     patches = ed.get('patches', ed)
     n = 0
+    # elements deleted in the editor
+    gone = {k for k, p in patches.items() if isinstance(p, dict) and p.get('del')}
+    if gone:
+        plan['els'] = [e for e in plan['els'] if e['id'] not in gone]
+        n += len(gone)
+    # elements added in the editor (text or keyword), built with the same fields the overlay uses
+    for k, p in patches.items():
+        a = isinstance(p, dict) and p.get('add')
+        if not a or p.get('del') or a.get('kind') not in ('line', 'kw'):
+            continue
+        e = json.loads(json.dumps(a))
+        e['id'] = k
+        try:
+            for f2 in ('size', 'x', 'y'):
+                e[f2] = float(e[f2])
+            e['fade'] = [float(v) for v in e['fade']][:2]
+            if e['kind'] == 'line':
+                e['text'] = str(e['text'])[:80]
+                e['chars'] = [float(v) for v in e['chars']]
+            else:
+                e['lines'] = [str(x)[:40] for x in e['lines']][:3]
+                for f2 in ('a', 'sh', 'word', 't0'):
+                    e[f2] = float(e[f2])
+                if not re.fullmatch(r'#[0-9A-Fa-f]{6}', str(e.get('color', ''))):
+                    e['color'] = '#00FE38'
+        except (KeyError, TypeError, ValueError):
+            continue
+        e['added'] = True
+        plan['els'].append(e)
     for e in plan['els']:
         p = patches.get(e['id'])
         if not p:
@@ -885,6 +914,8 @@ def step_checks(S, args, wd, meta, plan, shots, cam, fps, outp, words):
     # sync: every word's first letter vs the word in the voice; keywords vs their word
     worst, lagmax = 0.0, 0.0
     for e in plan['els']:
+        if e.get('added'):   # placed by hand in the editor: the user's timing wins
+            continue
         if e['kind'] == 'line':
             k = 0
             for ws, wt in zip(e['text'].split(' '), e['words']):
@@ -901,7 +932,9 @@ def step_checks(S, args, wd, meta, plan, shots, cam, fps, outp, words):
     # reading time per block
     blocks = {}
     for e in plan['els']:
-        bid = e['id'] if e['id'].startswith('p') else e['id'].split('l')[0].split('k')[0]
+        if e.get('added'):
+            continue
+        bid = e['id'] if e['id'].startswith(('p', 'u')) else e['id'].split('l')[0].split('k')[0]
         t0 = e['chars'][0] if e['kind'] == 'line' else e['a']
         nw = len(e['text'].split()) if e['kind'] in ('line', 'cap') else sum(len(l_.split()) for l_ in e['lines'])
         b = blocks.setdefault(bid, [9e9, 0, 0]); b[0] = min(b[0], t0); b[1] = e['fade'][0]; b[2] += nw
