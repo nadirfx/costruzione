@@ -29,6 +29,7 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - Motore: `jarvis-studio/engine/` — leggi `README.md`. Quando l'utente manda un video parlato: `python3 jarvis.py run ...` in background, poi `python3 sync.py <id>` + ArtifactData batch a ogni passo, carica video e anteprime come asset, aggiorna `projects/<id>`.
 - Editor (anteprima dal vivo): dopo il passo audio il motore crea `work/<id>/proxy.mp4`, `strip.jpg`, `plan.json`, `cam.json`. Caricali come asset (proxy + strip), scrivi `work/<id>/media.json` ({"proxy":url,"stripSrc":url}) e manda `live/plan` con `sync.py`: così l'utente vede il montaggio nel monitor prima che finisca il render.
 - Durante il render: carica l'ultimo `work/<id>/live_*.jpg` come asset e scrivi `work/<id>/live_src.json` ({src,t}) prima di `sync.py`, così il monitor di Jarvis mostra il video che cresce. A fine lavoro cancella gli asset dei fotogrammi live.
+- Modifiche dall'editor: l'app salva `edits/<id>` ({patches}) e mette in `commands` la richiesta di render. Quando l'utente scrive "esegui": leggi `commands` e `edits/<id>` con ArtifactData (out_dir), poi `python3 jarvis.py run ... --edits <file>` (stesso id, stesse opzioni) e segna il comando come fatto.
 - Checklist e stato: `docs/checklist-jarvis.md`. Analisi stili: `docs/analisi-*.md`.
 
 ## Approvato dall'utente il 22 dic 2026 (da tenere SEMPRE nei suoi video)

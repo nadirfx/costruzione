@@ -671,6 +671,48 @@ def cam_face(f, land):
 SIDES = {}
 
 
+def apply_edits(plan, ed):
+    """Patches from the editor, per element id: dx, dy (design px), dt (s), text, color, size, sweep."""
+    patches = ed.get('patches', ed)
+    n = 0
+    for e in plan['els']:
+        p = patches.get(e['id'])
+        if not p:
+            continue
+        n += 1
+        dt = float(p.get('dt', 0) or 0)
+        if dt:
+            for k in ('a', 'sh', 'b', 't0', 'dim', 'word'):
+                if k in e and isinstance(e[k], (int, float)):
+                    e[k] = round(e[k] + dt, 3)
+            for k in ('fade', 'chars', 'words'):
+                if k in e:
+                    e[k] = [round(v + dt, 3) for v in e[k]]
+        e['x'] = round(e['x'] + float(p.get('dx', 0) or 0), 1)
+        e['y'] = round(e['y'] + float(p.get('dy', 0) or 0), 1)
+        if p.get('size'):
+            e['size'] = float(p['size'])
+        if p.get('color') and e['kind'] == 'kw' and re.fullmatch(r'#[0-9A-Fa-f]{6}', p['color']):
+            e['color'] = p['color']
+        if 'sweep' in p and e['kind'] == 'kw':
+            e['sweep'] = bool(p['sweep'])
+        if p.get('text'):
+            t = str(p['text'])[:80]
+            if e['kind'] == 'line':
+                c0, c1 = e['chars'][0], e['chars'][-1]
+                e['text'] = t
+                e['chars'] = [round(c0 + (c1 - c0) * i / max(1, len(t) - 1), 3) for i in range(len(t))]
+            elif e['kind'] == 'kw':
+                e['lines'] = t.split('/') if '/' in t else [t]
+                e['lines'] = [x.strip() for x in e['lines'] if x.strip()]
+            elif e['kind'] == 'cap':
+                parts = [x.strip() for x in t.split('/')]
+                for i, ln in enumerate(e['lines']):
+                    if i < len(parts):
+                        ln['t'] = parts[i]
+    return n
+
+
 def kw_lines(kw):
     ws = [w[2] for w in kw['words']]
     label = kw['label']
@@ -978,6 +1020,10 @@ def run(args):
             plan = layout(flips)
             cam = cam_curve(meta, shots, plan, n, fps)
         _, plan, cam = best
+        if args.edits:   # the user's changes made in the Jarvis editor win over the automatic layout
+            n_ed = apply_edits(plan, json.load(open(args.edits)))
+            cam = cam_curve(meta, shots, plan, n, fps)
+            S.log('grafico', f'Applicate {n_ed} modifiche fatte da te nell\'editor di Jarvis.')
         S.s['timeline'] = build_timeline(meta, shots, plan, cam, fps); S.save()
         S.agent('regista', 'done', 'Struttura approvata'); S.agent('montaggio', 'work', 'In attesa del render')
         go('audio', step_audio, S, wd); S.agent('mixer', 'done', '−14 LUFS'); S.agent('audio', 'done', 'Audio pronto')
@@ -1023,6 +1069,7 @@ if __name__ == '__main__':
     r.add_argument('--style', default='studio-verde', choices=['studio-verde', 'titolo-elegante', 'hormozi', 'neon-titoli'])
     r.add_argument('--sweep', action='store_true'); r.add_argument('--no-sweep', action='store_true'); r.add_argument('--preview', action='store_true')
     r.add_argument('--lang', default='it'); r.add_argument('--fix', default='')
+    r.add_argument('--edits', default='', help='file JSON delle modifiche fatte nell\'editor di Jarvis')
     r.add_argument('--side', default='', help='lato delle scritte per inquadratura, es. "sinistra,destra,auto"')
     a = ap.parse_args()
     a.color = a.color or STYLES[a.style]['kw_color']
