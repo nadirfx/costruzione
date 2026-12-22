@@ -675,6 +675,13 @@ def apply_edits(plan, ed):
     """Patches from the editor, per element id: dx, dy (design px), dt (s), text, color, size, sweep."""
     patches = ed.get('patches', ed)
     n = 0
+    for k, p in patches.items():   # camera cuts: 'cut<i>' -> intensity of the move on that cut
+        if k.startswith('cut') and isinstance(p, dict) and 'cutk' in p:
+            try:
+                plan.setdefault('cutk', {})[str(int(k[3:]))] = max(0.0, min(2.0, float(p['cutk'])))
+                n += 1
+            except ValueError:
+                pass
     # elements deleted in the editor
     gone = {k for k, p in patches.items() if isinstance(p, dict) and p.get('del')}
     if gone:
@@ -730,6 +737,8 @@ def apply_edits(plan, ed):
             e['size'] = float(p['size'])
         if p.get('color') and e['kind'] == 'kw' and re.fullmatch(r'#[0-9A-Fa-f]{6}', p['color']):
             e['color'] = p['color']
+        if 'zoom' in p and e['kind'] == 'kw':
+            e['punch'] = max(0.0, min(0.25, float(p['zoom'] or 0)))
         if 'sweep' in p and e['kind'] == 'kw':
             e['sweep'] = bool(p['sweep'])
         if p.get('text'):
@@ -781,10 +790,11 @@ def cam_curve(meta, shots, plan, n, fps):
         s = b0 + STYLE['push'] * p(t, sh_['t0'], sh_['t0'] + L)
         if sh_ is shots[-1] and len(shots) > 1:   # last shot: pull back (measured "zoom out finale")
             # measured on the user's render: starts 14.7 % wider-than-final and settles in 0.6 s (ease-out)
-            s = 1.0 + 0.147 * (1 - eo(p(t, sh_['t0'], sh_['t0'] + 0.6)))
+            ck_ = float(plan.get('cutk', {}).get(str(len(shots) - 2), 1.0)) if STYLE.get('cut_move', True) else 1.0
+            s = 1.0 + 0.147 * ck_ * (1 - eo(p(t, sh_['t0'], sh_['t0'] + 0.6)))
         for k in kws:
             if sh_['t0'] - 1e-3 <= k['a'] < sh_['t1']:
-                s += st['punch'] * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, k['fade'][0], k['fade'][0] + st['punch_out'])))
+                s += k.get('punch', st['punch']) * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, k['fade'][0], k['fade'][0] + st['punch_out'])))
         dx = 0.0
         if STYLE.get('cut_move', True) and len(shots) > 1:
             # movement through every camera cut, measured on the user's After Effects render (null-object follow):
@@ -792,14 +802,16 @@ def cam_curve(meta, shots, plan, n, fps):
             k_ = shots.index(sh_)
             nxt = shots[k_ + 1] if k_ + 1 < len(shots) else None
             to_last = nxt is shots[-1]
+            ck = plan.get('cutk', {})   # intensity per cut set in the editor (1 = as measured, 0 = off)
             if nxt is not None:
+                kc = float(ck.get(str(k_), 1.0))
                 u = p(t, sh_['t1'] - (0.45 if to_last else 0.38), sh_['t1'])
                 if to_last:   # into the final wide shot: the zoom out starts before the cut (-4.2 % in 0.45 s)
-                    s *= 1 - 0.042 * u * u
+                    s *= 1 - 0.042 * kc * u * u
                 else:         # pan: the picture slides 5 % of the width in 0.38 s, accelerating
-                    dx = -0.05 * u * u
+                    dx = -0.05 * kc * u * u
             if k_ > 0 and sh_ is not shots[-1]:   # after the cut: keeps sliding, slowing down (12.5 % of the width, tau 0.45 s)
-                dx += 0.125 * math.exp(-(t - sh_['t0']) / 0.45)
+                dx += 0.125 * float(ck.get(str(k_ - 1), 1.0)) * math.exp(-(t - sh_['t0']) / 0.45)
             mg = max(0.0, (s - 1) / 2 - abs(ax - 0.5) * (s - 1))   # never show the edge of the picture
             dx = max(-mg, min(mg, dx))
         out.append([round(s, 5), round(ax, 4), round(ay, 4), round(dx, 5)])
@@ -1021,7 +1033,7 @@ def build_timeline(meta, shots, plan, cam, fps):
         {'name': 'Scritte', 'color': '#E6E9ED', 'clips': [[e['chars'][0], e['fade'][1] if e['fade'][1] < meta['dur'] else meta['dur'], e['text'], 'grafico'] for e in plan['els'] if e['kind'] == 'line']
                                                           + [[e['a'], min(e['b'], meta['dur']), e['text'], 'grafico'] for e in plan['els'] if e['kind'] == 'cap']},
         {'name': 'Parole chiave', 'color': plan['els'][0].get('color', '#00FE38') if False else None, 'clips': [[e['a'], min(e['fade'][1], meta['dur']), ' '.join(e['lines']), 'grafico'] for e in plan['els'] if e['kind'] == 'kw']},
-        {'name': 'Camera', 'color': '#5AA9FF', 'clips': [[e['a'], min(e['fade'][0] + STYLE['punch_out'], meta['dur']), f"zoom +{int(STYLE['punch'] * 100)}%", 'camera'] for e in plan['els'] if e['kind'] == 'kw' or e.get('iskw')]
+        {'name': 'Camera', 'color': '#5AA9FF', 'clips': [[e['a'], min(e['fade'][0] + STYLE['punch_out'], meta['dur']), (f"zoom +{round(e.get('punch', STYLE['punch']) * 100)}%" if e.get('punch', STYLE['punch']) > 0 else 'zoom spento'), 'camera'] for e in plan['els'] if e['kind'] == 'kw' or e.get('iskw')]
          + ([[round(max(0, s_['t1'] - 0.45), 3), round(min(meta['dur'], s_['t1'] + 0.9), 3), 'zoom out sul taglio' if s2 is shots[-1] else 'movimento sul taglio', 'camera']
              for s_, s2 in zip(shots, shots[1:])] if STYLE.get('cut_move', True) else [])},
         {'name': 'Effetti', 'color': '#B59CFF', 'clips': [[e['a'], e['sh'], {'wipe': 'barra neon', 'lightup': 'si accende'}.get(e.get('entry'), 'bagliore') + (' + sweep' if e['sweep'] else ''), 'grafico'] for e in plan['els'] if e['kind'] == 'kw']},
@@ -1093,6 +1105,8 @@ def run(args):
         S.agent('regista', 'done', 'Struttura approvata'); S.agent('montaggio', 'work', 'In attesa del render')
         go('audio', step_audio, S, wd); S.agent('mixer', 'done', '−14 LUFS'); S.agent('audio', 'done', 'Audio pronto')
         # editor: final plan + camera for the live preview, a light proxy and a filmstrip (as in Premiere)
+        plan['cam_style'] = {k: STYLE[k] for k in ('base_zoom', 'base_zoom_v', 'push', 'punch', 'punch_in', 'punch_out')}
+        plan['cam_style']['cut_move'] = bool(STYLE.get('cut_move', True)); plan['cam_style']['land'] = meta['w'] >= meta['h']
         json.dump(plan, open(os.path.join(wd, 'plan.json'), 'w'))
         json.dump({'fps': fps, 'cam': [c for c in cam[::2]]}, open(os.path.join(wd, 'cam.json'), 'w'))
         json.dump(shots, open(os.path.join(wd, 'shots.json'), 'w'))

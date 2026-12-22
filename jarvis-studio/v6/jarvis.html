@@ -108,6 +108,7 @@ form.cmd input,.inp{background:var(--p1);border:1px solid var(--ln2);border-radi
 .tw.hit{box-shadow:inset 0 -2px 0 #FFD166}.tw.hitnow{background:rgba(255,209,102,.18)!important}
 .vform{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06)}.vform input{flex:1;min-width:0;background:#0B0C0F;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 9px;color:#fff;font-size:13px}
 .vr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05)}.vr b{font-size:13.5px;font-weight:600;display:block}.vr span{font:11.5px var(--mono);color:#8C939C}
+.edf input[type=range]{width:100%;accent-color:#4C8DFF}
 .rng{font:11.5px var(--mono);color:#9CC2FF}
 .hovf{position:fixed;z-index:50;display:none;width:192px;height:108px;border-radius:8px;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 30px rgba(0,0,0,.5);pointer-events:none}
 .keys{position:absolute;inset:0;z-index:20;background:rgba(5,6,8,.6);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
@@ -128,7 +129,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;backgr
 .ib:hover{background:rgba(255,255,255,.06);color:#fff}.ib[aria-pressed=true]{color:#fff;background:rgba(76,141,255,.16);border-color:rgba(76,141,255,.35)}
 .ib svg{width:15px;height:15px}
 .pnb{flex:1;min-height:0;overflow:auto}
-.tabs{display:flex;gap:2px;padding:4px;margin:0 -4px;background:rgba(255,255,255,.04);border-radius:8px}
+.tabs{display:flex;gap:2px;padding:4px;margin:0 -4px;background:rgba(255,255,255,.04);border-radius:8px;overflow-x:auto;scrollbar-width:none;min-width:0}.tabs::-webkit-scrollbar{display:none}
 .tabs button{height:26px;padding:0 8px;white-space:nowrap;border-radius:6px;border:0;background:none;color:#8C939C;font-size:12px;font-weight:600}
 .tabs button[aria-selected=true]{background:#262830;color:#fff}
 /* monitor */
@@ -335,7 +336,7 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
     </section>
     <div class="sp sv sv2" data-sp="r" role="separator" aria-orientation="vertical" aria-label="Ridimensiona pannello codice"></div>
     <section class="pn pr" aria-label="Codice, trascrizione e progetto">
-      <div class="pnh"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="code">Codice</button><button role="tab" aria-selected="false" data-tab="trans">Trascrizione</button><button role="tab" aria-selected="false" data-tab="bin">Progetto</button><button role="tab" aria-selected="false" data-tab="notes">Note <span id="noteN" class="nn"></span></button><button role="tab" aria-selected="false" data-tab="vers">Versioni</button></div><span class="gap"></span><button class="ib" id="hideR" aria-label="Chiudi pannello"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+      <div class="pnh"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="code">Codice</button><button role="tab" aria-selected="false" data-tab="trans">Parole</button><button role="tab" aria-selected="false" data-tab="bin">Progetto</button><button role="tab" aria-selected="false" data-tab="notes">Note <span id="noteN" class="nn"></span></button><button role="tab" aria-selected="false" data-tab="vers">Versioni</button></div><span class="gap"></span><button class="ib" id="hideR" aria-label="Chiudi pannello"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
       <div class="pnb" id="tab-code"><div class="ops" id="code"><div class="iemp">Ogni operazione del montaggio compare qui mentre il team lavora: scritte, parole chiave, zoom, audio. Toccala per vederla e aprirla.</div></div></div>
       <div class="pnb" id="tab-trans" hidden><div class="trs"><input id="trQ" type="search" placeholder="Cerca nella trascrizione (Invio = prossima)" autocomplete="off"><span id="trN"></span></div><div class="trbar" id="trBar" hidden><span id="trTxt"></span><button class="ib rrb" id="trK">Parola chiave</button><button class="ib rrb" id="trL">Scritta</button><button class="ib" id="trX" aria-label="Annulla selezione">✕</button></div><div id="trans"><div class="iemp">Parola per parola, con i secondi.</div></div></div>
       <div class="pnb" id="tab-bin" hidden><div id="bin"></div></div>
@@ -547,7 +548,16 @@ function dKW2(e,t,fo){g.font=F(e.font,e.size);const [dx,dy]=drift(e,t);
 function dCap(e,t){if(t<e.a||t>=e.b)return;const u=eOut(pr(t,e.a,e.a+.1));const sc=e.pop?(.88+.12*u):1;g.save();g.globalAlpha=Math.min(1,u*2);
  e.lines.forEach((ln,j)=>{g.font=F(e.font,e.size);const w=g.measureText(ln.t).width;const Y=e.y+e.size*.82+j*e.size*e.lh;g.save();g.translate(e.x,Y-e.size*.3);g.scale(sc,sc);
   const X=-w/2,yy=e.size*.3;if(e.hard){g.fillStyle='rgba(0,0,0,.85)';g.fillText(ln.t,X+e.hard,yy+e.hard)}g.fillStyle=ln.c;if(e.glow)glowT(ln.t,X,yy,ln.g||ln.c,e.glow);else g.fillText(ln.t,X,yy);g.restore()});g.restore()}
-function camAt(t){const P=S.plan;if(!P||!P.cam||!P.cam.length||hidT.has('Camera'))return [1,.5,.5,0];return P.cam[Math.min(P.cam.length-1,Math.max(0,Math.floor(t*(P.camFps||30))))]}
+const CUTK=i=>{const p=PATCH['cut'+i];if(p&&'cutk' in p)return +p.cutk<0?0:+p.cutk;const P=S.plan;const v=P&&P.cutk&&P.cutk[String(i)];return v==null?1:+v};
+function camLive(t){const P=EP(),C=P.camStyle,SH=P.shots;const pr2=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),eo3=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3),eio3=u=>{u=Math.min(1,Math.max(0,u));return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+ const k_=Math.max(0,SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)),sh=SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)<0?SH[SH.length-1]:SH[k_];const kk=SH.indexOf(sh);
+ const f=sh.face||[.4,.2,.6,.55],ax=(f[0]+f[2])/2,ay=(f[1]+f[3])/2,L=Math.max(.5,sh.t1-sh.t0),b0=C.land?C.base_zoom:C.base_zoom_v;let s=b0+C.push*pr2(t,sh.t0,sh.t0+L);
+ const last=kk===SH.length-1;if(last&&SH.length>1)s=1+.147*(C.cut_move?CUTK(SH.length-2):1)*(1-eo3(pr2(t,sh.t0,sh.t0+.6)));
+ P.els.forEach(e=>{if(e.kind!=='kw'&&!(e.kind==='cap'&&e.iskw))return;if(sh.t0-1e-3<=e.a&&e.a<sh.t1){const pu=e.punch??C.punch;s+=pu*eo3(pr2(t,e.a,e.a+C.punch_in))*(1-eio3(pr2(t,e.fade[0],e.fade[0]+C.punch_out)))}});
+ let dx=0;if(C.cut_move&&SH.length>1){const nxt=SH[kk+1],toLast=nxt&&kk+1===SH.length-1;if(nxt){const kc=CUTK(kk),u=pr2(t,sh.t1-(toLast?.45:.38),sh.t1);if(toLast)s*=1-.042*kc*u*u;else dx=-.05*kc*u*u}
+  if(kk>0&&!last)dx+=.125*CUTK(kk-1)*Math.exp(-(t-sh.t0)/.45);const mg=Math.max(0,(s-1)/2-Math.abs(ax-.5)*(s-1));dx=Math.max(-mg,Math.min(mg,dx))}
+ return [s,ax,ay,dx]}
+function camAt(t){const P0=S.plan;if(P0&&P0.camStyle&&P0.shots&&P0.shots.length&&!hidT.has('Camera'))return camLive(t);const P=S.plan;if(!P||!P.cam||!P.cam.length||hidT.has('Camera'))return [1,.5,.5,0];return P.cam[Math.min(P.cam.length-1,Math.max(0,Math.floor(t*(P.camFps||30))))]}
 function drawOverlay(t){const P=EP();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
  if(mode!=='live'){vid.style.transform='none';return}
  const [s,ax,ay,cdx]=camAt(t);vid.style.transformOrigin=`${(ax*100).toFixed(2)}% ${(ay*100).toFixed(2)}%`;vid.style.transform=`translateX(${((cdx||0)*100).toFixed(3)}%) scale(${s})`;cv.style.transform=cdx?`translateX(${(cdx*100).toFixed(3)}%)`:'';
@@ -633,8 +643,9 @@ function drawTL(now){const x=tc.getContext('2d');const dpr=tc.width/(tc.clientWi
  TRK.forEach(([name],i)=>{const y=RUL+RB+i*RH;x.fillStyle=i%2?'#121317':'#14151A';x.fillRect(0,y,w,RH);x.fillStyle='rgba(255,255,255,.04)';x.fillRect(0,y+RH-1,w,1);
   const t=T[name];if(!t||!D)return;const col=colorOf(name),off2=hidT.has(name);
   t.clips.forEach((c,ci)=>{const k=name+'|'+c[0]+'|'+c[2];let born=seen.get(k);if(born===undefined){born=firstTL?0:now;seen.set(k,born)}const ap=born?eOut((now-born)/480):1;if(ap<1)anim=true;
-   const sh=clipShift(name,c);const cid=sh||PATCH[idOf(name,c)]?idOf(name,c):null;const lab=(cid&&PATCH[cid]&&PATCH[cid].text&&(name==='Scritte'||name==='Parole chiave'))?PATCH[cid].text:c[2];
-   const hd=(name==='Scritte'||name==='Parole chiave')?(+((PATCH[idOf(name,c)]||{}).hold)||0):0;const cx=X0+(c[0]+sh)*P,cw=Math.max(3,(c[1]-c[0]+hd)*P)*ap,cy=y+5,ch=RH-10;if(cx>w||cx+cw<0)return;rects.push({x0:cx,y0:cy,x1:cx+cw,y1:cy+ch,name,ci,c});
+   const sh=clipShift(name,c);const cid=sh||PATCH[idOf(name,c)]?idOf(name,c):null;let lab=(cid&&PATCH[cid]&&PATCH[cid].text&&(name==='Scritte'||name==='Parole chiave'))?PATCH[cid].text:c[2];
+   if(name==='Camera'){const ci=cutOf(c);if(ci!=null){const v=CUTK(ci);if(PATCH['cut'+ci])lab=v?`${c[2]} ${Math.round(v*100)}%`:'taglio senza movimento'}else{const kid=idOf(name,c);const pz=kid&&PATCH[kid]&&PATCH[kid].zoom;if(pz!=null&&pz!==undefined&&PATCH[kid]&&'zoom' in PATCH[kid])lab=+pz<0||+pz===0?'zoom spento':`zoom +${Math.round(pz*100)}%`}}
+   const hd=(name==='Scritte'||name==='Parole chiave')?(+((PATCH[idOf(name,c)]||{}).hold)||0):0;const cut=name==='Camera'&&/taglio/.test(c[2]||'');const cx=X0+(c[0]+sh)*P,cw=Math.max(3,(c[1]-c[0]+hd)*P)*ap,cy=name==='Camera'?(cut?y+RH/2+1:y+4):y+5,ch=name==='Camera'?RH/2-5:RH-10;if(cx>w||cx+cw<0)return;rects.push({x0:cx,y0:cy,x1:cx+cw,y1:cy+ch,name,ci,c});
    x.save();x.globalAlpha=off2?.25:1;rr(x,cx,cy,cw,ch,6);x.fillStyle=col;x.fill();x.clip();
    if(name==='Video'&&stripImg&&S.plan&&S.plan.strip){const n=S.plan.strip.n,tw=S.plan.strip.tw,th=S.plan.strip.th,tw2=ch*tw/th;for(let X=Math.max(cx,0)-((Math.max(cx,0)-cx)%tw2);X<cx+cw&&X<w;X+=tw2){const tt=(X-X0)/P;const ii=Math.min(n-1,Math.max(0,Math.floor(tt/D*n)));x.drawImage(stripImg,ii*tw,0,tw,th,X,cy,tw2+.5,ch)}x.fillStyle='rgba(20,16,40,.35)';x.fillRect(cx,cy,cw,ch)}
    if(name==='Voce'&&S.tl&&S.tl.wave&&S.tl.wave.length){const wv=S.tl.wave,n=wv.length;x.fillStyle='rgba(4,30,18,.55)';const mid=cy+ch/2;for(let i2=0;i2<n;i2++){const tt=(i2+.5)/n*D;if(tt<c[0]||tt>c[1])continue;const px=X0+tt*P;if(px<-2||px>w+2)continue;const a=wv[i2]*(ch/2-3);x.fillRect(px-Math.max(1,P*D/n*.35),mid-a,Math.max(1.5,P*D/n*.7),a*2)}}
@@ -667,7 +678,7 @@ function elFor(name,c){const P=S.plan;if(!P||!P.els)return null;const a=c[0];
  if(name==='Scritte')return P.els.find(e=>(e.kind==='line'&&Math.abs(e.chars[0]-a)<.06&&e.text===c[2])||(e.kind==='cap'&&Math.abs(e.a-a)<.06));
  if(name==='Parole chiave'||name==='Effetti'||name==='Camera')return P.els.find(e=>e.kind==='kw'&&Math.abs(e.a-a)<.06)||P.els.find(e=>e.kind==='cap'&&e.iskw&&Math.abs(e.a-a)<.06);return null}
 function curves(name,c,e){if(e&&e.id)e=effEl(e.id)||e;const out=[];
- if(name==='Video'||name==='Camera')out.push(['Scala','×',t=>camAt(t)[0]]);
+ if(name==='Video'||name==='Camera'){out.push(['Scala','×',t=>camAt(t)[0]]);if(name==='Camera'&&/taglio/.test(c[2]||''))out.push(['Spostamento X','%',t=>(camAt(t)[3]||0)*100])}
  if(name==='Voce'){const wv=(S.tl&&S.tl.wave)||[];const D=durOf();out.push(['Volume voce','',t=>wv.length?wv[Math.min(wv.length-1,Math.floor(t/D*wv.length))]:0])}
  if(e&&e.kind==='line'){out.push(['Opacità','%',t=>{if(t<e.chars[0])return 0;const fa=1-pr(t,e.fade[0],e.fade[1]);const dim=t>e.dim?lerp(1,.55,pr(t,e.dim,e.dim+.2)):1;return 100*fa*dim}]);
   out.push(['Lettere scritte','',t=>e.chars.filter(v=>v<=t).length]);out.push(['Scorrimento','px',t=>drift(e,t)[0]]);if(e.rise)out.push(['Salita','px',t=>drift(e,t)[1]])}
@@ -681,10 +692,21 @@ function select(name,c,quiet){const k=name+'|'+c[0]+'|'+c[2];sel={k,name,c};dirt
  const rows=Object.entries(props).map(([a,b])=>{const s=String(b);const m=/#[0-9A-Fa-f]{6}/.exec(s);return `<div class="pr2 full"><span>${esc(a)}</span><em>${m?`<span class="sw" style="background:${m[0]}"></span>`:''}${esc(s)}</em></div>`}).join('');
  $('insp').innerHTML=`<div class="ih"><span class="tag"><i style="background:${esc(col)}"></i>${esc(name)} · ${esc((NAME[c[3]]||c[3]||'').toString())}</span><h3>${esc(c[2])}</h3><p>${smpte(c[0])} → ${smpte(c[1])}</p></div>
   ${selCurves.length?`<div class="grp"><b>Keyframe</b>${selCurves.map((q,i)=>`<div class="pr2"><span>${esc(q[0])} <em id="cv${i}v"></em></span><canvas id="cv${i}" width="236" height="52" aria-label="Curva ${esc(q[0])}"></canvas></div>`).join('')}</div>`:''}
-  ${e?editForm(e,base):''}
+  ${name==='Camera'?camForm(c,e):(e?editForm(e,base):'')}
   <div class="grp"><b>Proprietà</b>${rows||'<div class="pr2 full"><span>—</span></div>'}</div>
   <div class="grp"><b>Keyframe</b><div class="pr2 full"><span>${(c[4]||[]).length} punti</span><em>${(c[4]||[]).map(smpte).join(' · ')||'—'}</em></div></div>`;
  document.querySelectorAll('.op.sel').forEach(o=>o.classList.remove('sel'));const op=document.querySelector(`.op[data-k="${CSS.escape(k)}"]`);if(op)op.classList.add('sel');drawCurves()}
+function cutOf(c){const SH=(S.plan&&S.plan.shots)||[];if(!/taglio/.test(c[2]||''))return null;let bi=null,bd=.2;SH.slice(0,-1).forEach((x,i)=>{const d=Math.abs(x.t1-.45-c[0]);if(d<bd){bd=d;bi=i}});return bi}
+function camForm(c,e){const ci=cutOf(c),C=(S.plan&&S.plan.camStyle)||{punch:.08};
+ if(ci!=null){const v=Math.round(CUTK(ci)*100),toLast=ci===((S.plan.shots||[]).length-2);return `<div class="grp"><b>Movimento sul taglio ${ci+1}</b><div class="edf" data-cut="${ci}">
+  <label>Intensità (%)<input type="range" min="0" max="200" step="5" data-f="cutk" value="${v}"><span class="hint" id="cutV">${v}%</span></label>
+  <div class="hint">${toLast?'Zoom out verso l\'inquadratura larga: −4,2% prima del taglio, poi si apre in 0,6 s.':'Panoramica che accelera prima del taglio (5% della larghezza in 0,38 s) e rallenta dopo.'} 100% = come misurato sul tuo render; 0% = taglio secco. Le scritte seguono il movimento.</div>
+  <div class="row2"><button class="ib rrb" data-f="cutreset" ${PATCH['cut'+ci]?'':'disabled'}>Come misurato (100%)</button></div></div></div>`}
+ if(!e||e.kind!=='kw')return '';const pu=e.punch??C.punch,on=pu>0;const base=Math.round((C.punch||.08)*100);
+ return `<div class="grp"><b>Zoom sulla parola chiave</b><div class="edf" data-id="${esc(e.id)}" data-cam="1">
+  <label>Zoom in / out<input type="checkbox" data-f="zoomon" ${on?'checked':''}></label>
+  <label>Forza (%)<input type="range" min="2" max="20" step="1" data-f="zoom" value="${Math.round((on?pu:C.punch)*100)}" ${on?'':'disabled'}><span class="hint" id="zoomV">${on?Math.round(pu*100)+'%':'spento'}</span></label>
+  <div class="hint">Zoom in quando entra «${esc(e.lines.join(' '))}» (${(C.punch_in||.38).toFixed(2).replace('.',',')} s) e zoom out per tornare. Stile: +${base}%.</div></div></div>`}
 function editForm(e,base){const p=PATCH[e.id]||{};const txt=e.kind==='line'?e.text:e.kind==='kw'?e.lines.join(' / '):e.lines.map(l=>l.t).join(' / ');
  return `<div class="grp"><b>Modifica</b><div class="edf" data-id="${esc(e.id)}">
   <label>Testo<input type="text" data-f="text" value="${esc(txt)}"></label>
@@ -701,7 +723,13 @@ function editForm(e,base){const p=PATCH[e.id]||{};const txt=e.kind==='line'?e.te
   <div class="row2"><button class="ib rrb" data-f="reset" ${PATCH[e.id]&&!(PATCH[e.id].add&&Object.keys(PATCH[e.id]).length===1)?'':'disabled'}>Ripristina originale</button><span class="hint">Trascina la scritta nel monitor o il clip sulla timeline.</span></div></div></div>`}
 let formSnap=null;
 $('insp').addEventListener('focusin',e=>{if(e.target.closest('.edf'))formSnap=JSON.stringify(PATCH)});
-function formEdit(t,live){const box=t.closest('.edf');if(!box)return;const id=box.dataset.id,f=t.dataset.f;const base=baseOf(id);if(!base)return;
+function formEdit(t,live){const box=t.closest('.edf');if(!box)return;const id=box.dataset.id,f=t.dataset.f;
+ if(box.dataset.cut!=null){const ci=+box.dataset.cut;if(f==='cutreset'){const sn=JSON.stringify(PATCH);delete PATCH['cut'+ci];changed();commit(sn);return}
+  const v=+t.value/100;const el=$('cutV');if(el)el.textContent=Math.round(v*100)+'%';setPatch('cut'+ci,{cutk:Math.abs(v-1)<1e-3?'':(v===0?-1:v)});if(!live){commit(formSnap||JSON.stringify(PATCH));formSnap=JSON.stringify(PATCH)}return}
+ if(box.dataset.cam){const C=(S.plan&&S.plan.camStyle)||{punch:.08};const b0=baseOf(id);const bp=b0&&b0.punch!=null?b0.punch:C.punch;
+  if(f==='zoomon'){const sn=JSON.stringify(PATCH);setPatch(id,{zoom:t.checked?(Math.abs(bp-C.punch)<1e-6&&bp>0?'':C.punch):-1});commit(sn);return}
+  if(f==='zoom'){const v=+t.value/100;const el=$('zoomV');if(el)el.textContent=Math.round(v*100)+'%';setPatch(id,{zoom:Math.abs(v-bp)<1e-6?'':v});if(!live){commit(formSnap||JSON.stringify(PATCH));formSnap=JSON.stringify(PATCH)}return}}
+ const base=baseOf(id);if(!base)return;
  if(f==='reset'){const sn=JSON.stringify(PATCH);if(PATCH[id]&&PATCH[id].add)PATCH[id]={add:PATCH[id].add};else delete PATCH[id];changed();commit(sn);return}
  if(f==='del'){delSel();return}if(f==='cps'){copyStyle();return}if(f==='pst'){pasteStyle();return}if(f==='dup'){dupSel();return}if(f==='sw'){const sn=JSON.stringify(PATCH);setPatch(id,{color:t.dataset.c.toUpperCase()===String(base.color).toUpperCase()?'':t.dataset.c});commit(sn);return}
  if(f==='swall'){const sn=JSON.stringify(PATCH);const col=(effEl(id)||{}).color;EP().els.filter(e=>e.kind==='kw').forEach(e=>{const b=baseOf(e.id);setPatch(e.id,{color:b&&String(b.color).toUpperCase()===String(col).toUpperCase()?'':col})});commit(sn);return}
@@ -709,9 +737,9 @@ function formEdit(t,live){const box=t.closest('.edf');if(!box)return;const id=bo
  else if(f==='color')ch.color=t.value.toUpperCase()===String(base.color).toUpperCase()?'':t.value.toUpperCase();else if(f==='size')ch.size=Math.abs(+t.value-base.size)<.5?'':+t.value;
  else if(f==='x')ch.dx=Math.round(+t.value-base.x);else if(f==='y')ch.dy=Math.round(+t.value-base.y);else if(f==='dt')ch.dt=Math.round(+t.value*1000)/1000;else if(f==='hold')ch.hold=Math.round(+t.value*1000)/1000;else if(f==='sweep')ch.sweep=t.checked===!!base.sweep?null:t.checked;
  setPatch(id,ch);if(!live){commit(formSnap||JSON.stringify(PATCH));formSnap=JSON.stringify(PATCH)}else{drawCurves()}}
-$('insp').addEventListener('input',e=>{if(e.target.matches('input[type=color],input[type=number]'))formEdit(e.target,true)});
+$('insp').addEventListener('input',e=>{if(e.target.matches('input[type=color],input[type=number],input[type=range]'))formEdit(e.target,true)});
 $('insp').addEventListener('change',e=>{if(e.target.matches('.edf input'))formEdit(e.target,false)});
-$('insp').addEventListener('click',e=>{const b=e.target.closest('[data-f=reset],[data-f=del],[data-f=dup],[data-f=sw],[data-f=swall],[data-f=cps],[data-f=pst]');if(b){b.blur();formEdit(b,false)}});
+$('insp').addEventListener('click',e=>{const b=e.target.closest('[data-f=reset],[data-f=del],[data-f=dup],[data-f=sw],[data-f=swall],[data-f=cps],[data-f=pst],[data-f=cutreset]');if(b){b.blur();formEdit(b,false)}});
 function drawCurves(){if(!sel)return;const c=sel.c,a=c[0],b=Math.max(c[1],a+.01),t=cur();
  selCurves.forEach((q,i)=>{const el=$('cv'+i);if(!el)return;const x=el.getContext('2d'),W=el.width,H=el.height;x.clearRect(0,0,W,H);const N=80;const vs=[];for(let k=0;k<=N;k++)vs.push(q[2](a+(b-a)*k/N));let mn=Math.min(...vs),mx=Math.max(...vs);if(mx-mn<1e-6){mx=mn+1}
   x.strokeStyle='#4C8DFF';x.lineWidth=2;x.beginPath();vs.forEach((v,k)=>{const X=4+(W-8)*k/N,Y=H-5-(H-10)*(v-mn)/(mx-mn);k?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();
@@ -755,7 +783,7 @@ function rLive(){rBin();const j=S.job;const on=!!(j&&j.status==='working');$('rb
 // ---------- editing: patches on top of the engine's plan (undo/redo, saved in the database) ----------
 let PATCH={},UNDO=[],REDO=[],epCache=null,DB=null,edUnsub=null,edFor=null,saveT=null,edState='';
 function applyPatch(e,p){const hd=+p.hold||0;if(hd){if(Array.isArray(e.fade))e.fade=e.fade.map(v=>v+hd);if(typeof e.dim==='number')e.dim+=hd;if(typeof e.b==='number')e.b+=hd}const dt=+p.dt||0;if(dt){['a','sh','b','t0','dim','word'].forEach(k=>{if(typeof e[k]==='number')e[k]+=dt});['fade','chars'].forEach(k=>{if(Array.isArray(e[k]))e[k]=e[k].map(v=>v+dt)})}
- e.x+=+p.dx||0;e.y+=+p.dy||0;if(p.size)e.size=+p.size;if(p.color&&e.kind==='kw'&&okHex(p.color))e.color=p.color;if('sweep' in p&&e.kind==='kw')e.sweep=!!p.sweep;
+ e.x+=+p.dx||0;e.y+=+p.dy||0;if(p.size)e.size=+p.size;if('zoom' in p&&e.kind==='kw')e.punch=+p.zoom<0?0:+p.zoom;if(p.color&&e.kind==='kw'&&okHex(p.color))e.color=p.color;if('sweep' in p&&e.kind==='kw')e.sweep=!!p.sweep;
  if(p.text){const t=String(p.text).slice(0,80);if(e.kind==='line'){const c0=e.chars[0],c1=e.chars[e.chars.length-1];e.text=t;e.chars=[...t].map((_,i)=>c0+(c1-c0)*i/Math.max(1,t.length-1))}
   else if(e.kind==='kw'){e.lines=t.split('/').map(x=>x.trim()).filter(Boolean)}else if(e.kind==='cap'){const ps=t.split('/').map(x=>x.trim());e.lines=e.lines.map((ln,i)=>({...ln,t:ps[i]??ln.t}))}}}
 function EP(){if(epCache)return epCache;const P=S.plan;if(!P||!P.els)return P;

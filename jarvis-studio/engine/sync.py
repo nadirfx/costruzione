@@ -164,6 +164,10 @@ def plan_doc(pid):
                 e.pop(k, None)
             els.append(e)
         out.update(ready=True, W=P['W'], H=P['H'], glowWhite=P['glowWhite'], els=els)
+        if P.get('cam_style'):
+            out['camStyle'] = P['cam_style']
+        if P.get('cutk'):
+            out['cutk'] = P['cutk']
     cf = os.path.join(wd, 'cam.json')
     if os.path.exists(cf):
         c = json.load(open(cf))
