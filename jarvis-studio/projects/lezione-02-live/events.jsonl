@@ -188,3 +188,4 @@
 {"t": "22:05:56", "who": "Controllo audio", "agent": "ctl_audio", "msg": "OK · Volume finale: -14.0 LUFS, picco -1.5 dB (obiettivo −14 LUFS ±1, picco ≤ −1 dB)", "level": "ok"}
 {"t": "22:05:56", "who": "Controllo audio", "agent": "ctl_audio", "msg": "OK · Effetti sotto la voce: nessun effetto (non richiesto) (obiettivo ≥ 6 dB sotto)", "level": "ok"}
 {"t": "22:05:56", "who": "Controllo qualità", "agent": "controllo", "msg": "OK · Formato: 3840×2160 · 60 fps (obiettivo 4K)", "level": "ok"}
+{"t": "22:05:59", "who": "JARVIS", "agent": "jarvis", "msg": "Esportato video/lezione-02-live/lezione-02-live-4k.mp4 (28.0 MB).", "level": "info"}
