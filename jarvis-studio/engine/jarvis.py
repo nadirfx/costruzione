@@ -1030,6 +1030,7 @@ def run(args):
         # editor: final plan + camera for the live preview, a light proxy and a filmstrip (as in Premiere)
         json.dump(plan, open(os.path.join(wd, 'plan.json'), 'w'))
         json.dump({'fps': fps, 'cam': [c for c in cam[::2]]}, open(os.path.join(wd, 'cam.json'), 'w'))
+        json.dump(shots, open(os.path.join(wd, 'shots.json'), 'w'))
         make_proxy(S, wd, meta)
         outp, size = go('render', step_render, S, args, wd, meta, plan, cam, fps)
         S.agent('montaggio', 'done', 'Video unito')

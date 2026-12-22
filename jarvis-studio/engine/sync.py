@@ -172,6 +172,9 @@ def plan_doc(pid):
     mf = os.path.join(wd, 'media.json')   # written by Claude after uploading proxy.mp4 / strip.jpg as assets
     if os.path.exists(mf):
         out.update(json.load(open(mf)))
+    shf = os.path.join(wd, 'shots.json')
+    if os.path.exists(shf):
+        out['shots'] = [{'t0': round(x['t0'], 3), 't1': round(x['t1'], 3), 'face': [round(v, 4) for v in x['face']] if x.get('face') else None} for x in json.load(open(shf))]
     sf = os.path.join(wd, 'strip.json')
     if os.path.exists(sf):
         out['strip'] = json.load(open(sf))
