@@ -710,6 +710,21 @@ def cam_curve(meta, shots, plan, n, fps):
     return out
 
 
+def make_proxy(S, wd, meta):
+    src = os.path.join(wd, 'src.mp4')
+    land = meta['w'] >= meta['h']
+    sc = 'scale=1280:-2' if land else 'scale=-2:1280'
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', src, '-i', os.path.join(wd, 'audio.wav'), '-map', '0:v', '-map', '1:a', '-vf', sc,
+        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-g', '12', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k',
+        '-movflags', '+faststart', '-shortest', os.path.join(wd, 'proxy.mp4')])
+    n = max(8, min(60, int(meta['dur'] * 4)))
+    tw, th = (160, 90) if land else (90, 160)
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', f"fps={n / meta['dur']:.4f},scale={tw}:{th},tile={n}x1", '-frames:v', '1', '-q:v', '5',
+        os.path.join(wd, 'strip.jpg')])
+    json.dump({'n': n, 'tw': tw, 'th': th}, open(os.path.join(wd, 'strip.json'), 'w'))
+    S.log('montaggio', f'Proxy per l\'editor pronto (1280 px) e {n} miniature per la timeline.')
+
+
 def step_audio(S, wd):
     S.agent('mixer', 'work', 'Porto la voce a −14 LUFS')
     src = os.path.join(wd, 'src.mp4')
@@ -966,6 +981,10 @@ def run(args):
         S.s['timeline'] = build_timeline(meta, shots, plan, cam, fps); S.save()
         S.agent('regista', 'done', 'Struttura approvata'); S.agent('montaggio', 'work', 'In attesa del render')
         go('audio', step_audio, S, wd); S.agent('mixer', 'done', '−14 LUFS'); S.agent('audio', 'done', 'Audio pronto')
+        # editor: final plan + camera for the live preview, a light proxy and a filmstrip (as in Premiere)
+        json.dump(plan, open(os.path.join(wd, 'plan.json'), 'w'))
+        json.dump({'fps': fps, 'cam': [c for c in cam[::2]]}, open(os.path.join(wd, 'cam.json'), 'w'))
+        make_proxy(S, wd, meta)
         outp, size = go('render', step_render, S, args, wd, meta, plan, cam, fps)
         S.agent('montaggio', 'done', 'Video unito')
         checks, _ = go('checks', step_checks, S, args, wd, meta, plan, shots, cam, fps, outp, words)

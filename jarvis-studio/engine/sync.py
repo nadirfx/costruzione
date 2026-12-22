@@ -34,6 +34,7 @@ def build(pid):
                              'tracks': enrich(pid, tl.get('tracks', []), p), 'wave': wave(pid, tl.get('dur', 0)), 'code': code(pid, st)}
     docs['live/checks'] = {'items': [{'n': c['name'], 'v': c['val'], 'goal': c['goal'], 'st': c.get('state', 'ok' if c['ok'] else 'fail')}
                                      for c in st.get('checks', [])]}
+    docs['live/plan'] = plan_doc(pid)
     docs['live/preview'] = {'frames': [{'t': f['t'], 'label': f['label'], 'src': f['src']} for f in st.get('previews', [])[:6] if f.get('src')],
                             'video': st.get('video_url'), 'live': _live(pid, st)}
     ok = sum(1 for c in st.get('checks', []) if c.get('state', 'ok') != 'fail')
@@ -148,6 +149,33 @@ def _live(pid, st):
     if st['project'].get('status') != 'al lavoro' or not os.path.exists(f):
         return None
     return json.load(open(f))
+
+
+def plan_doc(pid):
+    """What the editor needs to play the edit live: the plan the renderer draws, the camera curve, proxy and filmstrip."""
+    wd = os.path.join(HERE, 'work', pid)
+    out = {'ready': False}
+    P = _plan(pid)
+    if P:
+        els = []
+        for e in P['els']:
+            e = dict(e)
+            for k in ('words',):
+                e.pop(k, None)
+            els.append(e)
+        out.update(ready=True, W=P['W'], H=P['H'], glowWhite=P['glowWhite'], els=els)
+    cf = os.path.join(wd, 'cam.json')
+    if os.path.exists(cf):
+        c = json.load(open(cf))
+        out['camFps'] = c['fps'] / 2
+        out['cam'] = [[round(v, 4) for v in x] for x in c['cam']]
+    mf = os.path.join(wd, 'media.json')   # written by Claude after uploading proxy.mp4 / strip.jpg as assets
+    if os.path.exists(mf):
+        out.update(json.load(open(mf)))
+    sf = os.path.join(wd, 'strip.json')
+    if os.path.exists(sf):
+        out['strip'] = json.load(open(sf))
+    return out
 
 
 def wave(pid, dur):
