@@ -29,3 +29,6 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - Motore: `jarvis-studio/engine/` — leggi `README.md`. Quando l'utente manda un video parlato: `python3 jarvis.py run ...` in background, poi `python3 sync.py <id>` + ArtifactData batch a ogni passo, carica video e anteprime come asset, aggiorna `projects/<id>`.
 - Durante il render: carica l'ultimo `work/<id>/live_*.jpg` come asset e scrivi `work/<id>/live_src.json` ({src,t}) prima di `sync.py`, così il monitor di Jarvis mostra il video che cresce. A fine lavoro cancella gli asset dei fotogrammi live.
 - Checklist e stato: `docs/checklist-jarvis.md`. Analisi stili: `docs/analisi-*.md`.
+
+## Approvato dall'utente il 22 dic 2026 (da tenere SEMPRE nei suoi video)
+- Montaggio del motore Jarvis sulla lezione verde: **approvato**. Da mantenere in ogni video che l'utente spiega: **zoom in quando entra una parola importante e zoom out per tornare**, **light sweep** sulle parole chiave (stile verde), scritte nei lati e nei blocchi come nel suo render, ultima frase con le lettere che salgono sfocate dal basso.
