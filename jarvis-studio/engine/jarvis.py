@@ -882,6 +882,9 @@ def step_render(S, args, wd, meta, plan, cam, fps):
         ov = np.asarray(Image.open(os.path.join(ovd, f'{i:05d}.png')).convert('RGBA'))
         if ov.shape[0] != OH or ov.shape[1] != OW:
             ov = cv2.resize(ov, (OW, OH), interpolation=cv2.INTER_AREA)
+        if abs(dx) > 1e-5:   # the texts are parented to the camera move on the cut, like the user's null object
+            ov = cv2.warpAffine(ov, np.array([[1, 0, dx * OW], [0, 1, 0]], np.float32), (OW, OH), flags=cv2.INTER_LINEAR,
+                                borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
         a = ov[:, :, 3:4].astype(np.float32) / 255.0
         o = (g.astype(np.float32) * (1 - a) + ov[:, :, :3].astype(np.float32) * a).clip(0, 255).astype(np.uint8)
         wr.stdin.write(o.tobytes())
@@ -919,7 +922,7 @@ def face_overlap(plan, shots, cam, fps, bx):
             s, ax, ay = cam[i][:3]
             dxc = cam[i][3] if len(cam[i]) > 3 else 0.0
             f = sh_['face']
-            fx0 = (s * f[0] + ax * (1 - s) + dxc) * W; fx1 = (s * f[2] + ax * (1 - s) + dxc) * W
+            fx0 = (s * f[0] + ax * (1 - s)) * W; fx1 = (s * f[2] + ax * (1 - s)) * W   # texts ride the same cut move (null parent): dx cancels
             fy0 = (s * f[1] + ay * (1 - s)) * H; fy1 = (s * (f[3] + 0.15 * (f[3] - f[1])) + ay * (1 - s)) * H
             ix = min(fx1, b['x1']) - max(fx0, b['x0']); iy = min(fy1, b['y1']) - max(fy0, b['y0'])
             if ix > 4 and iy > 4:

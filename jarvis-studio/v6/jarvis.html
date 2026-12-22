@@ -550,7 +550,7 @@ function dCap(e,t){if(t<e.a||t>=e.b)return;const u=eOut(pr(t,e.a,e.a+.1));const 
 function camAt(t){const P=S.plan;if(!P||!P.cam||!P.cam.length||hidT.has('Camera'))return [1,.5,.5,0];return P.cam[Math.min(P.cam.length-1,Math.max(0,Math.floor(t*(P.camFps||30))))]}
 function drawOverlay(t){const P=EP();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
  if(mode!=='live'){vid.style.transform='none';return}
- const [s,ax,ay,cdx]=camAt(t);vid.style.transformOrigin=`${(ax*100).toFixed(2)}% ${(ay*100).toFixed(2)}%`;vid.style.transform=`translateX(${((cdx||0)*100).toFixed(3)}%) scale(${s})`;
+ const [s,ax,ay,cdx]=camAt(t);vid.style.transformOrigin=`${(ax*100).toFixed(2)}% ${(ay*100).toFixed(2)}%`;vid.style.transform=`translateX(${((cdx||0)*100).toFixed(3)}%) scale(${s})`;cv.style.transform=cdx?`translateX(${(cdx*100).toFixed(3)}%)`:'';
  if(!P||!P.ready)return;g.setTransform(SC,0,0,SC,0,0);
  for(const e of P.els){if(e.kind==='line'||e.kind==='cap'){if(hidT.has('Scritte'))continue;e.kind==='line'?dLine(e,t,P):dCap(e,t)}else{if(hidT.has('Parole chiave'))continue;dKW(e,t)}}drawFace(t);drawGuide()}
 // ---------- monitor ----------
