@@ -447,8 +447,10 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
             fsz = round(min(110, 100 * 0.453 * W / fw), 1)
             el = line_el(ln, 0, meta['dur'] + 1, 0)
             el['text'] = ftxt
-            el.update(size=fsz, x=round(min(max((fx0 + fx1) / 2, 0.08 * W + 0.453 * W / 2), 0.92 * W - 0.453 * W / 2), 1), align='c',
-                      y=round(min(max(fy1 + 0.04 * H, 0.56 * H), 0.84 * H - fsz), 1), drift=[0, 0], rise=74)
+            cx_ = min(max((fx0 + fx1) / 2, 0.08 * W + 0.453 * W / 2), 0.92 * W - 0.453 * W / 2)
+            # measured: left-aligned so it writes left -> right, ending centred under the face
+            el.update(size=fsz, x=round(cx_ - fw * fsz / 100 / 2, 1), align='l',
+                      y=round(min(max(fy1 + 0.04 * H, 0.56 * H), 0.84 * H - fsz), 1), drift=[0, 0], rise=74, charrise=40)
             els.append(el)
             continue
         seq = b['lines']

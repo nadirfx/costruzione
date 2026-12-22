@@ -60,6 +60,6 @@ Prova After Effects originale dell'utente: "Composizione 1" (1920×1080, 60 fps)
 - **Lato:** 1ª inquadratura frontale → blocco **a sinistra** della testa; inquadratura di lato → righe **centrate** a destra; l'utente può imporre il lato (`--side`).
 - **Blocchi:** le parole che portano alla prossima parola chiave aprono il suo blocco ("spendibile / e" sopra "super ricercata"); sotto la parola chiave resta solo la frase che chiude ("dal mercato").
 - **Tenuta:** una parola chiave resta almeno 0,8 s; la riga dopo può partire **fino a 0,5 s dopo la voce** (misurato: nel render parte ~0,5 s dopo).
-- **Ultima frase** ("Ogni singolo giorno"): **una riga grande** (~870 px di larghezza a 1080p, ~100 px), **centrata sotto la faccia**, sale di 74 px in 1 s (ease-out), iniziale maiuscola.
+- **Ultima frase** ("Ogni singolo giorno"): ogni lettera **sale di ~40 px dal basso, sfocata (9 px) e trasparente, in ~0,22 s** (misurato su Composizione 1), allineata a sinistra così si scrive da sinistra a destra; **una riga grande** (~870 px di larghezza a 1080p, ~100 px), **centrata sotto la faccia**, sale di 74 px in 1 s (ease-out), iniziale maiuscola.
 - **Scorrimento del blocco** verso la faccia (~45 px/s, come un null che segue la camera), le parole chiave scorrono da sinistra a destra.
 - **Niente punteggiatura** nelle scritte.

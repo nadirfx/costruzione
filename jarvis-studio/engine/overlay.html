@@ -26,9 +26,12 @@ function drawLine(e,t){
   const ox=e.align==='c'?(fw-shownW)/2:0;
   for(let k=0;k<e.text.length;k++){const ch=e.text[k];const u=clamp((t-e.chars[k])/0.05);if(u<=0)break;if(ch===' ')continue;
     const cx=X+x.measureText(e.text.slice(0,k)).width+ox;
-    x.globalAlpha=fa*dim*Math.min(1,u*2.5);x.fillStyle=`rgb(${g},${g},${g})`;
-    for(const [b,al] of P.glowWhite){x.shadowColor=`rgba(255,255,255,${al})`;x.shadowBlur=b;x.fillText(ch,cx,Y)}
-    x.shadowBlur=0;x.fillText(ch,cx,Y)}
+    // measured on the user's render (last phrase): every letter rises ~40 px from below, blurred and transparent, in ~0.2 s
+    let cy=Y,cb=0,ca=Math.min(1,u*2.5);
+    if(e.charrise){const v=clamp((t-e.chars[k])/0.22);cy=Y+e.charrise*(1-eOut(v));cb=(1-v)*9;ca=v}
+    x.globalAlpha=fa*dim*ca;x.fillStyle=`rgb(${g},${g},${g})`;if(cb>.3)x.filter=`blur(${cb.toFixed(1)}px)`;
+    for(const [b,al] of P.glowWhite){x.shadowColor=`rgba(255,255,255,${al})`;x.shadowBlur=b;x.fillText(ch,cx,cy)}
+    x.shadowBlur=0;x.fillText(ch,cx,cy);x.filter='none'}
   x.globalAlpha=1}
 function drawKW(e,t){
   if(t<e.a)return;const fo=1-eIO(p(t,e.fade[0],e.fade[1]));if(fo<=0)return;
