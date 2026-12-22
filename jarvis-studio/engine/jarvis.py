@@ -8,7 +8,7 @@ Uso:
 Ogni passo scrive lo stato completo in projects/<id>/state.json (letto da Jarvis dal vivo)
 e una riga in projects/<id>/events.jsonl. Le regole vengono da CLAUDE.md e stili/studio-verde/STILE.md.
 """
-import argparse, json, os, re, subprocess, sys, time, shutil, base64, unicodedata
+import argparse, json, math, os, re, subprocess, sys, time, shutil, base64, unicodedata
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -780,11 +780,29 @@ def cam_curve(meta, shots, plan, n, fps):
         b0 = STYLE['base_zoom'] if meta['w'] >= meta['h'] else STYLE['base_zoom_v']
         s = b0 + STYLE['push'] * p(t, sh_['t0'], sh_['t0'] + L)
         if sh_ is shots[-1] and len(shots) > 1:   # last shot: pull back (measured "zoom out finale")
-            s = b0 - (b0 - 1.0) * eo(p(t, sh_['t0'], sh_['t0'] + 0.85))
+            # measured on the user's render: starts 14.7 % wider-than-final and settles in 0.6 s (ease-out)
+            s = 1.0 + 0.147 * (1 - eo(p(t, sh_['t0'], sh_['t0'] + 0.6)))
         for k in kws:
             if sh_['t0'] - 1e-3 <= k['a'] < sh_['t1']:
                 s += st['punch'] * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, k['fade'][0], k['fade'][0] + st['punch_out'])))
-        out.append([round(s, 5), round(ax, 4), round(ay, 4)])
+        dx = 0.0
+        if STYLE.get('cut_move', True) and len(shots) > 1:
+            # movement through every camera cut, measured on the user's After Effects render (null-object follow):
+            # the camera speeds up into the cut and keeps going, slowing down, after it (same speed on both sides)
+            k_ = shots.index(sh_)
+            nxt = shots[k_ + 1] if k_ + 1 < len(shots) else None
+            to_last = nxt is shots[-1]
+            if nxt is not None:
+                u = p(t, sh_['t1'] - (0.45 if to_last else 0.38), sh_['t1'])
+                if to_last:   # into the final wide shot: the zoom out starts before the cut (-4.2 % in 0.45 s)
+                    s *= 1 - 0.042 * u * u
+                else:         # pan: the picture slides 5 % of the width in 0.38 s, accelerating
+                    dx = -0.05 * u * u
+            if k_ > 0 and sh_ is not shots[-1]:   # after the cut: keeps sliding, slowing down (12.5 % of the width, tau 0.45 s)
+                dx += 0.125 * math.exp(-(t - sh_['t0']) / 0.45)
+            mg = max(0.0, (s - 1) / 2 - abs(ax - 0.5) * (s - 1))   # never show the edge of the picture
+            dx = max(-mg, min(mg, dx))
+        out.append([round(s, 5), round(ax, 4), round(ay, 4), round(dx, 5)])
     return out
 
 
@@ -857,8 +875,9 @@ def step_render(S, args, wd, meta, plan, cam, fps):
             if len(buf) < OW * OH * 3:
                 break
             fr = np.frombuffer(buf, np.uint8).reshape(OH, OW, 3); cur += 1
-        s, ax, ay = cam[i]
-        M = np.array([[s, 0, ax * OW * (1 - s)], [0, s, ay * OH * (1 - s)]], np.float32)
+        s, ax, ay = cam[i][:3]
+        dx = cam[i][3] if len(cam[i]) > 3 else 0.0
+        M = np.array([[s, 0, ax * OW * (1 - s) + dx * OW], [0, s, ay * OH * (1 - s)]], np.float32)
         g = cv2.warpAffine(fr, M, (OW, OH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
         ov = np.asarray(Image.open(os.path.join(ovd, f'{i:05d}.png')).convert('RGBA'))
         if ov.shape[0] != OH or ov.shape[1] != OW:
@@ -897,9 +916,10 @@ def face_overlap(plan, shots, cam, fps, bx):
             sh_ = next((s for s in shots if s['t0'] - 1e-3 <= t < s['t1']), shots[-1])
             if not sh_['face']:
                 continue
-            s, ax, ay = cam[i]
+            s, ax, ay = cam[i][:3]
+            dxc = cam[i][3] if len(cam[i]) > 3 else 0.0
             f = sh_['face']
-            fx0 = (s * f[0] + ax * (1 - s)) * W; fx1 = (s * f[2] + ax * (1 - s)) * W
+            fx0 = (s * f[0] + ax * (1 - s) + dxc) * W; fx1 = (s * f[2] + ax * (1 - s) + dxc) * W
             fy0 = (s * f[1] + ay * (1 - s)) * H; fy1 = (s * (f[3] + 0.15 * (f[3] - f[1])) + ay * (1 - s)) * H
             ix = min(fx1, b['x1']) - max(fx0, b['x0']); iy = min(fy1, b['y1']) - max(fy0, b['y0'])
             if ix > 4 and iy > 4:
@@ -998,7 +1018,9 @@ def build_timeline(meta, shots, plan, cam, fps):
         {'name': 'Scritte', 'color': '#E6E9ED', 'clips': [[e['chars'][0], e['fade'][1] if e['fade'][1] < meta['dur'] else meta['dur'], e['text'], 'grafico'] for e in plan['els'] if e['kind'] == 'line']
                                                           + [[e['a'], min(e['b'], meta['dur']), e['text'], 'grafico'] for e in plan['els'] if e['kind'] == 'cap']},
         {'name': 'Parole chiave', 'color': plan['els'][0].get('color', '#00FE38') if False else None, 'clips': [[e['a'], min(e['fade'][1], meta['dur']), ' '.join(e['lines']), 'grafico'] for e in plan['els'] if e['kind'] == 'kw']},
-        {'name': 'Camera', 'color': '#5AA9FF', 'clips': [[e['a'], min(e['fade'][0] + STYLE['punch_out'], meta['dur']), f"zoom +{int(STYLE['punch'] * 100)}%", 'camera'] for e in plan['els'] if e['kind'] == 'kw' or e.get('iskw')]},
+        {'name': 'Camera', 'color': '#5AA9FF', 'clips': [[e['a'], min(e['fade'][0] + STYLE['punch_out'], meta['dur']), f"zoom +{int(STYLE['punch'] * 100)}%", 'camera'] for e in plan['els'] if e['kind'] == 'kw' or e.get('iskw')]
+         + ([[round(max(0, s_['t1'] - 0.45), 3), round(min(meta['dur'], s_['t1'] + 0.9), 3), 'zoom out sul taglio' if s2 is shots[-1] else 'movimento sul taglio', 'camera']
+             for s_, s2 in zip(shots, shots[1:])] if STYLE.get('cut_move', True) else [])},
         {'name': 'Effetti', 'color': '#B59CFF', 'clips': [[e['a'], e['sh'], {'wipe': 'barra neon', 'lightup': 'si accende'}.get(e.get('entry'), 'bagliore') + (' + sweep' if e['sweep'] else ''), 'grafico'] for e in plan['els'] if e['kind'] == 'kw']},
         {'name': 'SFX', 'color': '#FFB547', 'clips': []},
         {'name': 'Voce', 'color': '#2E8B57', 'clips': [[0, meta['dur'], '−14 LUFS', 'mixer']]},

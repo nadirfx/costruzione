@@ -63,3 +63,10 @@ Prova After Effects originale dell'utente: "Composizione 1" (1920×1080, 60 fps)
 - **Ultima frase** ("Ogni singolo giorno"): ogni lettera **sale di ~40 px dal basso, sfocata (9 px) e trasparente, in ~0,22 s** (misurato su Composizione 1), allineata a sinistra così si scrive da sinistra a destra; **una riga grande** (~870 px di larghezza a 1080p, ~100 px), **centrata sotto la faccia**, sale di 74 px in 1 s (ease-out), iniziale maiuscola.
 - **Scorrimento del blocco** verso la faccia (~45 px/s, come un null che segue la camera), le parole chiave scorrono da sinistra a destra.
 - **Niente punteggiatura** nelle scritte.
+
+## Movimento sui cambi di inquadratura (misurato sul render After Effects dell'utente, 22 dic 2026)
+Richiesta dell'utente: deve esserci **sempre**, su ogni cambio di telecamera (la sua concatenazione con l'oggetto null).
+- **Taglio normale (panoramica):** negli ultimi 0,38 s prima del taglio l'immagine scorre verso sinistra del 5,0% della larghezza, accelerando (curva quadratica). Dopo il taglio continua nella stessa direzione e rallenta: parte spostata del 12,5% e si ferma con costante di tempo 0,45 s (a 0,9 s ha fatto l'85%). Velocità uguale ai due lati del taglio (circa 0,27 larghezze/s).
+- **Taglio verso l'inquadratura larga finale (zoom out):** negli ultimi 0,45 s prima del taglio lo zoom scende del 4,2% accelerando; dopo il taglio l'inquadratura parte 14,7% più stretta del finale e si allarga in 0,6 s (ease-out).
+- Confronto misurato motore/render dell'utente: panoramica prima del taglio 4,4% contro 5,0%; dopo il taglio 8,1% contro 7,8% (da 3,9 a 4,7 s); zoom out a 5,75 s 1,106× contro 1,110×.
+- Nel motore: `cam_curve` (quarto valore = spostamento orizzontale), tracce "movimento sul taglio" / "zoom out sul taglio" sulla timeline Camera.
