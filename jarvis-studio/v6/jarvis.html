@@ -263,10 +263,10 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
     <div class="sp sv sv1" data-sp="l" role="separator" aria-orientation="vertical" aria-label="Ridimensiona ispettore"></div>
     <section class="pn pm" aria-label="Monitor">
       <div class="pnh"><button class="ib" id="showL" hidden aria-label="Apri ispettore"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button><h2>Programma</h2><span class="mut" id="seqn">—</span><span class="gap"></span>
-        <button class="ib" id="bSafe" aria-pressed="false">Guide</button><button class="ib" id="bMute" aria-pressed="false" aria-label="Audio">Audio</button><button class="ib" id="bFull">Schermo intero</button>
+        <button class="ib" id="bSafe" aria-pressed="false">Guide</button><button class="ib" id="bMute" aria-pressed="true" aria-label="Audio attivo">Audio attivo</button><button class="ib" id="bFull">Schermo intero</button>
         <button class="ib" id="showR" hidden aria-label="Apri pannello codice"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button></div>
       <div class="stagew" id="stagew">
-        <div class="stage" id="stage"><video id="pvVid" playsinline preload="auto" muted></video><canvas id="pvCv"></canvas><div class="empty" id="pvEmpty">Il monitor si accende appena il motore ha impaginato le scritte.</div></div>
+        <div class="stage" id="stage"><video id="pvVid" playsinline preload="auto"></video><canvas id="pvCv"></canvas><div class="empty" id="pvEmpty">Il monitor si accende appena il motore ha impaginato le scritte.</div></div>
         <div class="safe" id="safe1" hidden></div><div class="safe" id="safe2" hidden></div>
         <div class="badges"><div class="seg" role="group" aria-label="Sorgente del monitor"><button id="mLive" aria-pressed="true">Anteprima dal vivo</button><button id="mRend" aria-pressed="false" disabled>Render 4K</button></div>
           <div class="rbadge" id="rbadge"><i></i><span id="rtxt">RENDER</span><b><u id="rbar"></u></b></div></div>
@@ -508,7 +508,7 @@ function layoutStage(){const W0=$('stagew').clientWidth,H0=$('stagew').clientHei
  const x0=(W0-w)/2,y0=(H0-h)/2;[['safe1',.05],['safe2',.1]].forEach(([id,m])=>{const el=$(id);el.style.left=(x0+w*m)+'px';el.style.top=(y0+h*m)+'px';el.style.width=(w*(1-2*m))+'px';el.style.height=(h*(1-2*m))+'px'});dirty=true}
 function cur(){return hasVid()&&(playing||vid.seeking)?vid.currentTime:curT}
 function setPlay(p){playing=p;$('bPlay').setAttribute('aria-label',p?'Pausa':'Riproduci');$('icPlay').innerHTML=p?'<path d="M4 3h3v10H4zM9 3h3v10H9z"/>':'<path d="M4.5 2.5v11l9-5.5z"/>'}
-function play(){const D=durOf();if(!D)return;if(curT>=D-1e-3)curT=0;setPlay(true);if(hasVid()){try{vid.currentTime=curT}catch(_){}vid.play().catch(()=>{vid.muted=true;$('bMute').setAttribute('aria-pressed','false');vid.play().catch(()=>setPlay(false))})}lastTick=0}
+function play(){const D=durOf();if(!D)return;if(curT>=D-1e-3)curT=0;setPlay(true);if(hasVid()){try{vid.currentTime=curT}catch(_){}vid.muted=$('bMute').getAttribute('aria-pressed')!=='true'||hidT.has('Voce');vid.play().catch(()=>{setAudio(false);vid.play().catch(()=>setPlay(false))})}lastTick=0}
 function pause(){setPlay(false);if(hasVid()){vid.pause();curT=vid.currentTime}}
 const toggle=()=>playing?pause():play();
 function seek(t){const D=durOf();curT=cl(+t||0,0,D||+t||0);if(hasVid()){try{vid.currentTime=curT}catch(_){}}dirty=true;place()}
@@ -516,7 +516,8 @@ vid.addEventListener('ended',()=>{if($('bLoop').getAttribute('aria-pressed')==='
 $('bPlay').addEventListener('click',toggle);$('bStart').addEventListener('click',()=>seek(0));$('bEnd').addEventListener('click',()=>{pause();seek(durOf())});
 $('bPrev').addEventListener('click',()=>{pause();seek(cur()-1/fpsOf())});$('bNext').addEventListener('click',()=>{pause();seek(cur()+1/fpsOf())});
 $('bLoop').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
-$('bMute').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);vid.muted=!on});
+function setAudio(on){const b=$('bMute');b.setAttribute('aria-pressed',on);b.textContent=on?'Audio attivo':'Muto';b.setAttribute('aria-label',on?'Audio attivo':'Muto');vid.muted=!on||hidT.has('Voce')}
+$('bMute').addEventListener('click',e=>setAudio(e.currentTarget.getAttribute('aria-pressed')!=='true'));
 $('bSafe').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('safe1').hidden=!on;$('safe2').hidden=!on;layoutStage()});
 $('bFull').addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else if(V.requestFullscreen){V.requestFullscreen().catch(()=>{$('bFull').textContent='Non disponibile qui'})}});
 document.addEventListener('fullscreenchange',()=>{$('bFull').textContent=document.fullscreenElement?'Esci':'Schermo intero';requestAnimationFrame(layoutAll)});
@@ -541,7 +542,7 @@ const tracksBy=()=>Object.fromEntries(((S.tl&&S.tl.tracks)||[]).map(t=>[t.name,t
 const colorOf=n=>{const t=TRK.find(x=>x[0]===n);return (t&&t[3])||(okHex((S.job||{}).color)?S.job.color:'#00FE38')};
 function heads(){$('heads').innerHTML=`<div style="height:${RUL+RB}px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;padding:0 10px;font:600 11px var(--mono);color:#6B7280">${smpte(durOf())}</div>`+
  TRK.map(([n,c,l])=>`<div class="hd${hidT.has(n)?' off':''}" style="height:${RH}px"><b>${c}</b><span title="${esc(l)}">${esc(l)}</span><button data-eye="${esc(n)}" aria-pressed="${!hidT.has(n)}" aria-label="Mostra ${esc(l)}">${EYE}</button><button data-lock="${esc(n)}" aria-pressed="${lckT.has(n)}" aria-label="Blocca ${esc(l)}">${LCK}</button></div>`).join('')}
-$('heads').addEventListener('click',e=>{const a=e.target.closest('[data-eye]'),b=e.target.closest('[data-lock]');if(a){const n=a.dataset.eye;hidT.has(n)?hidT.delete(n):hidT.add(n);if(n==='Voce'){vid.muted=hidT.has('Voce')||$('bMute').getAttribute('aria-pressed')!=='true'}heads();dirty=dirtyTL=true}
+$('heads').addEventListener('click',e=>{const a=e.target.closest('[data-eye]'),b=e.target.closest('[data-lock]');if(a){const n=a.dataset.eye;hidT.has(n)?hidT.delete(n):hidT.add(n);if(n==='Voce'){setAudio($('bMute').getAttribute('aria-pressed')==='true')}heads();dirty=dirtyTL=true}
  if(b){const n=b.dataset.lock;lckT.has(n)?lckT.delete(n):lckT.add(n);heads();dirtyTL=true}});
 const tla=$('tla'),tc=$('tlCv');
 const pps=()=>{const D=durOf()||1;return Math.max(20,(tla.clientWidth-24)/D)*zoom};
