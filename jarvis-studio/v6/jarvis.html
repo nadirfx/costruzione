@@ -209,7 +209,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;backgr
 .tla canvas{position:sticky;left:0;top:0;display:block}
 .tla .spc{position:absolute;top:0;left:0;height:1px}
 @media(max-width:1100px){#v-editor{--cl:260px;--cr:300px}}
-@media(max-width:760px){#v-editor{position:static}.ed{position:static;display:flex;flex-direction:column;gap:8px;padding:8px}.sp{display:none}.pm .stagew{min-height:220px;aspect-ratio:16/9;flex:none}.pl,.pr{max-height:380px}.pt{height:360px}.pm{order:-1}.tlb{grid-template-columns:120px minmax(0,1fr)}.hd button{display:none}}
+@media(max-width:900px){#v-editor{position:static}.ed{position:static;display:flex;flex-direction:column;gap:8px;padding:8px}.sp{display:none}.pm .stagew{min-height:220px;aspect-ratio:16/9;flex:none}.pl,.pr{max-height:380px}.pt{height:360px}.pm{order:-1}.tlb{grid-template-columns:120px minmax(0,1fr)}.hd button{display:none}}
 .pn{animation:pnin .35s cubic-bezier(.2,.8,.2,1) both}.pm{animation-delay:.04s}.pr{animation-delay:.08s}.pt{animation-delay:.12s}
 @keyframes pnin{from{opacity:0;transform:translateY(8px)}}
 .op.now{box-shadow:inset 3px 0 0 #4C8DFF;background:rgba(76,141,255,.07)}
@@ -225,14 +225,14 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;backgr
 #v-editor .ib[aria-pressed=true]{background:rgba(212,255,58,.14);color:var(--lime);border:0}
 #v-editor .ib:disabled{opacity:.35}
 #v-editor .ib svg{width:16px;height:16px}
-#v-editor #bRerender{height:38px;padding:0 16px;margin-left:6px;border-radius:12px;background:linear-gradient(180deg,#E2FF6B,var(--lime2));color:#0A0A0A;font-weight:700;font-size:13.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 22px rgba(212,255,58,.22)}
+#v-editor #bRerender{white-space:nowrap;flex:none;height:38px;padding:0 16px;margin-left:6px;border-radius:12px;background:linear-gradient(180deg,#E2FF6B,var(--lime2));color:#0A0A0A;font-weight:700;font-size:13.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 22px rgba(212,255,58,.22)}
 #v-editor #bRerender:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(212,255,58,.32)}
 #v-editor .edst{color:var(--lime);background:rgba(212,255,58,.1);border-radius:999px;padding:6px 11px}
 /* monitor */
 #v-editor .pm{background:transparent}
 #v-editor .stagew{border-radius:20px;background:#050505;margin:0 0 0}
 #v-editor .seg{border-radius:999px;padding:4px;background:rgba(0,0,0,.55);backdrop-filter:blur(14px);border:0}
-#v-editor .seg button{height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:#C8C8CD}
+#v-editor .seg button{white-space:nowrap;height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:#C8C8CD}
 #v-editor .seg button[aria-pressed=true]{background:#fff;color:#000}
 #v-editor .rbadge{border-radius:999px;border:0;background:rgba(0,0,0,.55);color:#fff;font-family:inherit;font-weight:500}
 #v-editor .rbadge b u{background:var(--lime)}
@@ -276,7 +276,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;backgr
 #v-editor .iemp{padding:10px 18px;color:#6B6B73;font-size:14px}
 /* code / words / notes */
 #v-editor .tabs{margin:0;padding:4px;border-radius:999px;background:var(--cd2)}
-#v-editor .tabs button{height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:#8B8B93}
+#v-editor .tabs button{flex:none;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:#8B8B93}
 #v-editor .tabs button[aria-selected=true]{background:#26262B;color:#fff;font-weight:600}
 #v-editor .ops{padding:4px 8px 12px}
 #v-editor .op{border-radius:14px;padding:11px 12px;transition:background .18s,transform .18s}
@@ -300,7 +300,24 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;backgr
 #v-editor .keys .kbox{border-radius:20px;background:var(--cd);border:0}
 #v-editor .ih,#v-editor .grp,#v-editor .edf{animation:insin .28s cubic-bezier(.2,.8,.2,1) both}
 @keyframes insin{from{opacity:0;transform:translateY(6px)}}
-@media(max-width:760px){#v-editor .pm .pnh{flex-wrap:wrap;height:auto;padding:8px 6px;gap:2px}#v-editor .pm .pnh h2{display:none}#v-editor #bRerender{margin-left:auto}#v-editor .trp{width:100%}}
+
+#v-editor .cmdk{position:absolute;inset:0;z-index:30;display:grid;place-items:start center;padding:12vh 16px 16px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);animation:ckbg .18s ease-out}
+#v-editor .ck{width:min(640px,100%);border-radius:22px;background:#111114;box-shadow:0 40px 100px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden;animation:ckin .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes ckbg{from{opacity:0}}@keyframes ckin{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+#v-editor .cki{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06);color:#8B8B93}#v-editor .cki svg{width:18px;height:18px;flex:none}
+#v-editor .cki input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:17px}
+#v-editor .ckl{max-height:min(52vh,420px);overflow:auto;padding:8px}
+#v-editor .cko{border:0!important;background:none!important;height:auto!important;box-shadow:none!important;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;text-align:left;color:#E4E4E7;font-size:14.5px}
+#v-editor .cko i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#1E1E23;font-style:normal;font-size:12px;color:#A1A1AA}
+#v-editor .cko small{font:500 12px var(--mono);color:#6B6B73}#v-editor .cko span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-editor .cko.on{background:#1E1E23!important}#v-editor .cko.on i{background:var(--lime);color:#0A0A0A}
+#v-editor .ckg{padding:10px 12px 4px;font-size:12px;color:#6B6B73;font-weight:600}
+#v-editor .ckh{display:flex;gap:16px;padding:10px 18px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:#6B6B73;flex-wrap:wrap}
+#v-editor .toast{position:absolute;left:50%;bottom:24px;z-index:40;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:11px 18px;border-radius:999px;background:#1E1E23;color:#fff;font-size:14px;font-weight:500;box-shadow:0 16px 40px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.07);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+#v-editor .toast.on{opacity:1;transform:translate(-50%,0)}#v-editor .toast.ok{background:var(--lime);color:#0A0A0A}
+@media(max-width:1280px) and (min-width:901px){#v-editor{--cl:250px;--cr:280px}#v-editor .pm .pnh h2{display:none}#v-editor .pm .pnh .ib{min-width:30px;padding:0 6px}#v-editor #bRerender{padding:0 12px;font-size:13px}#v-editor .seg button{padding:0 11px}}
+#v-editor :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:900px){#v-editor .pm .pnh{flex-wrap:wrap;height:auto;padding:8px 6px;gap:2px}#v-editor .pm .pnh h2{display:none}#v-editor #bRerender{margin-left:auto}#v-editor .trp{width:100%}}
 @media(prefers-reduced-motion:reduce){#v-editor *{animation:none!important;transition:none!important}}
 
 .tip{position:absolute;z-index:6;pointer-events:none;padding:6px 9px;border-radius:7px;background:rgba(10,11,14,.92);border:1px solid rgba(255,255,255,.1);font-size:12px;color:#E8EAED;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
@@ -391,6 +408,7 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
         <span class="edst" id="edState" hidden></span>
         <button class="ib" id="bUndo" aria-label="Annulla (Cmd+Z)" title="Annulla (Cmd+Z)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 4 2.5 7l3 3"/><path d="M3 7h6.5a4 4 0 0 1 0 8H7"/></svg></button>
         <button class="ib" id="bRedo" aria-label="Ripeti (Shift+Cmd+Z)" title="Ripeti (Shift+Cmd+Z)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10.5 4l3 3-3 3"/><path d="M13 7H6.5a4 4 0 0 0 0 8H9"/></svg></button>
+        <button class="ib" id="bCmd" aria-label="Cerca comandi (⌘K)" title="Cerca comandi, parole e clip (⌘K)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg></button>
         <button class="ib" id="bAB" aria-pressed="false" disabled title="Confronto con il riferimento">A/B</button>
         <button class="ib" id="bDl" aria-label="Scarica il video 4K" title="Scarica il video 4K"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></button>
         <button class="ib" id="bKeys" aria-label="Scorciatoie da tastiera" title="Scorciatoie (?)" style="font:600 13px var(--mono)">?</button>
@@ -443,10 +461,12 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
       <div class="notebox" id="noteBox" hidden><form id="noteF"><b>Nota a <span id="noteAt"></span></b><input id="noteIn" autocomplete="off" maxlength="500" placeholder="es. qui la scritta più grande, colore oro"><button class="ib rrb" type="submit">Salva</button><button class="ib" type="button" id="noteX" aria-label="Chiudi">✕</button></form></div>
     </section>
    </div>
+   <div class="cmdk" id="cmdk" hidden role="dialog" aria-label="Cerca comandi, parole e clip"><div class="ck"><div class="cki"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input id="ckIn" autocomplete="off" placeholder="Cerca un comando, una parola detta o una clip…" aria-label="Cerca"><kbd>Esc</kbd></div><div class="ckl" id="ckL" role="listbox"></div><div class="ckh"><span><kbd>↑</kbd><kbd>↓</kbd> scegli</span><span><kbd>Invio</kbd> esegui</span><span><kbd>⌘</kbd><kbd>K</kbd> apri ovunque</span></div></div></div>
+   <div class="toast" id="toast" role="status" aria-live="polite"></div>
    <div class="keys" id="keys" hidden role="dialog" aria-label="Scorciatoie da tastiera"><div class="kbox"><div class="pnh"><h2>Scorciatoie</h2><span class="gap"></span><button class="ib" id="keysX" aria-label="Chiudi">✕</button></div>
     <div class="kgrid"><span><kbd>Spazio</kbd> play / pausa</span><span><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> indietro 1 s · pausa · play</span><span><kbd>←</kbd> <kbd>→</kbd> un fotogramma</span><span><kbd>Home</kbd> <kbd>End</kbd> inizio · fine</span>
     <span><kbd>I</kbd> <kbd>O</kbd> entrata · uscita</span><span><kbd>X</kbd> togli entrata/uscita</span><span><kbd>M</kbd> nota al secondo</span><span><kbd>+</kbd> <kbd>−</kbd> zoom timeline</span>
-    <span><kbd>⌘</kbd> <kbd>Z</kbd> annulla</span><span><kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> ripeti</span><span><kbd>⌘</kbd> + rotella · zoom dove punti</span><span><kbd>T</kbd> nuova scritta · <kbd>⇧</kbd> <kbd>T</kbd> nuova parola chiave</span><span><kbd>⌘</kbd> <kbd>D</kbd> duplica · <kbd>Canc</kbd> elimina</span><span><kbd>⌥</kbd> + frecce · sposta la scritta (con <kbd>⇧</kbd> di 10)</span><span><kbd>⇧</kbd>+clic sulle clip · selezione multipla</span><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>C</kbd> / <kbd>V</kbd> copia · incolla stile</span><span><kbd>Z</kbd> zoom sulla selezione · <kbd>\</kbd> tutta la timeline</span><span>Trascrizione: clic (e <kbd>⇧</kbd>+clic) sulle parole → parola chiave a tempo</span><span><kbd>?</kbd> questo pannello · <kbd>Esc</kbd> chiudi</span></div>
+    <span><kbd>⌘</kbd> <kbd>Z</kbd> annulla</span><span><kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>Z</kbd> ripeti</span><span><kbd>⌘</kbd> + rotella · zoom dove punti</span><span><kbd>T</kbd> nuova scritta · <kbd>⇧</kbd> <kbd>T</kbd> nuova parola chiave</span><span><kbd>⌘</kbd> <kbd>D</kbd> duplica · <kbd>Canc</kbd> elimina</span><span><kbd>⌥</kbd> + frecce · sposta la scritta (con <kbd>⇧</kbd> di 10)</span><span><kbd>⇧</kbd>+clic sulle clip · selezione multipla</span><span><kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>C</kbd> / <kbd>V</kbd> copia · incolla stile</span><span><kbd>Z</kbd> zoom sulla selezione · <kbd>\</kbd> tutta la timeline</span><span>Trascrizione: clic (e <kbd>⇧</kbd>+clic) sulle parole → parola chiave a tempo</span><span><kbd>⌘</kbd> <kbd>K</kbd> cerca comandi, parole e clip</span><span><kbd>?</kbd> questo pannello · <kbd>Esc</kbd> chiudi</span></div>
     <p class="khint">Trascina le scritte nel monitor o i clip sulla timeline: si agganciano alle parole della voce, al playhead e agli altri clip.</p></div></div>
   </section>
   <section class="view" id="v-controlli" hidden>
@@ -639,15 +659,17 @@ function dCap(e,t){if(t<e.a||t>=e.b)return;const u=eOut(pr(t,e.a,e.a+.1));const 
  e.lines.forEach((ln,j)=>{g.font=F(e.font,e.size);const w=g.measureText(ln.t).width;const Y=e.y+e.size*.82+j*e.size*e.lh;g.save();g.translate(e.x,Y-e.size*.3);g.scale(sc,sc);
   const X=-w/2,yy=e.size*.3;if(e.hard){g.fillStyle='rgba(0,0,0,.85)';g.fillText(ln.t,X+e.hard,yy+e.hard)}g.fillStyle=ln.c;if(e.glow)glowT(ln.t,X,yy,ln.g||ln.c,e.glow);else g.fillText(ln.t,X,yy);g.restore()});g.restore()}
 const CUTK=i=>{const p=PATCH['cut'+i];if(p&&'cutk' in p)return +p.cutk<0?0:+p.cutk;const P=S.plan;const v=P&&P.cutk&&P.cutk[String(i)];return v==null?1:+v};
-function camLive(t){const P=EP(),C=P.camStyle,SH=P.shots;const pr2=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),eo3=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3),eio3=u=>{u=Math.min(1,Math.max(0,u));return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+function camLive(t,ft){const P=EP(),C=P.camStyle,SH=P.shots;
+ if(ft!=null){const j=SH.findIndex(x=>x.t0-1e-3<=ft&&ft<x.t1);if(j>=0){const x=SH[j];t=Math.min(Math.max(t,x.t0),x.t1-1e-4)}}const pr2=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),eo3=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3),eio3=u=>{u=Math.min(1,Math.max(0,u));return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
  const k_=Math.max(0,SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)),sh=SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)<0?SH[SH.length-1]:SH[k_];const kk=SH.indexOf(sh);
- const f=sh.face||[.4,.2,.6,.55],ax=(f[0]+f[2])/2,ay=(f[1]+f[3])/2,L=Math.max(.5,sh.t1-sh.t0),b0=C.land?C.base_zoom:C.base_zoom_v;let s=b0+C.push*pr2(t,sh.t0,sh.t0+L);
+ const f=sh.face||[.4,.2,.6,.55],ax=(f[0]+f[2])/2,ay=(f[1]+f[3])/2,L=Math.max(.5,sh.t1-sh.t0),b0=C.land?C.base_zoom:C.base_zoom_v;let s=(kk>0&&kk<SH.length-1&&C.cut_move)?b0+C.push+.04*pr2(t,sh.t0,sh.t0+L):b0+C.push*pr2(t,sh.t0,sh.t0+L);
  const last=kk===SH.length-1;if(last&&SH.length>1)s=1+.147*(C.cut_move?CUTK(SH.length-2):1)*(1-eo3(pr2(t,sh.t0,sh.t0+.6)));
- P.els.forEach(e=>{if(e.kind!=='kw'&&!(e.kind==='cap'&&e.iskw))return;if(sh.t0-1e-3<=e.a&&e.a<sh.t1){const pu=e.punch??C.punch;s+=pu*eo3(pr2(t,e.a,e.a+C.punch_in))*(1-eio3(pr2(t,e.fade[0],e.fade[0]+C.punch_out)))}});
+ P.els.forEach(e=>{if(e.kind!=='kw'&&!(e.kind==='cap'&&e.iskw))return;if(e.a<=t+1e-6){const pu=e.punch??C.punch;let o=e.fade[0];SH.slice(0,-1).forEach(x=>{const mv=x.t1-.45;if(o<x.t1+.2&&o+C.punch_out>mv&&e.a<mv)o=Math.max(e.a+C.punch_in,mv-C.punch_out)});s+=pu*eo3(pr2(t,e.a,e.a+C.punch_in))*(1-eio3(pr2(t,o,o+C.punch_out)))}});
  let dx=0;if(C.cut_move&&SH.length>1){const nxt=SH[kk+1],toLast=nxt&&kk+1===SH.length-1;if(nxt){const kc=CUTK(kk),u=pr2(t,sh.t1-(toLast?.45:.38),sh.t1);if(toLast)s*=1-.042*kc*u*u;else dx=-.05*kc*u*u}
   if(kk>0&&!last)dx+=.125*CUTK(kk-1)*Math.exp(-(t-sh.t0)/.45);const mg=Math.max(0,(s-1)/2-Math.abs(ax-.5)*(s-1));dx=Math.max(-mg,Math.min(mg,dx))}
  return [s,ax,ay,dx]}
-function camAt(t){const P0=S.plan;if(P0&&P0.camStyle&&P0.shots&&P0.shots.length&&!hidT.has('Camera'))return camLive(t);const P=S.plan;if(!P||!P.cam||!P.cam.length||hidT.has('Camera'))return [1,.5,.5,0];return P.cam[Math.min(P.cam.length-1,Math.max(0,Math.floor(t*(P.camFps||30))))]}
+let vfT=null;function vfLoop(){if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback((n,m)=>{vfT=m.mediaTime;vfLoop()})}vfLoop();
+function camAt(t){const P0=S.plan;if(P0&&P0.camStyle&&P0.shots&&P0.shots.length&&!hidT.has('Camera'))return camLive(t,playing&&vfT!=null&&Math.abs(vfT-t)<.25?vfT:null);const P=S.plan;if(!P||!P.cam||!P.cam.length||hidT.has('Camera'))return [1,.5,.5,0];return P.cam[Math.min(P.cam.length-1,Math.max(0,Math.floor(t*(P.camFps||30))))]}
 function drawOverlay(t){const P=EP();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
  if(mode!=='live'){vid.style.transform='none';return}
  const [s,ax,ay,cdx]=camAt(t);vid.style.transformOrigin=`${(ax*100).toFixed(2)}% ${(ay*100).toFixed(2)}%`;vid.style.transform=`translateX(${((cdx||0)*100).toFixed(3)}%) scale(${s})`;cv.style.transform=cdx?`translateX(${(cdx*100).toFixed(3)}%)`:'';
@@ -682,7 +704,8 @@ $('bMute').addEventListener('click',e=>setAudio(e.currentTarget.getAttribute('ar
 $('bSafe').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('safe1').hidden=!on;$('safe2').hidden=!on;layoutStage()});
 $('bFull').addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else if(V.requestFullscreen){V.requestFullscreen().catch(()=>{$('bFull').title='Schermo intero non disponibile qui'})}});
 document.addEventListener('fullscreenchange',()=>{$('bFull').title=document.fullscreenElement?'Esci dallo schermo intero':'Schermo intero';requestAnimationFrame(layoutAll)});
-addEventListener('keydown',e=>{if(!V.hidden&&(e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')&&!e.target.closest('input,textarea')){e.preventDefault();e.shiftKey?redo():undo();return}
+addEventListener('keydown',e=>{if(!V.hidden&&(e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();$('cmdk').hidden?ckOpen():ckClose();return}
+ if(!V.hidden&&(e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')&&!e.target.closest('input,textarea')){e.preventDefault();e.shiftKey?redo():undo();return}
  if(!V.hidden&&(e.metaKey||e.ctrlKey)&&e.altKey&&!e.target.closest('input,textarea')){if(e.code==='KeyC'){e.preventDefault();copyStyle();return}if(e.code==='KeyV'){e.preventDefault();pasteStyle();return}}
  if(!V.hidden&&(e.metaKey||e.ctrlKey)&&(e.key==='d'||e.key==='D')&&!e.target.closest('input,textarea')){e.preventDefault();dupSel();return}
  if(V.hidden||e.target.closest('input,textarea,select,button[role=tab]'))return;const k=e.key;if(k==='m'||k==='M'){e.preventDefault();openNote();return}if(k==='i'||k==='I'){setIn();return}if(k==='o'||k==='O'){setOut();return}if(k==='x'||k==='X'){clearRange();return}if(k==='?'){toggleKeys();return}if(k==='t'||k==='T'){e.preventDefault();addEl(e.shiftKey?'kw':'line');return}if(k==='\\'){setZoom(1);return}if(k==='z'&&!e.metaKey&&!e.ctrlKey){zoomSel();return}
@@ -885,8 +908,8 @@ const nEdits=()=>Object.keys(PATCH).length;
 function changed(){epCache=null;dirty=dirtyTL=true;edBadge()}
 function setPatch(id,ch){const p={...(PATCH[id]||{}),...ch};Object.keys(p).forEach(k=>{if(p[k]===0||p[k]===''||p[k]==null)delete p[k]});if(Object.keys(p).length)PATCH[id]=p;else delete PATCH[id];changed()}
 function commit(snap){UNDO.push(snap);if(UNDO.length>100)UNDO.shift();REDO=[];scheduleSave();refreshSel()}
-function undo(){if(!UNDO.length)return;REDO.push(JSON.stringify(PATCH));PATCH=JSON.parse(UNDO.pop());changed();scheduleSave();refreshSel()}
-function redo(){if(!REDO.length)return;UNDO.push(JSON.stringify(PATCH));PATCH=JSON.parse(REDO.pop());changed();scheduleSave();refreshSel()}
+function undo(){if(!UNDO.length){toast('Niente da annullare');return}REDO.push(JSON.stringify(PATCH));PATCH=JSON.parse(UNDO.pop());changed();scheduleSave();refreshSel();toast('Annullato')}
+function redo(){if(!REDO.length){toast('Niente da ripetere');return}UNDO.push(JSON.stringify(PATCH));PATCH=JSON.parse(REDO.pop());changed();scheduleSave();refreshSel();toast('Ripetuto')}
 function edBadge(){const b=$('edState');if(!b)return;const n=nEdits();b.hidden=!n&&!edState;b.textContent=n?`${n} modific${n===1?'a':'he'} · ${edState||'non salvate'}`:edState}
 function scheduleSave(){edState='salvataggio…';edBadge();clearTimeout(saveT);saveT=setTimeout(async()=>{const id=S.job&&S.job.id;if(!DB||!id){edState='solo in questa pagina';edBadge();return}
  try{await DB.doc('edits/'+id).set({patches:PATCH,at:Date.now()});edState='salvate';edBadge()}catch(_){edState='non salvate: su questa pagina puoi solo guardare';edBadge()}},700)}
@@ -899,7 +922,7 @@ function refreshSel(){if(!sel)return;const id=idOf(sel.name,sel.c);if(id&&PATCH[
 $('bUndo').addEventListener('click',undo);$('bRedo').addEventListener('click',redo);
 $('bRerender').addEventListener('click',async()=>{const j=S.job||{};const msg=$('rrMsg');if(!DB||!j.id){msg.textContent='Collegamento non pronto.';return}
  const d=new Date();try{await DB.collection('commands').add({text:`Rifai il render 4K di "${j.title||j.id}" con le modifiche dell'editor (${nEdits()})`,kind:'render',project:j.id,at:d.getTime(),when:d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),status:'in coda'});
-  msg.textContent='In coda. Scrivimi "esegui" in chat e rifaccio il 4K con le tue modifiche.'}catch(_){msg.textContent='Non salvato: su questa pagina puoi solo guardare.'}});
+  msg.textContent='In coda. Scrivimi "esegui" in chat e rifaccio il 4K con le tue modifiche.';toast('Render 4K in coda · scrivimi "esegui" in chat','ok')}catch(_){msg.textContent='Non salvato: su questa pagina puoi solo guardare.'}});
 // drag text in the monitor
 function boxAt(e,t){const P=EP();if(!P)return null;g.save();g.setTransform(1,0,0,1,0,0);let r=null;
  if(e.kind==='line'){if(t<e.chars[0]||t>e.fade[1])return g.restore(),null;g.font=F('IS',e.size);const w=g.measureText(e.text).width;const [dx,dy]=drift(e,t);const X=(e.align==='c'?e.x-w/2:e.x)+dx;r=[X,e.y+dy,X+w,e.y+dy+e.size]}
@@ -958,7 +981,7 @@ $('bShot').addEventListener('click',async()=>{const msg=t=>{$('rrMsg').textConte
  if(mode==='live')x.drawImage(cv,0,0);const toB=cc=>new Promise(r=>{try{cc.toBlob(r,'image/png')}catch(_){r(null)}});let blob=await toB(c);
  if(!blob){const c2=document.createElement('canvas');c2.width=W;c2.height=H;const x2=c2.getContext('2d');x2.fillStyle='#000';x2.fillRect(0,0,W,H);x2.drawImage(cv,0,0);blob=await toB(c2);if(blob)msg('Il video non si può copiare qui: salvo solo le scritte.')}
  if(!blob){msg('Fotogramma non creato.');return}
- const name=`${(S.job&&S.job.id)||'jarvis'}-${smpte(cur()).replace(/:/g,'-')}.png`;try{await DL.save({filename:name,data:blob});msg('Fotogramma salvato: '+name)}catch(e){msg(e&&e.code==='declined'?'Salvataggio annullato.':'Fotogramma non salvato.')}});
+ const name=`${(S.job&&S.job.id)||'jarvis'}-${smpte(cur()).replace(/:/g,'-')}.png`;try{await DL.save({filename:name,data:blob});msg('Fotogramma salvato: '+name);toast('Fotogramma salvato','ok')}catch(e){msg(e&&e.code==='declined'?'Salvataggio annullato.':'Fotogramma non salvato.')}});
 // ---------- notes at a time (markers), read by Claude ----------
 let NOTES=[];
 function rNotes(){const id=S.job&&S.job.id;const L=NOTES.filter(n=>!id||!n.project||n.project===id).sort((a,b)=>a.t-b.t);$('noteN').textContent=L.length?String(L.length):'';
@@ -1005,17 +1028,17 @@ function addEl(kind,o){o=o||{};const P=S.plan;if(!P||!P.els)return;pause();const
  const sh=(P.shots||[]).find(x=>t>=x.t0&&t<x.t1);const left=!sh||!sh.face||((sh.face[0]+sh.face[2])/2)>.5;const x0=left?P.W*.07:P.W*.62;
  if(kind==='kw'){a={kind:'kw',lines:[o.text?o.text.toUpperCase():'PAROLA'],size:147,x:x0,y:P.H*.36,align:'l',a:t,sh:t+.32,fade:[Math.max(t+.9,end-.1),end],color:kwColor(),sweep:(P.els||[]).some(e=>e.kind==='kw'&&e.sweep),slide:80,drift:[0,0],t0:t,word:t+.05,label:(o.text||'parola').toLowerCase()}}
  else{const txt=o.text||'nuova scritta';a={kind:'line',text:txt,size:76,x:x0,y:P.H*.34,align:'l',chars:o.chars||[...txt].map((_,i)=>t+i*.05),dim:Math.max(t+.9,end-.4),fade:[Math.max(t+.9,end-.1),end],drift:[0,0],t0:t,lag:0}}
- const sn=JSON.stringify(PATCH);PATCH[id]={add:a};changed();commit(sn);selectId(id);if(!o.text)setTimeout(()=>{const i=$('insp').querySelector('.edf input[data-f=text]');if(i){i.focus();i.select()}},60)}
+ const sn=JSON.stringify(PATCH);PATCH[id]={add:a};changed();commit(sn);selectId(id);toast((kind==='kw'?'Parola chiave':'Scritta')+' aggiunta a '+smpte(t),'ok');if(!o.text)setTimeout(()=>{const i=$('insp').querySelector('.edf input[data-f=text]');if(i){i.focus();i.select()}},60)}
 function selectId(id){const T=tracksBy();for(const [n,t] of Object.entries(T)){if(n!=='Scritte'&&n!=='Parole chiave')continue;const c=t.clips.find(c=>idOf(n,c)===id);if(c){select(n,c);return}}}
 function dupSel(){const id=selId();if(!id)return;const e=effEl(id);if(!e)return;const c=JSON.parse(JSON.stringify(e));delete c.id;c.y+=Math.round(c.size*1.1);const nid='u'+Date.now().toString(36);
  const sn=JSON.stringify(PATCH);PATCH[nid]={add:c};changed();commit(sn);selectId(nid)}
 function delSel(){const id=selId();if(!id)return;const sn=JSON.stringify(PATCH);const ids=MSEL.size>1?[...MSEL]:[id];ids.forEach(id=>{if(PATCH[id]&&PATCH[id].add)delete PATCH[id];else PATCH[id]={...(PATCH[id]||{}),del:true}});MSEL.clear();msUI();
- sel=null;$('insp').innerHTML='<div class="iemp">Elemento eliminato. Cmd+Z per annullare.</div>';changed();commit(sn)}
+ sel=null;$('insp').innerHTML='<div class="iemp">Elemento eliminato. Cmd+Z per annullare.</div>';toast(ids.length>1?ids.length+' elementi eliminati · ⌘Z per annullare':'Eliminato · ⌘Z per annullare');changed();commit(sn)}
 $('bAddT').addEventListener('click',()=>addEl('line'));$('bAddK').addEventListener('click',()=>addEl('kw'));
 // ---------- multi-select, style clipboard, zoom to selection ----------
 const MSEL=new Set();let STYLECLIP=null;
 function msUI(){dirtyTL=true}
-function copyStyle(){const id=selId();const e=id&&effEl(id);if(!e)return;STYLECLIP={size:e.size,color:e.kind==='kw'?e.color:null,sweep:e.kind==='kw'?!!e.sweep:null,kind:e.kind};$('rrMsg').textContent=`Stile copiato: ${Math.round(e.size)} px${STYLECLIP.color?' · '+STYLECLIP.color:''}.`;refreshSel()}
+function copyStyle(){const id=selId();const e=id&&effEl(id);if(!e)return;STYLECLIP={size:e.size,color:e.kind==='kw'?e.color:null,sweep:e.kind==='kw'?!!e.sweep:null,kind:e.kind};$('rrMsg').textContent=`Stile copiato: ${Math.round(e.size)} px${STYLECLIP.color?' · '+STYLECLIP.color:''}.`;toast('Stile copiato · ⌥⌘V per incollarlo');refreshSel()}
 function pasteStyle(){if(!STYLECLIP)return;const ids=MSEL.size>1?[...MSEL]:[selId()].filter(Boolean);if(!ids.length)return;const sn=JSON.stringify(PATCH);
  ids.forEach(id=>{const b=baseOf(id);if(!b)return;const ch={size:Math.abs(STYLECLIP.size-b.size)<.5?'':STYLECLIP.size};if(b.kind==='kw'&&STYLECLIP.color){ch.color=STYLECLIP.color.toUpperCase()===String(b.color).toUpperCase()?'':STYLECLIP.color;ch.sweep=STYLECLIP.sweep===!!b.sweep?null:STYLECLIP.sweep}setPatch(id,ch)});commit(sn)}
 function zoomSel(){if(!sel)return;const D=durOf();if(!D)return;const sh=clipShift(sel.name,sel.c);const a=sel.c[0]+sh,b=sel.c[1]+sh;const len=Math.max(.3,b-a);setZoom(cl(D/(len*2.5),1,12));tla.scrollLeft=Math.max(0,(a-len*.7)*pps())}
@@ -1033,6 +1056,30 @@ $('vForm').addEventListener('submit',e=>{e.preventDefault();const n=$('vName').v
 $('vers').addEventListener('click',e=>{const r=e.target.closest('[data-v]');if(r){const v=VERS[+r.dataset.v];if(!v)return;const sn=JSON.stringify(PATCH);PATCH=JSON.parse(JSON.stringify(v.patches||{}));MSEL.clear();changed();commit(sn);$('rrMsg').textContent=`Ripristinata "${v.name}". Cmd+Z per tornare indietro.`;return}
  const d=e.target.closest('[data-vd]');if(d){const l=VERS.slice();l.splice(+d.dataset.vd,1);saveVers(l)}});
 rVers();
+// ---------- command palette (⌘K) and toasts ----------
+let toastT=null;function toast(m,kind){const t=$('toast');if(!t)return;t.textContent=m;t.className='toast on'+(kind==='ok'?' ok':'');clearTimeout(toastT);toastT=setTimeout(()=>{t.className='toast'+(kind==='ok'?' ok':'')},1900)}
+const norm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const CMDS=()=>[['▶','Play / pausa','Spazio',()=>toggle()],['⏮','Vai all\'inizio','Home',()=>seek(0)],['⏭','Vai alla fine','End',()=>seek(durOf())],
+ ['T','Aggiungi una scritta qui','T',()=>addEl('line')],['K','Aggiungi una parola chiave qui','⇧T',()=>addEl('kw')],['✎','Aggiungi una nota qui','M',()=>openNote()],
+ ['↶','Annulla','⌘Z',()=>undo()],['↷','Ripeti','⇧⌘Z',()=>redo()],['4K','Rifai render 4K con le modifiche','',()=>$('bRerender').click()],
+ ['A/B','Confronto con il riferimento','',()=>{if(!$('bAB').disabled)$('bAB').click();else toast('Nessun riferimento per questo video')}],['☺','Guida volto','',()=>$('bFace').click()],['▭','Guide safe zone','',()=>$('bSafe').click()],
+ ['◉','Salva fotogramma','',()=>$('bShot').click()],['⤓','Scarica il video 4K','',()=>$('bDl').click()],['1×','Cambia velocità','',()=>$('bSpeed').click()],['⇆','Zoom su tutta la timeline','\\',()=>setZoom(1)],
+ ['⌨','Scorciatoie da tastiera','?',()=>toggleKeys(true)],['◐','Anteprima dal vivo','',()=>setMode('live')],['■','Render 4K nel monitor','',()=>{if(!$('mRend').disabled)setMode('render')}]];
+let ckItems=[],ckI=0;
+function ckBuild(q){const n=norm(q.trim());const out=[];const add=(g,arr)=>{if(arr.length){out.push({g});arr.forEach(a=>out.push(a))}};
+ add('Comandi',CMDS().filter(c=>!n||norm(c[1]).includes(n)).slice(0,n?8:10).map(c=>({ic:c[0],l:c[1],h:c[2],run:c[3]})));
+ if(n){const T=tracksBy();const cl=[];['Parole chiave','Scritte'].forEach(nm=>(T[nm]?T[nm].clips:[]).forEach(c=>{const id=idOf(nm,c);const lb=(id&&PATCH[id]&&PATCH[id].text)||c[2];if(norm(lb).includes(n))cl.push({ic:nm==='Parole chiave'?'K':'T',l:lb,h:smpte(c[0]+clipShift(nm,c)),run:()=>{select(nm,c);seek(c[0]+clipShift(nm,c))}})}));add('Clip',cl.slice(0,6));
+  add('Parole dette',(words||[]).map((w,i)=>[w,i]).filter(([w])=>norm(w[2]).includes(n)).slice(0,8).map(([w,i])=>({ic:'“',l:w[2].trim(),h:smpte(w[0]),run:()=>{seek(w[0]);trSel=[i,i];document.querySelector('[data-tab=trans]').click();trUI()}})));
+  add('Note',NOTES.filter(x=>norm(x.text).includes(n)).slice(0,5).map(x=>({ic:'✎',l:x.text,h:smpte(x.t),run:()=>seek(x.t)})))}
+ ckItems=out;ckI=out.findIndex(o=>!o.g);$('ckL').innerHTML=out.length?out.map((o,i)=>o.g?`<div class="ckg">${esc(o.g)}</div>`:`<button class="cko${i===ckI?' on':''}" data-i="${i}" role="option"><i>${esc(o.ic)}</i><span>${esc(o.l)}</span><small>${esc(o.h||'')}</small></button>`).join(''):'<div class="iemp">Niente trovato.</div>'}
+function ckOpen(){pause();$('cmdk').hidden=false;$('ckIn').value='';ckBuild('');setTimeout(()=>$('ckIn').focus(),20)}
+function ckClose(){$('cmdk').hidden=true}
+function ckRun(i){const o=ckItems[i];if(!o||o.g)return;ckClose();try{o.run()}catch(_){}}
+function ckMove(d){if(!ckItems.length)return;let i=ckI;do{i=(i+d+ckItems.length)%ckItems.length}while(ckItems[i].g&&i!==ckI);ckI=i;$('ckL').querySelectorAll('.cko').forEach(b=>b.classList.toggle('on',+b.dataset.i===ckI));const b=$('ckL').querySelector(`.cko[data-i="${ckI}"]`);if(b)b.scrollIntoView({block:'nearest'})}
+$('ckIn').addEventListener('input',e=>ckBuild(e.target.value));
+$('ckIn').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();ckMove(1)}else if(e.key==='ArrowUp'){e.preventDefault();ckMove(-1)}else if(e.key==='Enter'){e.preventDefault();ckRun(ckI)}else if(e.key==='Escape'){e.preventDefault();ckClose()}});
+$('ckL').addEventListener('click',e=>{const b=e.target.closest('.cko');if(b)ckRun(+b.dataset.i)});$('ckL').addEventListener('mousemove',e=>{const b=e.target.closest('.cko');if(b&&+b.dataset.i!==ckI){ckI=+b.dataset.i;$('ckL').querySelectorAll('.cko').forEach(x=>x.classList.toggle('on',x===b))}});
+$('cmdk').addEventListener('click',e=>{if(e.target.id==='cmdk')ckClose()});$('bCmd').addEventListener('click',ckOpen);
 // ---------- frame loop ----------
 function place(){const t=cur(),D=durOf();$('tcCur').textContent=smpte(t);$('tcBig').textContent=smpte(t);$('tcDur').textContent=smpte(D);
  let hit2=-1;for(let i=0;i<words.length;i++){if(words[i][0]<=t+1e-3)hit2=i;else break}const on=document.querySelector('.tw.on');if(on&&on.dataset.i!=hit2)on.classList.remove('on');const el=document.querySelector(`.tw[data-i="${hit2}"]`);if(el)el.classList.add('on');

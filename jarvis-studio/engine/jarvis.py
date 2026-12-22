@@ -662,7 +662,7 @@ def step_layout_caps(S, args, meta, shots, phrases, sty, flip=()):
 
 def cam_face(f, land):
     """Face box as it appears after the camera push (anchored on the face centre), with the average zoom."""
-    s = (STYLE['base_zoom'] if land else STYLE['base_zoom_v']) + STYLE['push'] + STYLE['punch']  # worst case: end of the push + a punch
+    s = (STYLE['base_zoom'] if land else STYLE['base_zoom_v']) + STYLE['push'] + 0.04 + STYLE['punch']  # worst case: end of the push + a punch
     cx, cy = (f[0] + f[2]) / 2, (f[1] + f[3]) / 2
     hw, hh = (f[2] - f[0]) / 2 * s, (f[3] - f[1]) / 2 * s
     return [cx - hw, cy - hh, cx + hw, cy + hh * 1.3]   # the detector stops at the mouth: keep the chin free too
@@ -779,6 +779,16 @@ def cam_curve(meta, shots, plan, n, fps):
 
     def p(t, a, b):
         return min(1, max(0, (t - a) / (b - a)))
+    # a keyword zoom must not be returning while the camera moves through a cut: if its zoom out would overlap
+    # the cut move, it finishes just before the move starts (the user's render keeps the zoom still across cuts)
+    pout = {}
+    for k in kws:
+        o = k['fade'][0]
+        for s_ in shots[:-1]:
+            mv = s_['t1'] - 0.45
+            if o < s_['t1'] + 0.2 and o + st['punch_out'] > mv and k['a'] < mv:
+                o = max(k['a'] + st['punch_in'], mv - st['punch_out'])
+        pout[id(k)] = o
     out = []
     for i in range(n):
         t = i / fps
@@ -787,14 +797,19 @@ def cam_curve(meta, shots, plan, n, fps):
         ax, ay = (f[0] + f[2]) / 2, (f[1] + f[3]) / 2
         L = max(0.5, sh_['t1'] - sh_['t0'])
         b0 = STYLE['base_zoom'] if meta['w'] >= meta['h'] else STYLE['base_zoom_v']
-        s = b0 + STYLE['push'] * p(t, sh_['t0'], sh_['t0'] + L)
+        k0 = shots.index(sh_)
+        if k0 > 0 and sh_ is not shots[-1] and STYLE.get('cut_move', True):
+            # same zoom on both sides of a cut, as in the user's render (1.595x before and after): start where the last shot ended
+            s = b0 + STYLE['push'] + 0.04 * p(t, sh_['t0'], sh_['t0'] + L)
+        else:
+            s = b0 + STYLE['push'] * p(t, sh_['t0'], sh_['t0'] + L)
         if sh_ is shots[-1] and len(shots) > 1:   # last shot: pull back (measured "zoom out finale")
             # measured on the user's render: starts 14.7 % wider-than-final and settles in 0.6 s (ease-out)
             ck_ = float(plan.get('cutk', {}).get(str(len(shots) - 2), 1.0)) if STYLE.get('cut_move', True) else 1.0
             s = 1.0 + 0.147 * ck_ * (1 - eo(p(t, sh_['t0'], sh_['t0'] + 0.6)))
-        for k in kws:
-            if sh_['t0'] - 1e-3 <= k['a'] < sh_['t1']:
-                s += k.get('punch', st['punch']) * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, k['fade'][0], k['fade'][0] + st['punch_out'])))
+        for k in kws:   # a keyword zoom that is still returning at a cut carries on through it (no jump)
+            if k['a'] <= t + 1e-6:
+                s += k.get('punch', st['punch']) * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, pout[id(k)], pout[id(k)] + st['punch_out'])))
         dx = 0.0
         if STYLE.get('cut_move', True) and len(shots) > 1:
             # movement through every camera cut, measured on the user's After Effects render (null-object follow):
