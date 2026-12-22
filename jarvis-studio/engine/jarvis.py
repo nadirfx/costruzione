@@ -709,6 +709,13 @@ def apply_edits(plan, ed):
         if not p:
             continue
         n += 1
+        hd = float(p.get('hold', 0) or 0)   # longer / shorter on screen
+        if hd:
+            if 'fade' in e:
+                e['fade'] = [round(v + hd, 3) for v in e['fade']]
+            for k in ('dim', 'b'):
+                if isinstance(e.get(k), (int, float)):
+                    e[k] = round(e[k] + hd, 3)
         dt = float(p.get('dt', 0) or 0)
         if dt:
             for k in ('a', 'sh', 'b', 't0', 'dim', 'word'):
