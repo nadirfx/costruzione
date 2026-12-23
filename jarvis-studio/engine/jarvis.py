@@ -108,6 +108,8 @@ class State:
         for i, st in enumerate(self.s['steps']):
             if st['id'] == sid:
                 st['state'] = state
+                if state == 'work':
+                    st['t0'] = round(time.time(), 1)   # start time, for the real "time left" in Jarvis
                 if secs is not None:
                     st['secs'] = round(secs, 1)
                 if state == 'done':
@@ -935,9 +937,11 @@ def step_render(S, args, wd, meta, plan, cam, fps):
     t = time.time()
     proc = subprocess.Popen(['node', os.path.join(HERE, 'render_overlay.js'), pp, ovd, str(fps), str(n)],
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    t_ov = time.time()
     for line in proc.stdout:
         if line.startswith('frame'):
             k = int(line.split()[1])
+            S.s['rp'] = {'ph': 'scritte', 'k': k, 'n': n, 't0': round(t_ov, 1)}
             S.agent('grafico', 'work', f'Scritte: fotogramma {k} di {n}')
     proc.wait()
     if proc.returncode != 0:
@@ -956,6 +960,7 @@ def step_render(S, args, wd, meta, plan, cam, fps):
                           stdin=subprocess.PIPE)
     cur, fr = -1, None
     nsrc = int(meta['dur'] * meta['fps'])
+    t_cp = time.time()
     for i in range(n):
         need = min(nsrc - 1, int(i / fps * meta['fps'] + 1e-6))
         while cur < need:
@@ -978,6 +983,7 @@ def step_render(S, args, wd, meta, plan, cam, fps):
             jp = os.path.join(wd, f'live_{i:05d}.jpg')
             cv2.imwrite(jp, cv2.cvtColor(cv2.resize(o, (640, int(640 * OH / OW))), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 80])
             S.s.setdefault('live_frames', []).append({'t': round(i / fps, 2), 'file': jp})
+            S.s['rp'] = {'ph': 'video', 'k': i, 'n': n, 't0': round(t_cp, 1)}
             S.agent('montaggio', 'work', f'Video: fotogramma {i} di {n}')
     wr.stdin.close(); wr.wait(); rd.kill()
     if wr.returncode != 0:

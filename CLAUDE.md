@@ -31,6 +31,7 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - Durante il render: carica l'ultimo `work/<id>/live_*.jpg` come asset e scrivi `work/<id>/live_src.json` ({src,t}) prima di `sync.py`, così il monitor di Jarvis mostra il video che cresce. A fine lavoro cancella gli asset dei fotogrammi live.
 - Modifiche dall'editor: l'app salva `edits/<id>` ({patches}) e mette in `commands` la richiesta di render. Quando l'utente scrive "esegui": leggi `commands` e `edits/<id>` con ArtifactData (out_dir), poi `python3 jarvis.py run ... --edits <file>` (stesso id, stesse opzioni) e segna il comando come fatto.
 - Note al secondo dell'utente: collezione `notes` ({t, text, project, done}). Leggile quando lavori su un progetto, applicale e mettile `done: true`. Riferimento per il confronto A/B: carica la versione leggera del suo render come asset e aggiungi `ref`/`refName` in `work/<id>/media.json`.
+- Comando (Home): progetti nel database `projects/<id>` con `thumb`, `preview` (clip di 4 s caricata come asset), `kind`, `dur`; il tempo che manca arriva da `sync.py` (campi `eta`, `etaAt`, `rp` in `live/job`). I comandi dalla barra MONTA hanno anche `style`, `color`, `sweep`. Media del Comando in `jarvis-studio/v6/media/` (URL in `urls.json`).
 - Checklist e stato: `docs/checklist-jarvis.md`. Analisi stili: `docs/analisi-*.md`.
 
 ## Approvato dall'utente il 22 dic 2026 (da tenere SEMPRE nei suoi video)

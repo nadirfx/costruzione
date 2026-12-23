@@ -2,6 +2,7 @@
 <meta name="claude:search" content="Centro di comando dal vivo per uno studio di montaggio video automatico. Mostra il team di agenti come un grafo orbitale 3D, il log, l'editor con trascrizione e timeline che si riempie mentre il video viene montato, i controlli di qualità, i progetti salvati e gli stili. Simile a una sala regia o a un sistema operativo per l'AI, scuro.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
 :root{--mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;color-scheme:dark;--bg:#05070A;--p1:#0A0D11;--p2:#10141A;--ln:#161C24;--ln2:#232B36;--ink:#E9ECEF;--mut:#8E98A3;--dim:#5F6A76;--ok:#34E27A;--wk:#5AA9FF;--ko:#FF5C5C;--wa:#FFB547;--kw:#00FE38}
 *{box-sizing:border-box;min-width:0}
@@ -345,15 +346,124 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
 @media(max-width:1100px){#v-comando{grid-template-columns:minmax(0,1fr) 320px}.col.l{display:none}}
 @media(max-width:760px){body{overflow:auto}.app{height:auto}main{min-height:80vh}.view{position:static}#v-comando{display:flex;flex-direction:column}.center{height:70vh}.col.r,.col.l{border:0}.col.l{display:flex}.focus{display:none!important}.pv{min-height:220px;aspect-ratio:16/9}nav{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.clip.new,.le.new{animation:none}.bar i{transition:none}}
+
+/* ===== studio skin: header + Comando (Higgsfield-style, black, one lime accent) ===== */
+:root{--lime:#D4FF3A;--lime2:#C4F219;--k1:#0D0D0F;--k2:#151518;--k3:#1E1E23;--disp:"Anton",Impact,"Arial Narrow",sans-serif}
+body{background:#000}
+header{background:#000;border-bottom:0;padding-top:10px;padding-bottom:10px}
+header .brand{letter-spacing:-.01em;font-size:17px}
+header .core{width:28px;height:28px;border-radius:9px;background:var(--lime);box-shadow:0 0 26px rgba(212,255,58,.35);position:relative}
+header .core::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#0A0A0A;box-shadow:0 0 0 3px var(--lime),0 0 0 5px #0A0A0A}
+header .stat,header .stat *{font-family:inherit!important;text-transform:none!important;}header .stat{letter-spacing:0;font-size:13px;gap:8px}
+header .stat>span{padding:7px 12px;border-radius:999px;background:var(--k1);color:#C8C8CD}
+header nav button{font-family:inherit!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;border-radius:999px!important;border:0!important;font-weight:500;color:#9A9AA3}
+header nav button:hover{background:var(--k2);color:#fff}
+header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
+.hcta{padding:10px 16px;border-radius:13px;border:0;background:linear-gradient(180deg,#E6FF73,var(--lime2));color:#0A0A0A;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 26px rgba(212,255,58,.22);white-space:nowrap;transition:transform .15s}
+.hcta:hover{transform:translateY(-1px)}
+#v-comando:not([hidden]){display:block!important;background:#000}
+#v-comando .cm{padding:6px max(14px,2vw) 150px}
+.hero2{position:relative;border-radius:30px;overflow:hidden;min-height:clamp(420px,60vh,620px);background:radial-gradient(120% 120% at 80% 20%,#1a2a0a 0%,#000 60%);isolation:isolate;display:flex}
+.hero2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.hero2 video.on{opacity:1;animation:hdrift 18s ease-in-out infinite alternate}
+@keyframes hdrift{from{transform:scale(1.03)}to{transform:scale(1.09) translateX(-1.5%)}}
+.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.05) 75%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 50%)}
+.hin2{position:relative;z-index:2;align-self:flex-end;padding:clamp(22px,3.4vw,48px);max-width:820px}
+.live2{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.5);backdrop-filter:blur(14px);font-size:13.5px;font-weight:500}
+.live2 b{font-weight:600;color:var(--lime)}
+.dot2{width:8px;height:8px;border-radius:50%;background:#5C5C64}.dot2.work{background:#FF5C5C;box-shadow:0 0 10px #FF5C5C;animation:pl2 1.3s infinite}.dot2.done{background:#2BD96B;box-shadow:0 0 10px #2BD96B}.dot2.err{background:#FF5C5C}
+@keyframes pl2{50%{opacity:.25}}
+.ht{font-family:var(--disp);font-weight:400;font-size:clamp(44px,6.2vw,100px);line-height:.95;margin:18px 0 12px;text-transform:uppercase}
+.ht em{font-style:normal;color:var(--lime);text-shadow:0 0 40px rgba(212,255,58,.25)}
+.hsub{color:#D4D4D8;font-size:16px;margin:0;max-width:56ch}
+.hprog{margin:22px 0 18px;max-width:600px}
+.hbar{position:relative;height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.hbar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:var(--lime);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hero2.work .hbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:sh2 1.8s infinite}
+@keyframes sh2{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.hsteps{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:#8B8B93}
+.hsteps span.done{color:var(--lime)}.hsteps span.work{color:#fff;font-weight:600}.hsteps span.fail{color:#FF7A7A}
+.hmeta{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#A1A1AA}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.bw{padding:12px 18px;border-radius:13px;border:0;background:#fff;color:#000;font-weight:700;box-shadow:0 4px 0 rgba(255,255,255,.22);transition:transform .15s}.bw:hover{transform:translateY(-1px)}
+.bglass{padding:12px 18px;border-radius:13px;border:0;background:rgba(255,255,255,.13);backdrop-filter:blur(14px);font-weight:600;color:#fff}.bglass:hover{background:rgba(255,255,255,.2)}
+.bw:disabled,.bglass:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.sec2{margin-top:clamp(40px,5vw,68px)}
+.sh2{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sh2 p{margin:6px 0 0;color:#9A9AA3;font-size:14.5px;max-width:62ch}
+.h2b{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.4vw,48px);line-height:1;margin:0;text-transform:uppercase}.h2b em,.h2s em{font-style:normal;color:var(--lime)}
+.h2s{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;margin:0;text-transform:uppercase}
+.cnt2{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.cnt2 span{padding:8px 14px;border-radius:999px;background:var(--k1);font-size:13px;color:#A1A1AA}.cnt2 b{color:#fff;font-size:15px;margin-right:4px}
+.cnt2 span:first-child b{color:var(--lime)}
+.teamc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px}
+.orbw{position:relative;height:clamp(460px,58vh,620px);border-radius:28px;overflow:hidden;background:radial-gradient(80% 70% at 50% 55%,#16200a 0%,#08080a 55%,#000 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.orbw #orbit{position:absolute;inset:0}
+.orbw .focus{right:14px;top:14px;border-radius:18px;background:rgba(18,18,21,.9);backdrop-filter:blur(14px);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.leg2{position:absolute;left:16px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.leg2 span{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);font-size:12px;color:#C8C8CD}.leg2 i{width:8px;height:8px;border-radius:50%}
+.olbl{font-family:inherit!important;font-weight:600;font-size:12.5px;color:#fff;text-shadow:0 1px 8px #000}.olbl.s{font-size:11px;color:#B4B4BC;font-weight:500}
+.olbl.t{font-family:inherit!important;border:0!important;background:rgba(255,255,255,.08)!important;color:#C8C8CD;border-radius:999px!important;padding:3px 9px}
+.tside{display:flex;flex-direction:column;gap:12px;min-height:0;height:clamp(460px,58vh,620px)}
+.nowc{border-radius:24px;padding:18px;background:linear-gradient(160deg,rgba(212,255,58,.14),rgba(212,255,58,.02) 60%),var(--k1);box-shadow:inset 0 0 0 1px rgba(212,255,58,.18)}
+.nowc small{font-size:12.5px;font-weight:700;color:var(--lime);letter-spacing:.02em}.nowc p{margin:8px 0 0;font-size:16px;line-height:1.45}
+.feedh{margin:4px 2px 0;font-size:13px;color:#9A9AA3;font-weight:600}
+.tside .log{flex:1;min-height:0;overflow:auto;border-radius:22px;background:var(--k1);padding:6px}
+.tside .le{grid-template-columns:52px minmax(0,1fr);padding:10px 12px;border:0;border-radius:14px}.tside .le:hover{background:var(--k2)}
+.tside .le time{font-family:var(--mono);color:#5C5C64;font-size:11.5px}.tside .le b{font-family:inherit!important;font-size:12.5px;letter-spacing:0}.tside .le p{font-size:13.5px;margin:2px 0 0;color:#E4E4E7}
+.filt{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--k1);overflow-x:auto;scrollbar-width:none;max-width:100%}.filt button{flex:none;padding:8px 14px;border-radius:999px;border:0;background:none;color:#9A9AA3;font-size:13.5px}.filt button[aria-pressed=true]{background:var(--k3);color:#fff}
+.rail2{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(180px,16vw,240px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.rail2::-webkit-scrollbar{display:none}
+.pc2{scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;background:var(--k1);aspect-ratio:9/16;border:0;padding:0;text-align:left;color:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.pc2.h{aspect-ratio:9/16}
+.pc2 img,.pc2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.pc2 video{opacity:0}.pc2:hover video,.pc2:focus-visible video{opacity:1}
+.pc2:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.65)}.pc2:hover img{transform:scale(1.06)}
+.pc2 .ov2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 52%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.pc2 b{font-size:15.5px;line-height:1.25}.pc2 small{color:#B4B4BC;font-size:12.5px}
+.bd2{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border-radius:7px;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.bd2.ok{background:var(--lime);color:#0A0A0A}.bd2.live{background:#FF5C5C;color:#fff}.bd2.k4{background:#6F9BFF;color:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc2{border-radius:22px;overflow:hidden;background:var(--k1);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}.sc2:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.65)}
+.sc2 .im2{position:relative;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}.sc2 .im2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.sc2:hover .im2 img{transform:scale(1.06)}
+.sc2 .art{transform:scale(1.25)}
+.sc2 .tx2{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}.sc2 b{font-size:16px}.sc2 p{margin:0 0 12px;color:#9A9AA3;font-size:13.5px;flex:1}
+.sc2 button{width:100%;padding:11px;border-radius:12px;border:0;background:#fff;color:#000;font-weight:700}.sc2 button.alt{background:var(--k3);color:#fff}.sc2.sel{box-shadow:inset 0 0 0 2px var(--lime)}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.card2{border-radius:24px;background:var(--k1);padding:20px}.sub2{margin:6px 0 14px;color:#9A9AA3;font-size:14px}
+.ckg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ckv{border-radius:16px;background:var(--k2);padding:14px}.ckv small{display:block;color:#9A9AA3;font-size:12.5px}.ckv strong{display:block;font-size:19px;font-weight:700;margin:4px 0 2px;letter-spacing:-.01em;overflow-wrap:anywhere}.ckv span{font-size:12.5px;color:#2BD96B}.ckv.warn span{color:#FFC94D}.ckv.fail span{color:#FF7A7A}
+.cq2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}.cq2:last-child{border-bottom:0}.cq2 span:first-child{min-width:0}
+.cmd2{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;width:min(1000px,calc(100% - 24px));border-radius:26px;background:rgba(18,18,21,.88);backdrop-filter:blur(24px);box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08);padding:12px 12px 12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.cmd2.drop{box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 0 0 2px var(--lime)}
+.cin{display:flex;flex-direction:column;gap:9px;min-width:0}.cq{display:flex;align-items:center;gap:10px}
+.cadd{width:36px;height:36px;border-radius:50%;background:var(--k3);display:grid;place-items:center;flex:none;font-size:20px;color:#D4D4D8}
+.cmd2 #cmdi{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;font-family:inherit;padding:0;min-width:0}
+.cchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.cchips::-webkit-scrollbar{display:none}
+.cchip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--k3);font-size:13px;color:#D4D4D8;white-space:nowrap;flex:none}
+.cchip select{background:none;border:0;color:#fff;font:inherit;outline:0;cursor:pointer}.cchip select option{background:#151518}
+.cchip input[type=color]{width:18px;height:18px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
+.cchip input[type=checkbox]{accent-color:var(--lime);width:15px;height:15px}
+.chint{font-size:12px;color:#7A7A82}
+.cgo{min-width:120px;border-radius:18px;border:0;background:linear-gradient(180deg,#E6FF73,var(--lime2));color:#0A0A0A;font-weight:800;font-size:15px;letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 26px rgba(212,255,58,.25);transition:transform .15s}.cgo:hover{transform:translateY(-1px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pview[hidden]{display:none!important}.pview{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;animation:fin2 .2s}
+@keyframes fin2{from{opacity:0}}
+.pvb{display:flex;flex-direction:column;gap:12px;max-width:min(92vw,900px);max-height:90vh}
+.pvb video{max-height:72vh;max-width:100%;border-radius:22px;background:#000;align-self:center}
+.pvt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pvt b{font-size:18px}.pvt span{color:#9A9AA3;font-size:14px;flex:1}
+@media(max-width:1100px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.teamc{grid-template-columns:1fr}.tside{height:auto}.tside .log{max-height:420px}.two2{grid-template-columns:1fr}}
+@media(max-width:760px){.chint{display:none}.cgo{min-height:42px}#v-comando .cm{padding-bottom:200px}.ckg{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd2{grid-template-columns:1fr}.cgo{min-height:46px}.hcta{display:none}header .stat{display:none}.orbw{height:440px}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr}.ht{font-size:44px}.hsteps span:not(.work){display:none}}
+@media(prefers-reduced-motion:reduce){.hero2 video.on{animation:none}}
 </style>
 
 <div class="app">
 <header>
   <div class="brand"><div class="core"></div>JARVIS</div>
   <div class="stat">
-    <span><i class="dot" id="d-conn"></i><span id="s-conn">COLLEGAMENTO…</span></span>
-    <span><i class="dot" id="d-eng"></i><span id="s-eng">MOTORE · IN ATTESA</span></span>
-    <span><i class="dot"></i>PREMIERE · NON COLLEGATO</span>
+    <span><i class="dot" id="d-conn"></i><span id="s-conn">Collegamento…</span></span>
+    <span><i class="dot" id="d-eng"></i><span id="s-eng">Motore in attesa</span></span>
+    <span><i class="dot"></i>Premiere non collegato</span>
   </div>
   <nav aria-label="Sezioni">
     <button data-v="comando" aria-current="page">Comando</button>
@@ -362,40 +472,62 @@ td{padding:12px 14px;border-bottom:1px solid #10151B;vertical-align:top}
     <button data-v="progetti">Progetti</button>
     <button data-v="stili">Stili</button>
   </nav>
+  <button class="hcta" id="bNew" type="button">+ Nuovo video</button>
 </header>
 <main>
   <section class="view" id="v-comando">
-    <div class="col l">
-      <div class="job">
-        <div class="lab">LAVORO IN CORSO</div>
-        <h1 id="j-title">Nessun lavoro</h1>
-        <div class="sub" id="j-sub">Mandami un video in chat e lo vedi montare qui.</div>
-        <div class="bar"><i id="j-bar"></i></div>
-        <div><span id="j-step">—</span><span id="j-pct">0%</span></div>
-      </div>
-      <div><div class="lab">PASSI</div><div class="steps" id="steps" style="margin-top:10px"><div class="empty">I passi compaiono quando parte un lavoro.</div></div></div>
-      <div><div class="lab">PROGETTI SALVATI</div><div id="plist" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><div class="empty">Ancora nessun progetto.</div></div></div>
-    </div>
-    <div class="center">
-      <div id="orbit" aria-label="Team di agenti in 3D: trascina per ruotare, tocca un agente per i dettagli"></div>
-      <div class="ohead"><b>JARVIS</b><span>STUDIO DI MONTAGGIO · @nadirdesign.ai</span>
-        <div class="chips"><span style="color:var(--ok)" id="c-done">● 0 fatti</span><span style="color:var(--wk)" id="c-work">● 0 al lavoro</span><span style="color:#FF7A7A" id="c-fail">● 0 bocciati</span><span style="color:var(--mut)" id="c-wait">● 18 in attesa</span></div>
-      </div>
-      <div class="legend"><span>Trascina per ruotare · tocca un agente</span><span><i class="dot" style="background:var(--ok)"></i>fatto</span><span><i class="dot" style="background:var(--wk)"></i>al lavoro</span><span><i class="dot" style="background:var(--ko)"></i>bocciato</span><span><i class="dot"></i>in attesa</span></div>
-      <div class="card focus" id="focus" hidden></div>
-    </div>
-    <div class="col r">
-      <div class="card now"><b id="n-who">ADESSO</b><p id="n-msg">Il team è fermo. Quando mi mandi un video, qui vedi cosa sta facendo ogni agente e a che secondo del video.</p></div>
-      <div><div class="lab">LOG DAL VIVO</div><div class="log" id="log"><div class="empty">Il log si riempie mentre il team lavora.</div></div></div>
-      <form class="cmd" id="cmdf">
-        <label class="lab" for="cmdi">COMANDO A JARVIS</label>
-        <input id="cmdi" autocomplete="off" placeholder="es. monta la lezione 03 in stile Hormozi, parole chiave rosse">
-        <button class="btn" type="submit">Metti in coda</button>
-        <div class="hint" id="cmdh">I comandi restano in coda: li eseguo appena mi scrivi in chat.</div>
-      </form>
-    </div>
-  </section>
+   <div class="cm">
+    <section class="hero2" id="hero" aria-label="Lavoro in corso">
+     <video id="heroVid" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+     <div class="hin2">
+      <span class="live2"><span class="dot2" id="cDot"></span><span id="cLiveT">In attesa di un video</span><b id="cEta"></b></span>
+      <h1 class="ht"><span id="j-lead">Mandami un</span><br><em id="j-title">video</em></h1>
+      <p class="hsub" id="j-sub">Trascinalo nella barra qui sotto o mandamelo in chat: lo vedi montare qui, dal vivo.</p>
+      <div class="hprog"><div class="hbar"><i id="j-bar"></i></div><div class="hsteps" id="steps"></div><div class="hmeta"><span id="j-step">—</span><span id="j-pct">0%</span></div></div>
+      <div class="hbtns"><button class="bw" id="hEdit" type="button">Apri nell'editor</button><button class="bglass" id="hWatch" type="button">▶ Guarda il 4K</button></div>
+     </div>
+    </section>
 
+    <section class="sec2" aria-label="Team di agenti dal vivo">
+     <div class="sh2"><div><h2 class="h2b">Team <em>dal vivo</em></h2><p>JARVIS dirige, i capi reparto smistano, gli agenti lavorano. Trascina per ruotare, tocca un agente.</p></div>
+      <div class="cnt2"><span><b id="c-work">0</b> al lavoro</span><span><b id="c-done">0</b> fatti</span><span><b id="c-fail">0</b> bocciati</span><span><b id="c-wait">0</b> in attesa</span></div></div>
+     <div class="teamc">
+      <div class="orbw"><div id="orbit" aria-label="Team di agenti in 3D: trascina per ruotare, tocca un agente per i dettagli"></div>
+       <div class="leg2"><span><i style="background:#D4FF3A"></i>al lavoro</span><span><i style="background:#2BD96B"></i>fatto</span><span><i style="background:#FF5C5C"></i>bocciato</span><span><i style="background:#3A3A40"></i>in attesa</span></div>
+       <div class="card focus" id="focus" hidden></div></div>
+      <aside class="tside">
+       <div class="nowc"><small id="n-who">ADESSO</small><p id="n-msg">Il team è fermo. Quando mi mandi un video, qui vedi cosa sta facendo ogni agente e a che secondo del video.</p></div>
+       <h3 class="feedh">Attività</h3><div class="log" id="log"><div class="empty">Il log si riempie mentre il team lavora.</div></div>
+      </aside>
+     </div>
+    </section>
+
+    <section class="sec2" aria-label="Progetti">
+     <div class="sh2"><div><h2 class="h2b">I tuoi <em>progetti</em></h2><p>Passa sopra per vederlo muoversi, tocca per aprirlo.</p></div>
+      <div class="filt" id="pf" role="tablist"><button aria-pressed="true" data-k="">Tutti</button><button aria-pressed="false" data-k="Lezione">Lezioni</button><button aria-pressed="false" data-k="Reel">Reel</button><button aria-pressed="false" data-k="Spot">Spot</button></div></div>
+     <div class="rail2" id="plist"><div class="empty">Ancora nessun progetto.</div></div>
+    </section>
+
+    <section class="sec2" aria-label="Stili">
+     <div class="sh2"><div><h2 class="h2b">Stili <em>pronti</em></h2><p>Ogni cliente ha la sua luce e il suo set: scegli lo stile giusto, Jarvis lo applica con i numeri misurati.</p></div></div>
+     <div class="sgrid" id="cStyles"></div>
+    </section>
+
+    <section class="sec2 two2">
+     <div class="card2"><h2 class="h2s">Ultimi <em>controlli</em></h2><p class="sub2" id="ckSub">Prima di ogni consegna.</p><div class="ckg" id="cChecks"><div class="empty">I controlli compaiono alla fine di un lavoro.</div></div></div>
+     <div class="card2"><h2 class="h2s">Comandi <em>in coda</em></h2><p class="sub2">Li eseguo appena mi scrivi «esegui» in chat.</p><div id="cCmds"><div class="empty">Nessun comando in coda.</div></div></div>
+    </section>
+   </div>
+
+   <form class="cmd2" id="cmdf" autocomplete="off">
+    <div class="cin"><div class="cq"><span class="cadd" aria-hidden="true">+</span><input id="cmdi" placeholder="Dì a Jarvis cosa montare… es. «monta la lezione 03, parole chiave oro»" aria-label="Comando a Jarvis"></div>
+     <div class="cchips"><label class="cchip"><span class="sr">Stile</span><select id="cStyle"></select></label><label class="cchip" title="Colore delle parole chiave"><input type="color" id="cColor" value="#00FE38" aria-label="Colore delle parole chiave"><span id="cColorT">#00FE38</span></label><label class="cchip"><input type="checkbox" id="cSweep" checked> Light sweep</label><span class="cchip">4K · 60 fps</span><span class="cchip">−14 LUFS</span><span class="cchip">Niente musica</span></div>
+     <div class="chint" id="cmdh">I comandi restano in coda: li eseguo appena mi scrivi in chat.</div></div>
+    <button class="cgo" type="submit">MONTA</button>
+   </form>
+
+   <div class="pview" id="pview" hidden role="dialog" aria-label="Anteprima del progetto"><div class="pvb"><video id="pvV" muted loop playsinline autoplay></video><div class="pvt"><b id="pvN"></b><span id="pvM"></span><button class="bw" id="pvX" type="button">Chiudi</button></div></div></div>
+  </section>
   <section class="view" id="v-editor" hidden>
    <div class="ed" id="ed">
     <section class="pn pl" aria-label="Ispettore">
@@ -503,7 +635,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=s=>{s=Math.max(0,+s||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(2).padStart(5,'0')};
 const safeUrl=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('https://')||u.startsWith('data:image/jpeg;base64,')||u.startsWith('data:image/png;base64,'))?u:null;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const COL={idle:'#3A424C',working:'#5AA9FF',done:'#34E27A',error:'#FF5C5C'};
+const COL={idle:'#3A3A40',working:'#D4FF3A',done:'#2BD96B',error:'#FF5C5C'};
 const TEAM=[
  ['jarvis','JARVIS','Direttore',0,null],
  ['regista','Regista','Stile e struttura',1,'jarvis'],['montaggio','Montaggio','Tagli, camera, scritte',1,'jarvis'],['audio','Audio','Voce e mix',1,'jarvis'],['controllo','Controllo','Può bocciare',1,'jarvis'],
@@ -521,7 +653,10 @@ const STYLES=[
  ['faceless-cinetico','Faceless cinetico','Da costruire','Taglio ogni 0,7 s, sfondi chiaro/nero, parola chiave grande','<div style="font:500 14px -apple-system,sans-serif;color:#222">still stuck at</div><div style="font:900 38px -apple-system,sans-serif;color:#E3262B">growth?</div>','#F2EEE6'],
  ['faceless-scuro','Faceless scuro','Da costruire','Rosso e bianco, sfocato → a fuoco, zoom dentro la parola','<div style="font:500 13px -apple-system,sans-serif;color:#8C8C8C">the more</div><div style="font:900 32px -apple-system,sans-serif;color:#FF2A2A;text-shadow:0 0 14px rgba(255,42,42,.6)">opportunities</div>','#140C0C'],
  ['capitoli','Capitoli','Da costruire','Schede numerate, colore dalla luce della scena','<div style="font:900 34px -apple-system,sans-serif;color:#fff;background:#8E4DFF;border-radius:10px;padding:2px 16px;box-shadow:0 0 20px rgba(142,77,255,.7)">3</div>','#241240'],
+ ['motion','Motion design','Usato nei reel','Anton maiuscolo, scene 3D e scritte che esplodono a tempo di voce','<div style="font:400 34px Anton,Impact,sans-serif;color:#fff;text-transform:uppercase">Stai usando</div><div style="font:400 34px Anton,Impact,sans-serif;color:#FF7A1A;text-transform:uppercase">Claude a metà</div>','#0A0A0A'],
+ ['parallasse','Finto 3D · parallasse','Da costruire','Livelli a profondità diverse: le scritte si muovono di 50, lo sfondo di 10','<div style="font:400 30px Anton,Impact,sans-serif;color:#fff;text-shadow:0 18px 0 rgba(212,255,58,.25)">PROFONDITÀ</div>','linear-gradient(160deg,#1b1b22,#050507)'],
  ['notizia','Notizia + 3 step','Da costruire','Titolo stile giornale, cartelli neri, card degli step','<div style="background:#fff;color:#FF7A1A;font:700 14px -apple-system,sans-serif;padding:4px 10px;border-radius:7px">Ventenne genera con l\'AI</div><div style="background:#fff;color:#111;font:700 14px -apple-system,sans-serif;padding:4px 10px;border-radius:7px;margin-top:4px">un film su se stesso</div>','#0D0F12']];
+const STYIMG={"studio-verde": "/_blob/c669cd9c0816564c298b669ee1ec963c", "hormozi": "/_blob/9e2c4112cc3d125de6397e18708a86e1", "neon-titoli": "/_blob/8d0ebce7362d3fe22eafa1d03d8e7b84", "titolo-elegante": "/_blob/b7add41bc1575e7eb29849333cf5a6bd", "motion": "/_blob/ab5b19d3be17e0b86942e690fd1ee6e7"};
 let S={job:null,agents:{},log:[],tr:null,tl:null,checks:null,pv:null,projects:[],cmds:[]};
 
 // ---------- navigation ----------
@@ -532,6 +667,36 @@ addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
 $('styles').innerHTML=STYLES.map(s=>`<article class="card sty"><div class="spec" style="background:${s[5]}">${s[4]}</div><div><b><span>${esc(s[1])}</span><span class="pill ${s[2]==='Approvato'?'p-ok':s[2]==='Nel motore'?'p-warn':'p-wait'}">${esc(s[2])}</span></b>${esc(s[3])}</div></article>`).join('');
 
+// ---------- Comando wiring ----------
+function heroVid(){const v=$('heroVid');const u=(S.plan&&safeUrl(S.plan.proxy))||(S.pv&&safeUrl(S.pv.video));if(!u){v.classList.remove('on');return}if(v.dataset.u!==u){v.dataset.u=u;v.src=u;v.play().catch(()=>{})}v.classList.add('on');const ok=!!(S.pv&&safeUrl(S.pv.video));$('hWatch').disabled=!ok}
+function fmtLeft(x){x=Math.max(0,Math.round(x));const m=Math.floor(x/60),s2=x%60;return m?`${m} min ${String(s2).padStart(2,'0')} s`:`${s2} s`}
+function tickEta(){const j=S.job;const t=$('cLiveT'),e=$('cEta');if(!j){t.textContent='In attesa di un video';e.textContent='';return}
+ const cur=(j.steps||[]).find(s=>s.state==='work');
+ if(j.status==='working'){t.textContent=(cur?cur.name:'Al lavoro')+(j.rp?` · ${j.rp.ph==='scritte'?'scritte':'video'} ${j.rp.k} di ${j.rp.n}`:'');
+  if(j.eta!=null){const left=j.eta-(Date.now()-(j.etaAt||Date.now()))/1000;e.textContent=left>3?' · mancano ~'+fmtLeft(left):' · quasi finito'}else e.textContent=' · calcolo il tempo…'}
+ else if(j.status==='done'){t.textContent='Pronto'+(S.checks&&S.checks.items?` · controlli ${S.checks.items.filter(c=>c.st!=='fail').length}/${S.checks.items.length}`:'');e.textContent=''}
+ else if(j.status==='error'){t.textContent='Errore: scrivimi in chat';e.textContent=''}}
+setInterval(tickEta,1000);
+STYLES.forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[1];$('cStyle').appendChild(o)});
+function rStylesC(){const cur=$('cStyle').value;$('cStyles').innerHTML=STYLES.map(x=>{const im=STYIMG[x[0]];return `<article class="sc2${x[0]===cur?' sel':''}"><div class="im2" style="background:${x[5]}">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:`<div class="art">${x[4]}</div>`}<span class="bd2 ${x[2]==='Approvato'?'ok':''}">${esc(x[2])}</span></div><div class="tx2"><b>${esc(x[1])}</b><p>${esc(x[3])}</p><button type="button" class="${x[0]===cur?'':'alt'}" data-st="${esc(x[0])}">${x[0]===cur?'Scelto per il prossimo video':'Usa per il prossimo video'}</button></div></article>`}).join('')}
+rStylesC();
+const STCOL={'studio-verde':'#00FE38','titolo-elegante':'#FFD23F','hormozi':'#FF2E4D','neon-titoli':'#FF3030'};
+function pickStyle(k){$('cStyle').value=k;if(STCOL[k])$('cColor').value=STCOL[k].toLowerCase();$('cColorT').textContent=$('cColor').value.toUpperCase();rStylesC()}
+$('cStyles').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;pickStyle(b.dataset.st);$('cmdi').focus()});
+$('cStyle').addEventListener('change',e=>pickStyle(e.target.value));$('cColor').addEventListener('input',e=>{$('cColorT').textContent=e.target.value.toUpperCase()});
+$('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PF=b.dataset.k;$('pf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rProjects()});
+$('plist').addEventListener('pointerover',e=>{const c=e.target.closest('.pc2');if(!c)return;const v=c.querySelector('video');if(v&&!v.src&&v.dataset.src)v.src=v.dataset.src;if(v)v.play().catch(()=>{})});
+$('plist').addEventListener('pointerout',e=>{const c=e.target.closest('.pc2');if(c&&!c.contains(e.relatedTarget)){const v=c.querySelector('video');if(v)v.pause()}});
+$('plist').addEventListener('click',e=>{const c=e.target.closest('.pc2');if(!c)return;const p=S.projects.find(x=>x.id===c.dataset.id);if(!p)return;
+ if(S.job&&p.id===S.job.id){location.hash='editor';show('editor');return}
+ const u=safeUrl(p.preview);$('pvN').textContent=p.name;$('pvM').textContent=[p.kind,p.dur?String(p.dur).replace('.',',')+' s':'',p.statusLabel,p.date].filter(Boolean).join(' · ');const v=$('pvV');if(u){v.src=u;v.play().catch(()=>{})}$('pview').hidden=false});
+const closePv=()=>{$('pview').hidden=true;$('pvV').pause()};$('pvX').addEventListener('click',closePv);$('pview').addEventListener('click',e=>{if(e.target.id==='pview')closePv()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pview').hidden)closePv()});
+$('hEdit').addEventListener('click',()=>{location.hash='editor';show('editor')});
+$('hWatch').addEventListener('click',()=>{location.hash='editor';show('editor');setTimeout(()=>{try{if(!$('mRend').disabled)$('mRend').click()}catch(_){}},80)});
+$('bNew').addEventListener('click',()=>{location.hash='comando';show('comando');setTimeout(()=>{$('cmdi').focus()},60)});
+// drop a video on the command bar: Jarvis needs the file in chat, so say so clearly
+$('cmdf').addEventListener('dragover',e=>{e.preventDefault();$('cmdf').classList.add('drop')});$('cmdf').addEventListener('dragleave',()=>$('cmdf').classList.remove('drop'));
+$('cmdf').addEventListener('drop',e=>{e.preventDefault();$('cmdf').classList.remove('drop');const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f){$('cmdi').value=`Monta «${f.name}»`;$('cmdh').textContent='Mandami anche il file in chat: da qui la pagina non può passarmelo. Il comando con le tue scelte resta in coda.'}});
 // ---------- 3D orbit ----------
 const orbit=$('orbit');let O=null;
 function build3D(){
@@ -593,13 +758,15 @@ function focusOn(id){const f=$('focus');if(!id){f.hidden=true;return}const a=TEA
 
 // ---------- renderers ----------
 const SN={wait:'idle',work:'working',done:'done',fail:'error'};
-function rJob(){const j=S.job;if(!j)return;rLive();watchEdits();watchVers();$('j-title').textContent=j.title||'Lavoro';$('j-sub').textContent=[j.styleName,j.color,j.mode,j.dur?j.dur.toFixed(1)+' s':''].filter(Boolean).join(' · ');
+function rJob(){const j=S.job;if(!j)return;rLive();watchEdits();watchVers();$('j-title').textContent=j.title||'Lavoro';$('j-sub').textContent=[j.styleName,'parole chiave '+(j.color||''),j.mode?j.mode+' 60 fps':'',j.dur?j.dur.toFixed(1).replace('.',',')+' s':''].filter(Boolean).join(' · ');
+ $('j-lead').textContent=j.status==='working'?'Jarvis sta montando':j.status==='error'?'Problema su':'Ultimo montaggio';$('hero').classList.toggle('work',j.status==='working');
+ $('cDot').className='dot2 '+(j.status==='working'?'work':j.status==='error'?'err':'done');heroVid();tickEta();
  $('j-bar').style.width=(j.progress||0)+'%';$('j-pct').textContent=(j.progress||0)+'%';
  const steps=j.steps||[];const cur=steps.find(s=>s.state==='work')||steps.find(s=>s.state==='fail');$('j-step').textContent=cur?cur.name:(j.status==='done'?'Finito':j.status==='error'?'Errore':'—');
- $('steps').innerHTML=steps.length?steps.map(s=>`<div class="st"><i class="dot" style="background:${COL[SN[s.state]||'idle']}"></i><span style="color:${s.state==='wait'?'var(--mut)':'var(--ink)'}">${esc(s.name)}</span><em>${s.state==='work'?'ora':s.secs!=null?esc(String(s.secs).replace('.',','))+' s':''}</em></div>`).join(''):'<div class="empty">I passi compaiono quando parte un lavoro.</div>';
- const w=j.status==='working';$('d-eng').style.background=w?COL.working:j.status==='error'?COL.error:j.status==='done'?COL.done:'';$('s-eng').textContent='MOTORE · '+({working:'AL LAVORO',done:'FINITO',error:'ERRORE'}[j.status]||'IN ATTESA');
+ $('steps').innerHTML=steps.map(s=>`<span class="${s.state}" title="${s.secs!=null?esc(String(s.secs).replace('.',','))+' s':''}">${esc(s.name)}</span>`).join('');
+ const w=j.status==='working';$('d-eng').style.background=w?COL.working:j.status==='error'?COL.error:j.status==='done'?COL.done:'';$('s-eng').textContent='Motore '+({working:'al lavoro',done:'pronto',error:'in errore'}[j.status]||'in attesa');
  const n=j.now;if(n&&n.msg){$('n-who').textContent=(n.who||'').toUpperCase()+(n.tc!=null?' · '+fmt(n.tc):'');$('n-msg').textContent=n.msg}}
-function rAgents(){rLive();if(S.tl&&!$('v-editor').hidden)rTl();const c={idle:0,working:0,done:0,error:0};TEAM.forEach(a=>c[(S.agents[a[0]]||{}).status||'idle']++);$('c-done').textContent=`● ${c.done} fatti`;$('c-work').textContent=`● ${c.working} al lavoro`;$('c-fail').textContent=`● ${c.error} bocciati`;$('c-wait').textContent=`● ${c.idle} in attesa`;const f=$('focus');if(!f.hidden){const id=TEAM.find(a=>f.querySelector('h3')&&a[1]===f.querySelector('h3').textContent);if(id)focusOn(id[0])}}
+function rAgents(){rLive();if(S.tl&&!$('v-editor').hidden)rTl();const c={idle:0,working:0,done:0,error:0};TEAM.forEach(a=>c[(S.agents[a[0]]||{}).status||'idle']++);$('c-done').textContent=c.done;$('c-work').textContent=c.working;$('c-fail').textContent=c.error;$('c-wait').textContent=c.idle;const f=$('focus');if(!f.hidden){const id=TEAM.find(a=>f.querySelector('h3')&&a[1]===f.querySelector('h3').textContent);if(id)focusOn(id[0])}}
 let seenLog=new Set();
 function rLog(){const L=S.log||[];if(!L.length)return;const LC={err:'#FF7A7A',warn:'#FFB547',ok:'#34E27A'};
  $('log').innerHTML=L.slice(0,60).map(e=>{const k=e.t+e.a+e.m;const nw=seenLog.size&&!seenLog.has(k);return `<div class="le${nw?' new':''}"><time>${esc(e.t)}</time><div><b style="color:${LC[e.lv]||(S.agents[e.a]&&COL[S.agents[e.a].status])||'#E9ECEF'}">${esc((e.who||NAME[e.a]||e.a||'').toUpperCase())}${e.tc!=null?' · '+fmt(e.tc):''}</b><p>${esc(e.m)}</p></div></div>`}).join('');
@@ -894,11 +1061,11 @@ $('trK').addEventListener('click',()=>fromWords('kw'));$('trL').addEventListener
 function rBin(){const j=S.job||{};const kc=okHex(j.color)?j.color:'#00FE38';const it=[['#7C6CF0','Video sorgente',j.src||'—'],['#2FB67C','Voce',j.dur?j.dur.toFixed(2).replace('.',',')+' s':'—'],['#E8EAED','SF Pro Display Semibold','scritte'],[kc,'SF Pro Display Black Italic','parole chiave'],['#4C8DFF','Stile',j.styleName||'—'],['#F5A524','Formato',j.mode||'—']];
  $('bin').innerHTML=it.map(i=>`<div class="bi"><span class="sw" style="background:${i[0]};width:14px;height:14px"></span><span>${esc(i[1])}</span><span>${esc(i[2])}</span></div>`).join('');$('seqn').textContent=j.title||'—';$('seqTab').textContent=j.title||'Sequenza'}
 // ---------- data from the team ----------
-function rPlan(){loadStrip();rAB();if(!modeChosen)setMode(proxyUrl()?'live':(finalUrl()?'render':'live'));ensureSrc();layoutStage();dirty=true;if(sel)select(sel.name,sel.c)}
+function rPlan(){heroVid();loadStrip();rAB();if(!modeChosen)setMode(proxyUrl()?'live':(finalUrl()?'render':'live'));ensureSrc();layoutStage();dirty=true;if(sel)select(sel.name,sel.c)}
 function rTl(){const T=S.tl;if(!T||!T.tracks)return;const before=new Set(seen.keys());let fresh=[];T.tracks.forEach(t=>t.clips.forEach(c=>{const k=t.name+'|'+c[0]+'|'+c[2];if(!firstTL&&!before.has(k))fresh.push([c[0],t.name,c[2],c[3]])}));
  heads();sizeTL();rCode();dirtyTL=true;
  if(fresh.length&&!playing){fresh.sort((a,b)=>a[0]-b[0]);let i=0;const tick=()=>{if(i>=fresh.length){setTimeout(()=>$('adding').classList.remove('on'),2500);return}const f=fresh[i++];$('adding').textContent=`${NAME[f[3]]||f[3]||''} ha aggiunto “${f[2]}” a ${smpte(f[0])}`;$('adding').classList.add('on');flyT={from:curT,to:f[0],t0:performance.now()};setTimeout(tick,RM.matches?0:260)};tick()}}
-function rPv(){const P=S.pv;if(!P)return;const fr=(P.frames||[]).filter(f=>safeUrl(f.src));$('frames').innerHTML=fr.map(f=>`<figure><img alt="Fotogramma a ${fmt(f.t)}" src="${esc(f.src)}"><figcaption>${fmt(f.t)} · ${esc(f.label)}</figcaption></figure>`).join('');
+function rPv(){const P=S.pv;if(!P)return;heroVid();const fr=(P.frames||[]).filter(f=>safeUrl(f.src));$('frames').innerHTML=fr.map(f=>`<figure><img alt="Fotogramma a ${fmt(f.t)}" src="${esc(f.src)}"><figcaption>${fmt(f.t)} · ${esc(f.label)}</figcaption></figure>`).join('');
  const fu=finalUrl();$('mRend').disabled=!fu;if(fu&&!modeChosen&&!proxyUrl()&&!(S.plan&&S.plan.ready))setMode('render');if(!fu&&mode==='render')setMode('live');ensureSrc()}
 function rLive(){rBin();const j=S.job;const on=!!(j&&j.status==='working');$('rbadge').classList.toggle('on',on);if(!on)return;const st=(j.steps||[]).find(s=>s.state==='work');
  const m=/fotogramma (\d+) di (\d+)/.exec(((S.agents||{}).montaggio||{}).task||'')||/fotogramma (\d+) di (\d+)/.exec(((S.agents||{}).grafico||{}).task||'');
@@ -1106,24 +1273,29 @@ function layoutAll(){layoutStage();sizeTL();drawStrip();dirty=dirtyTL=true}
 new ResizeObserver(()=>{if(!V.hidden)layoutAll()}).observe($('stagew'));new ResizeObserver(()=>{if(!V.hidden)sizeTL()}).observe(tla);
 heads();requestAnimationFrame(frame);
 
-function rChecks(){const C=S.checks;if(!C||!C.items||!C.items.length)return;const lab={ok:'OK',warn:'Avviso',fail:'Bocciato',wait:'In attesa'};
+function rChecks(){const C=S.checks;if(!C||!C.items||!C.items.length)return;rChecksC();const lab={ok:'OK',warn:'Avviso',fail:'Bocciato',wait:'In attesa'};
  $('ck').innerHTML=C.items.map(i=>`<tr><td>${esc(i.n)}</td><td>${esc(i.v)}</td><td style="color:var(--mut)">${esc(i.goal)}</td><td><span class="pill p-${esc(i.st)}">${esc(lab[i.st]||i.st)}</span></td></tr>`).join('');
  const bad=C.items.filter(i=>i.st==='fail').length,w=C.items.filter(i=>i.st==='warn').length;$('ck-sub').textContent=bad?`${bad} controlli rossi: non si consegna finché non sono verdi.`:w?`Tutto consegnabile, con ${w} avvisi da guardare.`:'Tutto verde: consegnabile.'}
+let PF='';
 function rProjects(){const P=S.projects;const SL=Object.fromEntries(STYLES.map(s=>[s[0],s[1]]));
- $('plist').innerHTML=P.length?P.slice(0,6).map(p=>`<div class="proj"><span>${esc(p.name)}</span><span>${esc(p.statusLabel||p.status)}</span></div>`).join(''):'<div class="empty">Ancora nessun progetto.</div>';
+ const L=P.filter(p=>!PF||String(p.kind||'').startsWith(PF)||(PF==='Lezione'&&p.live)).sort((a,b)=>(b.live?1:0)-(a.live?1:0)||String(b.date||'').localeCompare(String(a.date||'')));
+ $('plist').innerHTML=L.length?L.map(p=>{const th=safeUrl(p.thumb),pv=safeUrl(p.preview);const live=S.job&&p.id===S.job.id&&S.job.status==='working';const bd=live?'<span class="bd2 live">In lavoro</span>':/4K/.test(p.statusLabel||'')?'<span class="bd2 k4">4K</span>':p.live?'<span class="bd2 ok">Ultimo</span>':'';
+  return `<button class="pc2" type="button" data-id="${esc(p.id)}">${th?`<img src="${esc(th)}" alt="" loading="lazy" style="${p.vertical===false?'object-position:50% 40%':''}">`:''}${pv?`<video data-src="${esc(pv)}" muted loop playsinline preload="none"></video>`:''}${bd}<span class="ov2"><b>${esc(p.name)}</b><small>${esc([p.kind||SL[p.style]||p.style,p.dur?String(p.dur).replace('.',',')+' s':''].filter(Boolean).join(' · '))}</small></span></button>`}).join(''):'<div class="empty">Ancora nessun progetto.</div>';
  $('ptab').innerHTML=P.length?P.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="hint">${esc(p.id)}</div></td><td>${esc(SL[p.style]||p.style)} <span class="dot" style="display:inline-block;background:${/^#[0-9A-Fa-f]{6}$/.test(p.color||'')?p.color:'#5F6A76'}"></span></td><td><span class="pill ${p.status==='pronto'?'p-ok':p.status==='errore'?'p-fail':p.status==='al lavoro'?'p-warn':'p-warn'}">${esc(p.statusLabel||p.status)}</span></td><td>${esc(p.path||'—')}${p.mb?` · ${esc(p.mb)} MB`:''}</td><td style="white-space:nowrap">${esc(p.date||'')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Ancora nessun progetto.</td></tr>'}
-function rCmds(){const C=S.cmds;$('ctab').innerHTML=C.length?C.map(c=>`<tr><td>${esc(c.text)}</td><td style="white-space:nowrap">${esc(c.when||'')}</td><td><span class="pill ${c.status==='fatto'?'p-ok':'p-wait'}">${esc(c.status||'in coda')}</span></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Nessun comando.</td></tr>'}
+function rChecksC(){const C=S.checks;if(!C||!C.items)return;const lab={ok:'OK',warn:'avviso',fail:'bocciato'};$('ckSub').textContent=(S.job&&S.job.title?S.job.title+' · ':'')+'prima della consegna';
+ $('cChecks').innerHTML=C.items.slice(0,6).map(c=>`<div class="ckv ${esc(c.st)}"><small>${esc(c.n)}</small><strong>${esc(String(c.v).split(/[,(]/)[0])}</strong><span>${esc(lab[c.st]||c.st)}</span></div>`).join('')}
+function rCmds(){const C=S.cmds;$('cCmds').innerHTML=C.length?C.slice(0,4).map(c=>`<div class="cq2"><span>${esc(c.text)}</span><span class="bd2 ${c.status==='fatto'?'ok':''}" style="position:static">${esc(c.status||'in coda')}</span></div>`).join(''):'<div class="empty">Nessun comando in coda.</div>';$('ctab').innerHTML=C.length?C.map(c=>`<tr><td>${esc(c.text)}</td><td style="white-space:nowrap">${esc(c.when||'')}</td><td><span class="pill ${c.status==='fatto'?'p-ok':'p-wait'}">${esc(c.status||'in coda')}</span></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Nessun comando.</td></tr>'}
 
 // ---------- live data ----------
 build3D();
 (async()=>{
  const conn=(t,c)=>{$('s-conn').textContent=t;$('d-conn').style.background=c||''};
- const timer=setTimeout(()=>conn('COLLEGAMENTO LENTO…',COL.error),10000);
+ const timer=setTimeout(()=>conn('Collegamento lento…',COL.error),10000);
  const db=await (window.claude&&window.claude.use?window.claude.use('db'):null);
- if(!db){clearTimeout(timer);conn('APRI SU CLAUDE.AI PER IL LIVE',COL.error);return}
+ if(!db){clearTimeout(timer);conn('Apri su claude.ai per il live',COL.error);return}
  DB=db;claude.use('downloads').then(d=>{DL=d;if(!d)$('bShot').hidden=true}).catch(()=>{$('bShot').hidden=true});
  db.collection('notes').onSnapshot(q=>{NOTES=q.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.t==='number'&&typeof n.text==='string');rNotes()},()=>{});
- let got=false;const ok=()=>{if(!got){got=true;clearTimeout(timer);conn('CLAUDE · COLLEGATO',COL.done)}};const err=()=>{clearTimeout(timer);conn('ERRORE DI COLLEGAMENTO',COL.error)};
+ let got=false;const ok=()=>{if(!got){got=true;clearTimeout(timer);conn('Claude collegato',COL.done)}};const err=()=>{clearTimeout(timer);conn('Errore di collegamento',COL.error)};
  const doc=(p,key,fn)=>db.doc(p).onSnapshot(s=>{ok();S[key]=s.exists?s.data():null;fn()},err);
  doc('live/job','job',rJob);
  db.doc('live/agents').onSnapshot(s=>{ok();S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
@@ -1132,7 +1304,8 @@ build3D();
  db.collection('projects').onSnapshot(q=>{ok();S.projects=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));rProjects()},err);
  db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds()},()=>{});
  $('cmdf').addEventListener('submit',async e=>{e.preventDefault();const v=$('cmdi').value.trim();if(!v)return;const d=new Date();const when=d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-  try{await db.collection('commands').add({text:v.slice(0,500),at:d.getTime(),when,status:'in coda'});$('cmdi').value='';$('cmdh').textContent='In coda. Scrivimi "esegui i comandi" in chat e parto.'}catch(_){$('cmdh').textContent='Non salvato: su questa pagina puoi solo guardare.'}});
+  const st=$('cStyle').value,stn=(STYLES.find(x=>x[0]===st)||[0,st])[1],col=$('cColor').value.toUpperCase(),sw=$('cSweep').checked;
+  try{await db.collection('commands').add({text:`${v.slice(0,420)} — stile ${stn}, parole chiave ${col}${sw?', light sweep':''}, 4K`,style:st,color:col,sweep:sw,at:d.getTime(),when,status:'in coda'});$('cmdi').value='';$('cmdh').textContent='In coda. Scrivimi «esegui» in chat e parto.'}catch(_){$('cmdh').textContent='Non salvato: su questa pagina puoi solo guardare.'}});
 })();
 }
 </script>

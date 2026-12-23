@@ -15,6 +15,32 @@ SN = {'wait': 'idle', 'work': 'working', 'done': 'done', 'fail': 'error'}
 STATUS = {'al lavoro': 'working', 'pronto': 'done', 'da correggere': 'done', 'errore': 'error'}
 
 
+def eta(st):
+    """Real time left, from the render's own progress (frames done / elapsed) and the measured share of each phase:
+    the text layer takes about 2.1x the time of joining the video (435 s vs ~200 s on the 7 s lesson)."""
+    import time as _t
+    out = {'etaAt': int(_t.time() * 1000)}
+    if STATUS.get(st['project']['status'], 'working') != 'working':
+        out['eta'] = 0
+        return out
+    rp = st.get('rp') or {}
+    cur = next((x for x in st['steps'] if x.get('state') == 'work'), None)
+    rest_after = 12.0   # checks + export, measured ~10 s
+    if cur and cur['id'] == 'render' and rp.get('n'):
+        frac = max(0.0, min(1.0, rp['k'] / rp['n']))
+        el = max(0.1, _t.time() - rp.get('t0', _t.time()))
+        if frac > 0.03:
+            phase_total = el / frac
+            left = phase_total - el
+            if rp.get('ph') == 'scritte':
+                left += phase_total * 0.47
+            out['eta'] = round(left + rest_after)
+            out['rp'] = {'ph': rp.get('ph'), 'k': rp['k'], 'n': rp['n']}
+    elif cur and cur['id'] in ('checks', 'export'):
+        out['eta'] = round(rest_after)
+    return out
+
+
 def build(pid):
     st = json.load(open(os.path.join(HERE, '..', 'projects', pid, 'state.json')))
     p = st['project']
@@ -24,6 +50,7 @@ def build(pid):
         'color': p['color'], 'mode': p.get('mode'), 'dur': p.get('dur'), 'status': STATUS.get(p['status'], 'working'),
         'progress': p.get('progress', 0), 'steps': st['steps'], 'src': p.get('src'), 'now': st.get('now') or {}, 'output': st.get('output') or {},
     }
+    docs['live/job'].update(eta(st))
     docs['live/agents'] = {'map': {a: {'status': SN.get(v['state'], 'idle'), 'task': v['doing']} for a, v in st['agents'].items()}}
     docs['live/log'] = {'entries': [{'t': e['t'], 'a': e['agent'], 'who': e['who'], 'm': e['msg'], 'lv': e.get('level', 'info'),
                                      **({'tc': e['tc']} if 'tc' in e else {})} for e in st['log'][:60]]}
@@ -41,7 +68,17 @@ def build(pid):
     out = st.get('output') or {}
     docs[f'projects/{pid}'] = {'name': p['name'], 'style': p['style'], 'color': p['color'], 'status': p['status'],
                                'statusLabel': p['status'] + (f" · controlli {ok}/{len(st['checks'])}" if st.get('checks') else ''),
-                               'date': p['created'].replace('T', ' ')[:16], 'path': out.get('path'), 'mb': out.get('mb')}
+                               'date': p['created'].replace('T', ' ')[:16], 'path': out.get('path'), 'mb': out.get('mb'),
+                               'dur': p.get('dur'), 'kind': 'Lezione · ' + STYLE_NAMES.get(p['style'], p['style']), 'live': True,
+                               'vertical': (p.get('h') or 0) > (p.get('w') or 0)}
+    pv0 = next((f.get('src') for f in st.get('previews', []) if f.get('src')), None)
+    if pv0:
+        docs[f'projects/{pid}']['thumb'] = pv0
+    mf = os.path.join(HERE, 'work', pid, 'media.json')
+    if os.path.exists(mf):
+        mj = json.load(open(mf))
+        if mj.get('proxy'):
+            docs[f'projects/{pid}']['preview'] = mj['proxy']
     return docs
 
 
