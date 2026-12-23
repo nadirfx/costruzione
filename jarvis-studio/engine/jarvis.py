@@ -30,6 +30,11 @@ STYLE = {
     'min_block': 0.8, 'per_word': 0.3, 'sync_tol': 0.05,
 }
 
+# camera of the user's After Effects render (measured 22-23 Dec 2026 on Composizione 1 and the WhatsApp export):
+# one long push 1.322x -> 1.607x starting 0.35 s into the shot, ease-out over 2.95 s, with the picture sliding 11.6 % of
+# the width away from the texts; same zoom held through the next shot; final wide shot opens 1.199x -> 1.052x in 0.6 s.
+AE = {'z0': 1.322, 'z1': 1.607, 'start': 0.35, 'dur': 2.95, 'pan': 0.116, 'z_end': 1.052, 'z_amp': 0.147}
+
 AGENTS = [
     ('jarvis', 'JARVIS', 'direzione', 1),
     ('regista', 'Regista', 'regia', 2), ('montaggio', 'Capo montaggio', 'montaggio', 2),
@@ -387,7 +392,13 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
         kw1 = [next(wi) for _ in kl]
         shot = shot_at(t_start)
         if fade[0] > shot['t1'] - 0.1 and shot['t1'] < meta['dur'] - 0.05:
-            fade = [shot['t1'] - 0.1, shot['t1']]
+            if STYLE.get('cut_move', True):
+                # the block crosses the cut riding the camera and fades after it, as in the user's render:
+                # pan cut: full until +0.06 s, gone at +0.21 s; cut into the final wide shot: +0.13 -> +0.33 s
+                last_ = shots.index(shot) + 2 == len(shots)
+                fade = [shot['t1'] + (0.13 if last_ else 0.06), shot['t1'] + (0.33 if last_ else 0.21)]
+            else:
+                fade = [shot['t1'] - 0.1, shot['t1']]
         f = cam_face(shot['face'] or [0.4, 0.2, 0.6, 0.55], land)
         fx0, fy0, fx1, fy1 = f[0] * W, f[1] * H, f[2] * W, f[3] * H
         if land:
@@ -482,7 +493,7 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
 # ---- other styles measured from the reference videos (docs/analisi-riferimenti-2.md, -3.md) ----
 STYLES = {
     # sides: lato delle scritte per inquadratura, misurato sul render approvato (1ª inquadratura frontale: a sinistra)
-    'studio-verde': {'name': 'Studio verde', 'kw_color': '#00FE38', 'sides': ['left']},
+    'studio-verde': {'name': 'Studio verde', 'kw_color': '#00FE38', 'sides': ['left', 'right']},
     'titolo-elegante': {'name': 'Titolo elegante', 'kw_color': '#FFD23F', 'kw_font': 'NY', 'kw_entry': 'lightup', 'kw_size': 128,
                         'cap_font': 'IS', 'cap_weight': '600 ', 'cap_size': 44, 'cap_upper': False, 'cap_words': 3, 'cap_chars': 18,
                         'cap_glow': [[24, .55, '#FFFFFF'], [10, .7, '#FFFFFF']], 'cap_pop': False, 'two_lines': False},
@@ -662,7 +673,7 @@ def step_layout_caps(S, args, meta, shots, phrases, sty, flip=()):
 
 def cam_face(f, land):
     """Face box as it appears after the camera push (anchored on the face centre), with the average zoom."""
-    s = (STYLE['base_zoom'] if land else STYLE['base_zoom_v']) + STYLE['push'] + 0.04 + STYLE['punch']  # worst case: end of the push + a punch
+    s = (AE['z1'] if STYLE.get('cam_model') == 'ae' and land else (STYLE['base_zoom'] if land else STYLE['base_zoom_v']) + STYLE['push'] + 0.04 + STYLE['punch'])  # worst case: end of the push + a punch
     cx, cy = (f[0] + f[2]) / 2, (f[1] + f[3]) / 2
     hw, hh = (f[2] - f[0]) / 2 * s, (f[3] - f[1]) / 2 * s
     return [cx - hw, cy - hh, cx + hw, cy + hh * 1.3]   # the detector stops at the mouth: keep the chin free too
@@ -789,6 +800,21 @@ def cam_curve(meta, shots, plan, n, fps):
             if o < s_['t1'] + 0.2 and o + st['punch_out'] > mv and k['a'] < mv:
                 o = max(k['a'] + st['punch_in'], mv - st['punch_out'])
         pout[id(k)] = o
+    ae = STYLE.get('cam_model') == 'ae'
+    W_ = plan.get('W', 1920)
+
+    def side_of(k):   # the picture slides away from the side the texts are on
+        xs = [e['x'] for e in plan['els'] if shots[k]['t0'] - 1e-3 <= (e['chars'][0] if e['kind'] == 'line' else e.get('a', 0)) < shots[k]['t1']]
+        return 1.0 if not xs or sum(xs) / len(xs) < W_ / 2 else -1.0
+    sides = [side_of(k) for k in range(len(shots))]
+
+    def push(k, t):   # measured push of a first shot: (scale, picture slide)
+        sh = shots[k]; L_ = max(0.5, sh['t1'] - sh['t0'])
+        u = eo(p(t, sh['t0'] + AE['start'], sh['t0'] + AE['start'] + min(AE['dur'], max(0.6, L_ - AE['start']))))
+        return AE['z0'] + (AE['z1'] - AE['z0']) * u, sides[k] * AE['pan'] * u
+    end_scale = []
+    for k in range(len(shots)):
+        end_scale.append(push(k, shots[k]['t1'])[0] if k == 0 else end_scale[k - 1])
     out = []
     for i in range(n):
         t = i / fps
@@ -796,9 +822,14 @@ def cam_curve(meta, shots, plan, n, fps):
         f = sh_['face'] or [0.4, 0.2, 0.6, 0.55]
         ax, ay = (f[0] + f[2]) / 2, (f[1] + f[3]) / 2
         L = max(0.5, sh_['t1'] - sh_['t0'])
+        dxp = 0.0
         b0 = STYLE['base_zoom'] if meta['w'] >= meta['h'] else STYLE['base_zoom_v']
         k0 = shots.index(sh_)
-        if k0 > 0 and sh_ is not shots[-1] and STYLE.get('cut_move', True):
+        if ae and (k0 == 0 or len(shots) == 1):
+            s, dxp = push(k0, t)
+        elif ae and sh_ is not shots[-1]:
+            s = end_scale[k0]   # held through the shot, as measured (1.607x before and after the cut)
+        elif k0 > 0 and sh_ is not shots[-1] and STYLE.get('cut_move', True):
             # same zoom on both sides of a cut, as in the user's render (1.595x before and after): start where the last shot ended
             s = b0 + STYLE['push'] + 0.04 * p(t, sh_['t0'], sh_['t0'] + L)
         else:
@@ -806,10 +837,10 @@ def cam_curve(meta, shots, plan, n, fps):
         if sh_ is shots[-1] and len(shots) > 1:   # last shot: pull back (measured "zoom out finale")
             # measured on the user's render: starts 14.7 % wider-than-final and settles in 0.6 s (ease-out)
             ck_ = float(plan.get('cutk', {}).get(str(len(shots) - 2), 1.0)) if STYLE.get('cut_move', True) else 1.0
-            s = 1.0 + 0.147 * ck_ * (1 - eo(p(t, sh_['t0'], sh_['t0'] + 0.6)))
+            s = (AE['z_end'] if ae else 1.0) + 0.147 * ck_ * (1 - eo(p(t, sh_['t0'], sh_['t0'] + 0.6)))
         for k in kws:   # a keyword zoom that is still returning at a cut carries on through it (no jump)
             if k['a'] <= t + 1e-6:
-                s += k.get('punch', st['punch']) * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, pout[id(k)], pout[id(k)] + st['punch_out'])))
+                s += k.get('punch', 0.0 if ae else st['punch']) * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, pout[id(k)], pout[id(k)] + st['punch_out'])))
         dx = 0.0
         if STYLE.get('cut_move', True) and len(shots) > 1:
             # movement through every camera cut, measured on the user's After Effects render (null-object follow):
@@ -827,10 +858,40 @@ def cam_curve(meta, shots, plan, n, fps):
                     dx = -0.05 * kc * u * u
             if k_ > 0 and sh_ is not shots[-1]:   # after the cut: keeps sliding, slowing down (12.5 % of the width, tau 0.45 s)
                 dx += 0.125 * float(ck.get(str(k_ - 1), 1.0)) * math.exp(-(t - sh_['t0']) / 0.45)
-            mg = max(0.0, (s - 1) / 2 - abs(ax - 0.5) * (s - 1))   # never show the edge of the picture
-            dx = max(-mg, min(mg, dx))
-        out.append([round(s, 5), round(ax, 4), round(ay, 4), round(dx, 5)])
+        mg = max(0.0, (s - 1) / 2 - abs(ax - 0.5) * (s - 1))   # never show the edge of the picture
+        tot = max(-mg, min(mg, dx + dxp))
+        out.append([round(s, 5), round(ax, 4), round(ay, 4), round(tot, 5), round(tot - dxp, 5)])
+    mark_carry(plan, shots)
+    plan['camdx'] = [c[4] for c in out]; plan['camfps'] = fps   # texts ride the cut move only, not the push
+    plan['cam_sides'] = sides
     return out
+
+
+def mark_carry(plan, shots):
+    """Elements that are still on screen after the cut that ends their shot keep moving with the motion they had
+    (like layers parented to the same null): continuous position, no jump at the cut."""
+    for e in plan['els']:
+        e.pop('carry', None)
+        t0 = e['chars'][0] if e['kind'] == 'line' else e.get('a', e.get('t0', 0))
+        k = next((i for i, s_ in enumerate(shots) if s_['t0'] - 1e-3 <= t0 < s_['t1']), len(shots) - 1)
+        if k < len(shots) - 1 and e['fade'][1] > shots[k]['t1'] + 1e-3:
+            kc = float(plan.get('cutk', {}).get(str(k), 1.0)) if STYLE.get('cut_move', True) else 0.0
+            e['carry'] = {'t': round(shots[k]['t1'], 4), 'last': k + 1 == len(shots) - 1, 'kc': kc}
+
+
+def text_dx(e, t, camdx, fps):
+    """Horizontal shift of one text element (fraction of the width) at time t."""
+    if not camdx:
+        return 0.0
+    i = min(len(camdx) - 1, max(0, int(t * fps + 1e-6)))   # same frame index as the camera
+    c = e.get('carry')
+    if not c or t < c['t']:
+        return camdx[i]
+    if c['last']:
+        return 0.0
+    # exact continuation of the measured move: -5 % reached at the cut, then the after-cut slide (12.5 %, tau 0.45 s)
+    kc = c.get('kc', 1.0)
+    return -0.05 * kc - 0.125 * kc * (1 - math.exp(-(t - c['t']) / 0.45))
 
 
 def make_proxy(S, wd, meta):
@@ -909,9 +970,6 @@ def step_render(S, args, wd, meta, plan, cam, fps):
         ov = np.asarray(Image.open(os.path.join(ovd, f'{i:05d}.png')).convert('RGBA'))
         if ov.shape[0] != OH or ov.shape[1] != OW:
             ov = cv2.resize(ov, (OW, OH), interpolation=cv2.INTER_AREA)
-        if abs(dx) > 1e-5:   # the texts are parented to the camera move on the cut, like the user's null object
-            ov = cv2.warpAffine(ov, np.array([[1, 0, dx * OW], [0, 1, 0]], np.float32), (OW, OH), flags=cv2.INTER_LINEAR,
-                                borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
         a = ov[:, :, 3:4].astype(np.float32) / 255.0
         o = (g.astype(np.float32) * (1 - a) + ov[:, :, :3].astype(np.float32) * a).clip(0, 255).astype(np.uint8)
         wr.stdin.write(o.tobytes())
@@ -939,6 +997,7 @@ def boxes(plan, wd):
 
 def face_overlap(plan, shots, cam, fps, bx):
     W, H = plan['W'], plan['H']
+    EL = {e['id']: e for e in plan['els']}
     bad = []
     for b in bx:
         for t in np.arange(max(0, b['t0']), min(b['t1'], len(cam) / fps), 0.1):
@@ -948,8 +1007,12 @@ def face_overlap(plan, shots, cam, fps, bx):
                 continue
             s, ax, ay = cam[i][:3]
             dxc = cam[i][3] if len(cam[i]) > 3 else 0.0
+            ce = EL.get(b['id'], {}).get('carry')
+            if ce and t >= ce['t']:   # leaving across the cut (fading over the next shot, as in the user's render)
+                continue
             f = sh_['face']
-            fx0 = (s * f[0] + ax * (1 - s)) * W; fx1 = (s * f[2] + ax * (1 - s)) * W   # texts ride the same cut move (null parent): dx cancels
+            rel = (text_dx(EL.get(b['id'], {}), t, plan.get('camdx'), plan.get('camfps', fps)) - dxc) if b['id'] in EL else 0.0
+            fx0 = (s * f[0] + ax * (1 - s) - rel) * W; fx1 = (s * f[2] + ax * (1 - s) - rel) * W   # texts ride the camera; carried ones keep their own motion
             fy0 = (s * f[1] + ay * (1 - s)) * H; fy1 = (s * (f[3] + 0.15 * (f[3] - f[1])) + ay * (1 - s)) * H
             ix = min(fx1, b['x1']) - max(fx0, b['x0']); iy = min(fy1, b['y1']) - max(fy0, b['y0'])
             if ix > 4 and iy > 4:
@@ -1043,12 +1106,14 @@ def thumbs(outp, times, wd):
 
 
 def build_timeline(meta, shots, plan, cam, fps):
+    PD = 0.0 if STYLE.get('cam_model') == 'ae' else STYLE['punch']   # default zoom on keywords (none in the measured AE camera)
     tr = [
         {'name': 'Video', 'color': '#7C8794', 'clips': [[s['t0'], s['t1'], f'Inquadratura {i + 1}', 'camera'] for i, s in enumerate(shots)]},
         {'name': 'Scritte', 'color': '#E6E9ED', 'clips': [[e['chars'][0], e['fade'][1] if e['fade'][1] < meta['dur'] else meta['dur'], e['text'], 'grafico'] for e in plan['els'] if e['kind'] == 'line']
                                                           + [[e['a'], min(e['b'], meta['dur']), e['text'], 'grafico'] for e in plan['els'] if e['kind'] == 'cap']},
         {'name': 'Parole chiave', 'color': plan['els'][0].get('color', '#00FE38') if False else None, 'clips': [[e['a'], min(e['fade'][1], meta['dur']), ' '.join(e['lines']), 'grafico'] for e in plan['els'] if e['kind'] == 'kw']},
-        {'name': 'Camera', 'color': '#5AA9FF', 'clips': [[e['a'], min(e['fade'][0] + STYLE['punch_out'], meta['dur']), (f"zoom +{round(e.get('punch', STYLE['punch']) * 100)}%" if e.get('punch', STYLE['punch']) > 0 else 'zoom spento'), 'camera'] for e in plan['els'] if e['kind'] == 'kw' or e.get('iskw')]
+        {'name': 'Camera', 'color': '#5AA9FF', 'clips': ([[round(shots[0]['t0'] + AE['start'], 3), round(min(shots[0]['t1'], shots[0]['t0'] + AE['start'] + AE['dur']), 3), 'spinta 1,32× → 1,61×', 'camera']] if STYLE.get('cam_model') == 'ae' else [])
+         + [[e['a'], min(e['fade'][0] + STYLE['punch_out'], meta['dur']), (f"zoom +{round(e.get('punch', PD) * 100)}%" if e.get('punch', PD) > 0 else 'zoom spento'), 'camera'] for e in plan['els'] if e['kind'] == 'kw' or e.get('iskw')]
          + ([[round(max(0, s_['t1'] - 0.45), 3), round(min(meta['dur'], s_['t1'] + 0.9), 3), 'zoom out sul taglio' if s2 is shots[-1] else 'movimento sul taglio', 'camera']
              for s_, s2 in zip(shots, shots[1:])] if STYLE.get('cut_move', True) else [])},
         {'name': 'Effetti', 'color': '#B59CFF', 'clips': [[e['a'], e['sh'], {'wipe': 'barra neon', 'lightup': 'si accende'}.get(e.get('entry'), 'bagliore') + (' + sweep' if e['sweep'] else ''), 'grafico'] for e in plan['els'] if e['kind'] == 'kw']},
@@ -1085,6 +1150,7 @@ def run(args):
         shots = go('shots', step_shots, S, args, wd, meta)
         S.agent('regista', 'work', 'Regia')
         sty = STYLES[args.style]
+        STYLE['cam_model'] = 'ae' if args.style == 'studio-verde' else 'punch'
         if args.style == 'studio-verde':
             blocks = go('direct', step_direct, S, args, words, shots)
             layout = lambda fl=(): step_layout(S, args, meta, shots, blocks, flip=fl)
@@ -1122,6 +1188,7 @@ def run(args):
         # editor: final plan + camera for the live preview, a light proxy and a filmstrip (as in Premiere)
         plan['cam_style'] = {k: STYLE[k] for k in ('base_zoom', 'base_zoom_v', 'push', 'punch', 'punch_in', 'punch_out')}
         plan['cam_style']['cut_move'] = bool(STYLE.get('cut_move', True)); plan['cam_style']['land'] = meta['w'] >= meta['h']
+        plan['cam_style']['model'] = STYLE.get('cam_model', 'punch')
         json.dump(plan, open(os.path.join(wd, 'plan.json'), 'w'))
         json.dump({'fps': fps, 'cam': [c for c in cam[::2]]}, open(os.path.join(wd, 'cam.json'), 'w'))
         json.dump(shots, open(os.path.join(wd, 'shots.json'), 'w'))

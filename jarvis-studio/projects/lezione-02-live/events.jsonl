@@ -213,3 +213,62 @@
 {"t": "23:24:34", "who": "Controllo audio", "agent": "ctl_audio", "msg": "OK · Effetti sotto la voce: nessun effetto (non richiesto) (obiettivo ≥ 6 dB sotto)", "level": "ok"}
 {"t": "23:24:34", "who": "Controllo qualità", "agent": "controllo", "msg": "OK · Formato: 3840×2160 · 60 fps (obiettivo 4K)", "level": "ok"}
 {"t": "23:24:37", "who": "JARVIS", "agent": "jarvis", "msg": "Esportato video/lezione-02-live/lezione-02-live-4k.mp4 (28.1 MB).", "level": "info"}
+{"t": "09:21:19", "who": "JARVIS", "agent": "jarvis", "msg": "Video ricevuto: 3840×2160, 24.00 fps, 7.0 s. Piano in 10 passi.", "level": "info"}
+{"t": "09:21:25", "who": "Trascrittore", "agent": "trascrittore", "msg": "21 parole con i secondi (0.00–6.74 s).", "level": "info"}
+{"t": "09:21:31", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 1: 0.00–3.79 s, volto trovato.", "level": "info", "tc": 0.0}
+{"t": "09:21:35", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 2: 3.79–5.67 s, volto trovato.", "level": "info", "tc": 3.79}
+{"t": "09:21:38", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 3: 5.67–7.00 s, volto trovato.", "level": "info", "tc": 5.67}
+{"t": "09:21:38", "who": "Regista", "agent": "regista", "msg": "5 blocchi di testo, 3 parole chiave in #00FE38.", "level": "info"}
+{"t": "09:21:38", "who": "Grafico", "agent": "grafico", "msg": "11 scritte impaginate (SF Pro Semibold 76px, parole chiave SF Pro Black Italic).", "level": "info"}
+{"t": "09:21:38", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"ABILITÀ\" a 1.15 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 1.15}
+{"t": "09:21:38", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"super ricercata\" a 2.29 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 2.29}
+{"t": "09:21:38", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"OPPORTUNITÀ\" a 4.99 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 4.99}
+{"t": "09:21:38", "who": "Operatore camera", "agent": "camera", "msg": "Curva camera: spinta lenta per inquadratura, punch-in +8% in 0,38 s su ogni parola chiave, ritorno 0,25 s.", "level": "info"}
+{"t": "09:21:40", "who": "JARVIS", "agent": "jarvis", "msg": "Video ricevuto: 3840×2160, 24.00 fps, 7.0 s. Piano in 10 passi.", "level": "info"}
+{"t": "09:21:45", "who": "Trascrittore", "agent": "trascrittore", "msg": "21 parole con i secondi (0.00–6.74 s).", "level": "info"}
+{"t": "09:21:51", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 1: 0.00–3.79 s, volto trovato.", "level": "info", "tc": 0.0}
+{"t": "09:21:54", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 2: 3.79–5.67 s, volto trovato.", "level": "info", "tc": 3.79}
+{"t": "09:21:56", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 3: 5.67–7.00 s, volto trovato.", "level": "info", "tc": 5.67}
+{"t": "09:21:56", "who": "Regista", "agent": "regista", "msg": "5 blocchi di testo, 3 parole chiave in #00FE38.", "level": "info"}
+{"t": "09:21:57", "who": "Grafico", "agent": "grafico", "msg": "11 scritte impaginate (SF Pro Semibold 76px, parole chiave SF Pro Black Italic).", "level": "info"}
+{"t": "09:21:57", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"ABILITÀ\" a 1.15 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 1.15}
+{"t": "09:21:57", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"super ricercata\" a 2.29 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 2.29}
+{"t": "09:21:57", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"OPPORTUNITÀ\" a 4.99 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 4.99}
+{"t": "09:21:57", "who": "Operatore camera", "agent": "camera", "msg": "Curva camera: spinta lenta per inquadratura, punch-in +8% in 0,38 s su ogni parola chiave, ritorno 0,25 s.", "level": "info"}
+{"t": "09:24:05", "who": "JARVIS", "agent": "jarvis", "msg": "Video ricevuto: 3840×2160, 24.00 fps, 7.0 s. Piano in 10 passi.", "level": "info"}
+{"t": "09:24:10", "who": "Trascrittore", "agent": "trascrittore", "msg": "21 parole con i secondi (0.00–6.74 s).", "level": "info"}
+{"t": "09:24:15", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 1: 0.00–3.79 s, volto trovato.", "level": "info", "tc": 0.0}
+{"t": "09:24:18", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 2: 3.79–5.67 s, volto trovato.", "level": "info", "tc": 3.79}
+{"t": "09:24:22", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 3: 5.67–7.00 s, volto trovato.", "level": "info", "tc": 5.67}
+{"t": "09:24:22", "who": "Regista", "agent": "regista", "msg": "5 blocchi di testo, 3 parole chiave in #00FE38.", "level": "info"}
+{"t": "09:24:23", "who": "Grafico", "agent": "grafico", "msg": "11 scritte impaginate (SF Pro Semibold 76px, parole chiave SF Pro Black Italic).", "level": "info"}
+{"t": "09:24:23", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"ABILITÀ\" a 1.15 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 1.15}
+{"t": "09:24:23", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"super ricercata\" a 2.29 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 2.29}
+{"t": "09:24:23", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"OPPORTUNITÀ\" a 4.99 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 4.99}
+{"t": "09:24:23", "who": "Operatore camera", "agent": "camera", "msg": "Curva camera: spinta lenta per inquadratura, punch-in +8% in 0,38 s su ogni parola chiave, ritorno 0,25 s.", "level": "info"}
+{"t": "09:24:27", "who": "Mixer", "agent": "mixer", "msg": "Voce da -21.1 a −14 LUFS. Niente musica (la metti tu), nessun effetto sonoro (non richiesto).", "level": "info"}
+{"t": "09:24:33", "who": "Capo montaggio", "agent": "montaggio", "msg": "Proxy per l'editor pronto (1280 px) e 28 miniature per la timeline.", "level": "info"}
+{"t": "09:41:16", "who": "JARVIS", "agent": "jarvis", "msg": "Video ricevuto: 3840×2160, 24.00 fps, 7.0 s. Piano in 10 passi.", "level": "info"}
+{"t": "09:41:20", "who": "Trascrittore", "agent": "trascrittore", "msg": "21 parole con i secondi (0.00–6.74 s).", "level": "info"}
+{"t": "09:41:26", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 1: 0.00–3.79 s, volto trovato.", "level": "info", "tc": 0.0}
+{"t": "09:41:29", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 2: 3.79–5.67 s, volto trovato.", "level": "info", "tc": 3.79}
+{"t": "09:41:32", "who": "Operatore camera", "agent": "camera", "msg": "Inquadratura 3: 5.67–7.00 s, volto trovato.", "level": "info", "tc": 5.67}
+{"t": "09:41:32", "who": "Regista", "agent": "regista", "msg": "5 blocchi di testo, 3 parole chiave in #00FE38.", "level": "info"}
+{"t": "09:41:33", "who": "Grafico", "agent": "grafico", "msg": "11 scritte impaginate (SF Pro Semibold 76px, parole chiave SF Pro Black Italic).", "level": "info"}
+{"t": "09:41:33", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"ABILITÀ\" a 1.15 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 1.15}
+{"t": "09:41:33", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"super ricercata\" a 2.29 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 2.29}
+{"t": "09:41:33", "who": "Grafico", "agent": "grafico", "msg": "Parola chiave \"OPPORTUNITÀ\" a 4.99 s, #00FE38, bagliore esterno, light sweep.", "level": "info", "tc": 4.99}
+{"t": "09:41:33", "who": "Operatore camera", "agent": "camera", "msg": "Curva camera: spinta lenta per inquadratura, punch-in +8% in 0,38 s su ogni parola chiave, ritorno 0,25 s.", "level": "info"}
+{"t": "09:41:37", "who": "Mixer", "agent": "mixer", "msg": "Voce da -21.1 a −14 LUFS. Niente musica (la metti tu), nessun effetto sonoro (non richiesto).", "level": "info"}
+{"t": "09:41:42", "who": "Capo montaggio", "agent": "montaggio", "msg": "Proxy per l'editor pronto (1280 px) e 28 miniature per la timeline.", "level": "info"}
+{"t": "09:48:57", "who": "Grafico", "agent": "grafico", "msg": "420 fotogrammi di scritte pronti in 435 s.", "level": "info"}
+{"t": "09:52:23", "who": "Capo montaggio", "agent": "montaggio", "msg": "Video unito: 3840×2160, 60 fps.", "level": "info"}
+{"t": "09:52:23", "who": "Sincronizzazione", "agent": "ctl_sync", "msg": "OK · Scritte a tempo con la voce: scarto max 0.07 s, ritardo voluto max 0.29 s (come nel tuo render) (obiettivo ±0.05 s (righe fino a 0,5 s dopo, misurato))", "level": "ok"}
+{"t": "09:52:23", "who": "Sincronizzazione", "agent": "ctl_sync", "msg": "AVVISO · Tempo di lettura: minimo 0.79 s, 3 blocchi corti (la voce va più veloce) (obiettivo ≥ 0,8 s a blocco, 0,3 s a parola)", "level": "warn"}
+{"t": "09:52:23", "who": "Safe zone e movimento", "agent": "ctl_safe", "msg": "OK · Scritte fuori dalla faccia: 0 sovrapposizioni (obiettivo 0)", "level": "ok"}
+{"t": "09:52:23", "who": "Safe zone e movimento", "agent": "ctl_safe", "msg": "OK · Safe zone: dentro (obiettivo dentro)", "level": "ok"}
+{"t": "09:52:27", "who": "Safe zone e movimento", "agent": "ctl_safe", "msg": "OK · Secondi fermi: 0 su 6 (obiettivo 0)", "level": "ok"}
+{"t": "09:52:31", "who": "Controllo audio", "agent": "ctl_audio", "msg": "OK · Volume finale: -14.0 LUFS, picco -1.5 dB (obiettivo −14 LUFS ±1, picco ≤ −1 dB)", "level": "ok"}
+{"t": "09:52:31", "who": "Controllo audio", "agent": "ctl_audio", "msg": "OK · Effetti sotto la voce: nessun effetto (non richiesto) (obiettivo ≥ 6 dB sotto)", "level": "ok"}
+{"t": "09:52:31", "who": "Controllo qualità", "agent": "controllo", "msg": "OK · Formato: 3840×2160 · 60 fps (obiettivo 4K)", "level": "ok"}
+{"t": "09:52:33", "who": "JARVIS", "agent": "jarvis", "msg": "Esportato video/lezione-02-live/lezione-02-live-4k.mp4 (28.2 MB).", "level": "info"}

@@ -662,19 +662,28 @@ const CUTK=i=>{const p=PATCH['cut'+i];if(p&&'cutk' in p)return +p.cutk<0?0:+p.cu
 function camLive(t,ft){const P=EP(),C=P.camStyle,SH=P.shots;
  if(ft!=null){const j=SH.findIndex(x=>x.t0-1e-3<=ft&&ft<x.t1);if(j>=0){const x=SH[j];t=Math.min(Math.max(t,x.t0),x.t1-1e-4)}}const pr2=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),eo3=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3),eio3=u=>{u=Math.min(1,Math.max(0,u));return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
  const k_=Math.max(0,SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)),sh=SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)<0?SH[SH.length-1]:SH[k_];const kk=SH.indexOf(sh);
- const f=sh.face||[.4,.2,.6,.55],ax=(f[0]+f[2])/2,ay=(f[1]+f[3])/2,L=Math.max(.5,sh.t1-sh.t0),b0=C.land?C.base_zoom:C.base_zoom_v;let s=(kk>0&&kk<SH.length-1&&C.cut_move)?b0+C.push+.04*pr2(t,sh.t0,sh.t0+L):b0+C.push*pr2(t,sh.t0,sh.t0+L);
- const last=kk===SH.length-1;if(last&&SH.length>1)s=1+.147*(C.cut_move?CUTK(SH.length-2):1)*(1-eo3(pr2(t,sh.t0,sh.t0+.6)));
- P.els.forEach(e=>{if(e.kind!=='kw'&&!(e.kind==='cap'&&e.iskw))return;if(e.a<=t+1e-6){const pu=e.punch??C.punch;let o=e.fade[0];SH.slice(0,-1).forEach(x=>{const mv=x.t1-.45;if(o<x.t1+.2&&o+C.punch_out>mv&&e.a<mv)o=Math.max(e.a+C.punch_in,mv-C.punch_out)});s+=pu*eo3(pr2(t,e.a,e.a+C.punch_in))*(1-eio3(pr2(t,o,o+C.punch_out)))}});
+ const f=sh.face||[.4,.2,.6,.55],ax=(f[0]+f[2])/2,ay=(f[1]+f[3])/2,L=Math.max(.5,sh.t1-sh.t0),b0=C.land?C.base_zoom:C.base_zoom_v;const last=kk===SH.length-1;
+ // same model as the engine: Studio verde uses the user's measured After Effects camera (one long push, held, final pull back)
+ const ae=C.model==='ae',AE={z0:1.322,z1:1.607,start:.35,dur:2.95,pan:.116,zEnd:1.052},sides=P.camSides||[];
+ const push=(k,tt)=>{const x=SH[k],Lx=Math.max(.5,x.t1-x.t0);const u=eo3(pr2(tt,x.t0+AE.start,x.t0+AE.start+Math.min(AE.dur,Math.max(.6,Lx-AE.start))));return [AE.z0+(AE.z1-AE.z0)*u,(sides[k]??1)*AE.pan*u]};
+ let s,dxp=0;
+ if(ae&&(kk===0||SH.length===1)){[s,dxp]=push(kk,t)}else if(ae&&!last){s=push(0,SH[0].t1)[0]}
+ else if(kk>0&&!last&&C.cut_move){s=b0+C.push+.04*pr2(t,sh.t0,sh.t0+L)}else{s=b0+C.push*pr2(t,sh.t0,sh.t0+L)}
+ if(last&&SH.length>1)s=(ae?AE.zEnd:1)+.147*(C.cut_move?CUTK(SH.length-2):1)*(1-eo3(pr2(t,sh.t0,sh.t0+.6)));
+ P.els.forEach(e=>{if(e.kind!=='kw'&&!(e.kind==='cap'&&e.iskw))return;if(e.a<=t+1e-6){const pu=e.punch??(ae?0:C.punch);if(!pu)return;let o=e.fade[0];SH.slice(0,-1).forEach(x=>{const mv=x.t1-.45;if(o<x.t1+.2&&o+C.punch_out>mv&&e.a<mv)o=Math.max(e.a+C.punch_in,mv-C.punch_out)});s+=pu*eo3(pr2(t,e.a,e.a+C.punch_in))*(1-eio3(pr2(t,o,o+C.punch_out)))}});
  let dx=0;if(C.cut_move&&SH.length>1){const nxt=SH[kk+1],toLast=nxt&&kk+1===SH.length-1;if(nxt){const kc=CUTK(kk),u=pr2(t,sh.t1-(toLast?.45:.38),sh.t1);if(toLast)s*=1-.042*kc*u*u;else dx=-.05*kc*u*u}
-  if(kk>0&&!last)dx+=.125*CUTK(kk-1)*Math.exp(-(t-sh.t0)/.45);const mg=Math.max(0,(s-1)/2-Math.abs(ax-.5)*(s-1));dx=Math.max(-mg,Math.min(mg,dx))}
- return [s,ax,ay,dx]}
+  if(kk>0&&!last)dx+=.125*CUTK(kk-1)*Math.exp(-(t-sh.t0)/.45)}
+ const mg=Math.max(0,(s-1)/2-Math.abs(ax-.5)*(s-1));const tot=Math.max(-mg,Math.min(mg,dx+dxp));
+ return [s,ax,ay,tot,tot-dxp]}
 let vfT=null;function vfLoop(){if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback((n,m)=>{vfT=m.mediaTime;vfLoop()})}vfLoop();
 function camAt(t){const P0=S.plan;if(P0&&P0.camStyle&&P0.shots&&P0.shots.length&&!hidT.has('Camera'))return camLive(t,playing&&vfT!=null&&Math.abs(vfT-t)<.25?vfT:null);const P=S.plan;if(!P||!P.cam||!P.cam.length||hidT.has('Camera'))return [1,.5,.5,0];return P.cam[Math.min(P.cam.length-1,Math.max(0,Math.floor(t*(P.camFps||30))))]}
 function drawOverlay(t){const P=EP();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
  if(mode!=='live'){vid.style.transform='none';return}
- const [s,ax,ay,cdx]=camAt(t);vid.style.transformOrigin=`${(ax*100).toFixed(2)}% ${(ay*100).toFixed(2)}%`;vid.style.transform=`translateX(${((cdx||0)*100).toFixed(3)}%) scale(${s})`;cv.style.transform=cdx?`translateX(${(cdx*100).toFixed(3)}%)`:'';
+ const [s,ax,ay,cdx]=camAt(t);vid.style.transformOrigin=`${(ax*100).toFixed(2)}% ${(ay*100).toFixed(2)}%`;vid.style.transform=`translateX(${((cdx||0)*100).toFixed(3)}%) scale(${s})`;cv.style.transform='';
  if(!P||!P.ready)return;g.setTransform(SC,0,0,SC,0,0);
- for(const e of P.els){if(e.kind==='line'||e.kind==='cap'){if(hidT.has('Scritte'))continue;e.kind==='line'?dLine(e,t,P):dCap(e,t)}else{if(hidT.has('Parole chiave'))continue;dKW(e,t)}}drawFace(t);drawGuide()}
+ for(const e of P.els){if(e.kind==='line'||e.kind==='cap'){if(hidT.has('Scritte'))continue}else if(hidT.has('Parole chiave'))continue;const o=textDx(e,t)*P.W;g.save();if(o)g.translate(o,0);e.kind==='line'?dLine(e,t,P):e.kind==='cap'?dCap(e,t):dKW(e,t);g.restore()}drawFace(t);drawGuide()}
+// a text rides the camera move on cuts; one that crosses a cut keeps the motion it had (same as the engine)
+function textDx(e,t){const c=e.carry;const d=u=>{const q=camAt(u);return (q[4]??q[3])||0};if(!c||t<c.t)return d(t);if(c.last)return 0;const SH=(S.plan&&S.plan.shots)||[];const k=SH.findIndex(x=>Math.abs(x.t1-c.t)<.01);const kc=k>=0?CUTK(k):(c.kc??1);return -0.05*kc-0.125*kc*(1-Math.exp(-(t-c.t)/.45))}
 // ---------- monitor ----------
 const proxyUrl=()=>S.plan&&safeUrl(S.plan.proxy)&&String(S.plan.proxy).startsWith('/_blob/')?S.plan.proxy:null;
 const finalUrl=()=>S.pv&&safeUrl(S.pv.video)&&String(S.pv.video).startsWith('/_blob/')?S.pv.video:null;
@@ -816,7 +825,7 @@ function camForm(c,e){const ci=cutOf(c),C=(S.plan&&S.plan.camStyle)||{punch:.08}
   <label>Intensità (%)<input type="range" min="0" max="200" step="5" data-f="cutk" value="${v}"><span class="hint" id="cutV">${v}%</span></label>
   <div class="hint">${toLast?'Zoom out verso l\'inquadratura larga: −4,2% prima del taglio, poi si apre in 0,6 s.':'Panoramica che accelera prima del taglio (5% della larghezza in 0,38 s) e rallenta dopo.'} 100% = come misurato sul tuo render; 0% = taglio secco. Le scritte seguono il movimento.</div>
   <div class="row2"><button class="ib rrb" data-f="cutreset" ${PATCH['cut'+ci]?'':'disabled'}>Come misurato (100%)</button></div></div></div>`}
- if(!e||e.kind!=='kw')return '';const pu=e.punch??C.punch,on=pu>0;const base=Math.round((C.punch||.08)*100);
+ if(!e||e.kind!=='kw')return '';const pu=e.punch??(C.model==='ae'?0:C.punch),on=pu>0;const base=Math.round((C.punch||.08)*100);
  return `<div class="grp"><b>Zoom sulla parola chiave</b><div class="edf" data-id="${esc(e.id)}" data-cam="1">
   <label>Zoom in / out<input type="checkbox" data-f="zoomon" ${on?'checked':''}></label>
   <label>Forza (%)<input type="range" min="2" max="20" step="1" data-f="zoom" value="${Math.round((on?pu:C.punch)*100)}" ${on?'':'disabled'}><span class="hint" id="zoomV">${on?Math.round(pu*100)+'%':'spento'}</span></label>
@@ -840,7 +849,7 @@ $('insp').addEventListener('focusin',e=>{if(e.target.closest('.edf'))formSnap=JS
 function formEdit(t,live){const box=t.closest('.edf');if(!box)return;const id=box.dataset.id,f=t.dataset.f;
  if(box.dataset.cut!=null){const ci=+box.dataset.cut;if(f==='cutreset'){const sn=JSON.stringify(PATCH);delete PATCH['cut'+ci];changed();commit(sn);return}
   const v=+t.value/100;const el=$('cutV');if(el)el.textContent=Math.round(v*100)+'%';setPatch('cut'+ci,{cutk:Math.abs(v-1)<1e-3?'':(v===0?-1:v)});if(!live){commit(formSnap||JSON.stringify(PATCH));formSnap=JSON.stringify(PATCH)}return}
- if(box.dataset.cam){const C=(S.plan&&S.plan.camStyle)||{punch:.08};const b0=baseOf(id);const bp=b0&&b0.punch!=null?b0.punch:C.punch;
+ if(box.dataset.cam){const C=(S.plan&&S.plan.camStyle)||{punch:.08};const b0=baseOf(id);const bp=b0&&b0.punch!=null?b0.punch:(C.model==='ae'?0:C.punch);
   if(f==='zoomon'){const sn=JSON.stringify(PATCH);setPatch(id,{zoom:t.checked?(Math.abs(bp-C.punch)<1e-6&&bp>0?'':C.punch):-1});commit(sn);return}
   if(f==='zoom'){const v=+t.value/100;const el=$('zoomV');if(el)el.textContent=Math.round(v*100)+'%';setPatch(id,{zoom:Math.abs(v-bp)<1e-6?'':v});if(!live){commit(formSnap||JSON.stringify(PATCH));formSnap=JSON.stringify(PATCH)}return}}
  const base=baseOf(id);if(!base)return;

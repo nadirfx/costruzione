@@ -168,6 +168,8 @@ def plan_doc(pid):
             out['camStyle'] = P['cam_style']
         if P.get('cutk'):
             out['cutk'] = P['cutk']
+        if P.get('cam_sides'):
+            out['camSides'] = P['cam_sides']
     cf = os.path.join(wd, 'cam.json')
     if os.path.exists(cf):
         c = json.load(open(cf))

@@ -71,3 +71,11 @@ Richiesta dell'utente: deve esserci **sempre**, su ogni cambio di telecamera (la
 - Confronto misurato motore/render dell'utente: panoramica prima del taglio 4,4% contro 5,0%; dopo il taglio 8,1% contro 7,8% (da 3,9 a 4,7 s); zoom out a 5,75 s 1,106× contro 1,110×.
 - **Zoom fermo attraverso il taglio** (misurato: 1,595× prima e dopo nel render dell'utente): l'inquadratura dopo il taglio parte dallo stesso zoom con cui finisce quella prima; lo zoom di una parola chiave che rientrerebbe durante il movimento sul taglio finisce prima che il movimento parta. Così cambia solo lo scorrimento e il taglio è fluido (correzione del 22 dic 2026: prima c'era un salto di zoom del 10%).
 - Nel motore: `cam_curve` (quarto valore = spostamento orizzontale), tracce "movimento sul taglio" / "zoom out sul taglio" sulla timeline Camera.
+
+## Camera misurata sul suo After Effects (23 dic 2026, export WhatsApp della lezione, fotogramma per fotogramma)
+- **Una sola spinta lunga, niente colpi sulle parole chiave:** 1,322× fermo fino a 0,35 s, poi sale con curva ease-out fino a 1,607× in circa 2,95 s (0,8 s: 1,44×; 1,2 s: 1,52×; 2,0 s: 1,58×; 3,2 s: 1,61×). Sulle parole chiave lo zoom continua a crescere, non torna mai indietro.
+- **Insieme allo zoom l'immagine scivola dell'11,6% della larghezza**, lontano dal lato delle scritte (scritte a sinistra → immagine verso destra). Le scritte non seguono la spinta.
+- **Inquadratura dopo il taglio:** zoom fermo allo stesso valore (1,607×), c'è solo lo scorrimento del taglio.
+- **Ultimo taglio:** −4% prima del taglio, poi l'inquadratura larga si apre da 1,199× a 1,052× in 0,6 s.
+- **Scritte sul taglio:** il blocco non si spegne prima del taglio; resta pieno fino a +0,06 s e sparisce a +0,21 s (taglio di panoramica) o +0,13 → +0,33 s (verso l'inquadratura larga), scivolando con la stessa velocità della camera (nessun fermo).
+- Confronto motore/suo: zoom entro 0,01–0,02× su tutto il clip.
