@@ -152,8 +152,53 @@ def step_ingest(S, args, wd):
     if not has_a:
         raise RuntimeError('Il video non ha audio: serve la voce per sincronizzare le scritte.')
     shutil.copy(args.video, os.path.join(wd, 'src.mp4'))
+    cuts = []
+    if getattr(args, 'edits', ''):
+        try:
+            cuts = ((json.load(open(args.edits)).get('patches') or {}).get('__cuts') or {}).get('cuts') or []
+        except (OSError, ValueError, AttributeError):
+            cuts = []
+    if cuts:
+        meta = cut_source(S, wd, meta, cuts)
     S.s['project'].update(w=meta['w'], h=meta['h'], fps=round(meta['fps'], 3), dur=round(meta['dur'], 2))
     S.log('jarvis', f"Video ricevuto: {meta['w']}×{meta['h']}, {meta['fps']:.2f} fps, {meta['dur']:.1f} s. Piano in {len(STEPS)} passi.")
+    return meta
+
+
+def cut_source(S, wd, meta, cuts):
+    """Remove the ranges cut in the editor (pauses, wrong takes) from the source, with 10 ms audio fades on every join
+    so there are no clicks; the rest of the pipeline then runs on the shorter video (texts and camera re-timed)."""
+    D = meta['dur']
+    cs = sorted([max(0.0, float(a)), min(D, float(b))] for a, b in cuts if float(b) - float(a) >= 0.04)
+    merged = []
+    for a, b in cs:
+        if merged and a <= merged[-1][1] + 0.02:
+            merged[-1][1] = max(merged[-1][1], b)
+        elif b > a:
+            merged.append([a, b])
+    keep, t = [], 0.0
+    for a, b in merged:
+        if a - t > 0.04:
+            keep.append((t, a))
+        t = b
+    if D - t > 0.04:
+        keep.append((t, D))
+    if not merged or not keep:
+        return meta
+    src = os.path.join(wd, 'src.mp4'); full = os.path.join(wd, 'src_full.mp4'); shutil.move(src, full)
+    fc, ins = [], ''
+    for i, (a, b) in enumerate(keep):
+        L = b - a
+        fc.append(f"[0:v]trim=start={a:.4f}:end={b:.4f},setpts=PTS-STARTPTS[v{i}]")
+        fc.append(f"[0:a]atrim=start={a:.4f}:end={b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={max(0, L - 0.01):.4f}:d=0.01[a{i}]")
+        ins += f'[v{i}][a{i}]'
+    fc.append(f"{ins}concat=n={len(keep)}:v=1:a=1[v][a]")
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', full, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]',
+        '-c:v', 'libx264', '-preset', 'fast', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', src])
+    cut_len = sum(b - a for a, b in merged)
+    meta = dict(meta); meta['dur'] = round(sum(b - a for a, b in keep), 3)
+    S.s['cuts'] = merged
+    S.log('tagliatore', f'Tagliati {len(merged)} tratti ({cut_len:.1f} s) scelti nell\'editor: il video ora dura {meta["dur"]:.1f} s.')
     return meta
 
 
@@ -736,6 +781,13 @@ def apply_edits(plan, ed):
             for k in ('dim', 'b'):
                 if isinstance(e.get(k), (int, float)):
                     e[k] = round(e[k] + hd, 3)
+        it = float(p.get('inT', 0) or 0)   # entry moved in the editor (keyframe dragged), exit unchanged
+        if it:
+            if 'chars' in e:
+                e['chars'] = [round(v + it, 3) for v in e['chars']]
+            for k in ('a', 'sh', 't0'):
+                if isinstance(e.get(k), (int, float)):
+                    e[k] = round(e[k] + it, 3)
         dt = float(p.get('dt', 0) or 0)
         if dt:
             for k in ('a', 'sh', 'b', 't0', 'dim', 'word'):
