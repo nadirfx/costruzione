@@ -486,10 +486,10 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
         y = y0
         cps = st['type_cps']
 
-        def line_el(ln, y, dim_at, idx):
+        def line_el(ln, y, dim_at, idx, held=False):
             text = ' '.join(w[2] for w in ln)
             chars, k = [], 0
-            dl = DL if ln in b['lines'] else 0.0
+            dl = DL if (held or ln in b['lines']) else 0.0
             for wj, w in enumerate(ln):
                 for ci in range(len(w[2])):
                     chars.append(round(max(t_start, w[0] + dl) - 0.02 + ci / cps, 3))
@@ -503,7 +503,7 @@ def step_layout(S, args, meta, shots, blocks, flip=()):
             fw = next(wi)
             ln = [w for l_ in b['lines'] for w in l_]
             fsz = round(min(110, 100 * 0.453 * W / fw), 1)
-            el = line_el(ln, 0, meta['dur'] + 1, 0)
+            el = line_el(ln, 0, meta['dur'] + 1, 0, held=True)   # waits like the other lines so the previous keyword stays readable
             el['text'] = ftxt
             cx_ = min(max((fx0 + fx1) / 2, 0.08 * W + 0.453 * W / 2), 0.92 * W - 0.453 * W / 2)
             # measured: left-aligned so it writes left -> right, ending centred under the face
