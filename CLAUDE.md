@@ -35,3 +35,8 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 
 ## Approvato dall'utente il 22 dic 2026 (da tenere SEMPRE nei suoi video)
 - Montaggio del motore Jarvis sulla lezione verde: **approvato**. Da mantenere in ogni video che l'utente spiega: **zoom in quando entra una parola importante e zoom out per tornare** (nello stile verde: la spinta continua misurata, vedi sopra), **light sweep** sulle parole chiave (stile verde), scritte nei lati e nei blocchi come nel suo render, ultima frase con le lettere che salgono sfocate dal basso. **Su ogni cambio di inquadratura: movimento che attraversa il taglio, e le scritte del blocco finiscono dopo il taglio scivolando con la camera** (panoramica che accelera prima e rallenta dopo, zoom out verso l'inquadratura larga), valori in `stili/studio-verde/STILE.md`.
+
+## Approvato dall'utente il 23 dic 2026
+- **Lezione 02 con la camera del suo After Effects: approvata così com'è** ("va bene così"). Lo zoom resta quello misurato (1,32× → 1,61×): **non aumentarlo** senza che lo chieda. Fluidità dei tagli = riferimento per tutti i video parlati.
+- Da migliorare quando lo chiede (non ancora deciso): posizione delle scritte più naturale (stesso bordo nell'inquadratura, blocchi nella stessa zona, scostamenti misurati sul suo render).
+- Prossimi lavori indicati dall'utente: sound design dai suoi video fatti a mano (li manderà), Home/Comando in stile Higgsfield ma molto più curata, poi Controlli, Progetti e Stili tutti collegati; video faceless con finto 3D (parallasse: livelli che si muovono a velocità diverse con la stessa camera).
