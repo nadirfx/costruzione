@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jarvis comando mockup</title>
+<meta name="claude:search" content="Mockup della schermata Comando di Jarvis, un sistema di montaggio video automatico: hero con il video in lavorazione e il team di agenti dal vivo, barra di comando a pillola, progetti in carosello, stili, controlli e attività. Stile studio creativo scuro con accento lime, simile a una piattaforma AI di generazione video.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--c1:#0D0D0F;--c2:#151518;--c3:#1E1E23;--ln:rgba(255,255,255,.07);--ink:#F4F4F5;--mut:#9A9AA3;--dim:#5C5C64;--lime:#D4FF3A;--lime2:#C4F219;--kw:#00FE38;--ok:#2BD96B;--wa:#FFC94D;--ko:#FF5C5C;--blue:#6F9BFF;
+ --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;--disp:"Anton",Impact,"Arial Narrow",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:120px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img,video{display:block;max-width:100%}
+.wrap{padding:0 max(16px,2.2vw)}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:64px;background:linear-gradient(#000,rgba(0,0,0,.82));backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--lime);box-shadow:0 0 26px rgba(212,255,58,.35);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border-radius:50%;background:#0A0A0A;box-shadow:0 0 0 3px var(--lime),0 0 0 5px #0A0A0A}
+.nav{display:flex;gap:2px;margin-left:10px}.nav a{padding:8px 14px;border-radius:999px;color:var(--mut);font-weight:500;text-decoration:none;transition:background .2s,color .2s}.nav a:hover{color:#fff;background:var(--c2)}.nav a.on{color:#fff;background:var(--c2)}
+.gap{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:var(--c1);font-size:13px;color:#C8C8CD;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}.dot.rec{background:var(--ko);box-shadow:0 0 10px var(--ko);animation:pl 1.3s infinite}
+@keyframes pl{50%{opacity:.25}}
+.mini{width:56px;height:4px;border-radius:3px;background:#2A2A2F;overflow:hidden}.mini b{display:block;height:100%;width:71%;background:var(--lime)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:13px;background:linear-gradient(180deg,#E6FF73,var(--lime2));color:#0A0A0A;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 26px rgba(212,255,58,.25);transition:transform .15s,box-shadow .2s;white-space:nowrap}
+.cta:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 34px rgba(212,255,58,.35)}
+/* hero */
+.hero{position:relative;margin-top:6px;border-radius:30px;overflow:hidden;min-height:clamp(440px,62vh,640px);background:#050505;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translateX(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.05) 70%),linear-gradient(0deg,rgba(0,0,0,.7),transparent 45%)}
+.hin{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;padding:clamp(22px,3.4vw,48px);min-height:inherit;align-items:end}
+.live{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:999px;background:rgba(0,0,0,.5);backdrop-filter:blur(14px);font-size:13px;font-weight:500}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(46px,6.4vw,104px);line-height:.95;letter-spacing:.005em;margin:18px 0 12px;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--lime);text-shadow:0 0 40px rgba(212,255,58,.25)}
+.sub{color:#D4D4D8;font-size:16px;max-width:52ch;margin:0}
+.prog{margin:22px 0 18px;max-width:560px}
+.bar{position:relative;height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.bar b{position:absolute;inset:0 auto 0 0;width:71%;border-radius:9px;background:var(--lime)}
+.bar b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:sh 1.8s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.steps{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#A1A1AA}.steps span.on{color:#fff}.steps span.done{color:var(--lime)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.bw{padding:12px 18px;border-radius:13px;background:#fff;color:#000;font-weight:700;box-shadow:0 4px 0 rgba(255,255,255,.25)}
+.bg{padding:12px 18px;border-radius:13px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);font-weight:600}
+/* team panel */
+.team{align-self:end;justify-self:end;width:min(430px,100%);border-radius:24px;background:rgba(12,12,14,.62);backdrop-filter:blur(22px);padding:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.team h3{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600}.team .now{font-size:15px;margin:0 0 14px}.team .now b{color:var(--lime)}
+.tree svg{width:100%;height:auto;display:block}
+.nd{transition:transform .3s}.nd circle.ring{fill:none;stroke:var(--lime);stroke-width:2;opacity:0;transform-origin:center;transform-box:fill-box}
+.nd.work circle.ring{animation:ring 1.6s infinite}@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.edge{stroke:rgba(255,255,255,.14);stroke-width:1.2;fill:none}.edge.flow{stroke:var(--lime);stroke-dasharray:4 6;animation:fl 1s linear infinite;opacity:.8}@keyframes fl{to{stroke-dashoffset:-20}}
+/* command bar */
+.cmd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;width:min(980px,calc(100% - 24px));border-radius:26px;background:rgba(18,18,21,.86);backdrop-filter:blur(24px);box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.08);padding:12px 12px 12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.cmd .in{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cmd .q{display:flex;align-items:center;gap:10px}
+.add{width:36px;height:36px;border-radius:50%;background:var(--c3);display:grid;place-items:center;flex:none;font-size:20px;color:#D4D4D8}
+.cmd input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px}
+.cmd input::placeholder{color:#7A7A82}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:var(--c3);font-size:13px;color:#D4D4D8;white-space:nowrap;flex:none;transition:background .15s}.chip:hover{background:#2A2A30}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--kw);box-shadow:0 0 8px var(--kw)}
+.go{align-self:stretch;min-width:120px;border-radius:18px;background:linear-gradient(180deg,#E6FF73,var(--lime2));color:#0A0A0A;font-weight:800;font-size:15px;letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 26px rgba(212,255,58,.25)}
+/* sections */
+section.s{margin-top:clamp(40px,5vw,64px)}
+.sh{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em}h2 em{font-style:normal;color:var(--lime)}
+.sh p{margin:6px 0 0;color:var(--mut)}
+.filters{display:flex;gap:6px;padding:4px;border-radius:999px;background:var(--c1);margin-left:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}.filters button{padding:8px 14px;border-radius:999px;color:var(--mut);font-size:13.5px;white-space:nowrap}.filters .on{background:var(--c3);color:#fff}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,17vw,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.pc{scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;background:var(--c1);aspect-ratio:9/16;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.6)}.pc:hover img{transform:scale(1.06)}
+.pc .ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.pc b{font-size:15.5px;line-height:1.25}.pc small{color:#B4B4BC;font-size:12.5px}
+.bd{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:7px;font:700 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.bd.ok{background:var(--lime);color:#0A0A0A}.bd.live{background:var(--ko);color:#fff}.bd.k4{background:var(--blue);color:#fff}
+.pc .pl{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.25s}.pc:hover .pl{opacity:1;transform:none}
+.pc.wide{aspect-ratio:auto}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc{border-radius:22px;overflow:hidden;background:var(--c1);transition:transform .25s,box-shadow .25s}.sc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.sc .im{position:relative;aspect-ratio:16/9;overflow:hidden}.sc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.sc:hover img{transform:scale(1.06)}
+.sc .tx{padding:14px 16px 16px}.sc b{font-size:16px}.sc p{margin:4px 0 12px;color:var(--mut);font-size:13.5px}
+.use{width:100%;padding:11px;border-radius:12px;background:#fff;color:#000;font-weight:700;box-shadow:0 3px 0 rgba(255,255,255,.2)}
+.use.alt{background:var(--c3);color:#fff;box-shadow:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.card{border-radius:24px;background:var(--c1);padding:20px}
+.ck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cv{border-radius:16px;background:var(--c2);padding:14px}.cv small{display:block;color:var(--mut);font-size:12.5px}.cv strong{display:block;font-size:22px;font-weight:700;margin:4px 0 2px;letter-spacing:-.02em}.cv span{font-size:12.5px;color:var(--ok)}.cv.wa span{color:var(--wa)}
+.feed{display:flex;flex-direction:column;gap:2px}
+.fi{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:14px;transition:background .15s}.fi:hover{background:var(--c2)}
+.av{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#0A0A0A}
+.fi p{margin:0;font-size:14px;color:#E4E4E7}.fi p b{font-weight:600}.fi time{font:500 12px var(--mono);color:var(--dim)}
+.note{text-align:center;color:var(--dim);font-size:13px;margin:36px 0 0}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:900px){.nav{display:none}.hin{grid-template-columns:1fr}.team{justify-self:stretch;width:100%}.top .pill.m{display:none}}
+@media(max-width:560px){.steps span:not(.on){display:none}.steps span.on::before{content:'Fase: '}.grid4{grid-template-columns:1fr}.ck{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd{grid-template-columns:1fr}.go{min-height:46px}.top .pill{display:none}h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<header class="top">
+ <div class="logo"><i></i>Jarvis</div>
+ <nav class="nav"><a class="on" href="#">Comando</a><a href="#">Editor</a><a href="#">Controlli</a><a href="#">Progetti</a><a href="#">Stili</a></nav>
+ <span class="gap"></span>
+ <span class="pill m"><span class="dot"></span>Claude collegato</span>
+ <span class="pill"><span class="dot rec"></span>Motore al lavoro <span class="mini"><b></b></span></span>
+ <button class="cta">+ Nuovo video</button>
+</header>
+
+<section class="hero" aria-label="Lavoro in corso">
+ <video src="hero.mp4" autoplay muted loop playsinline></video>
+ <div class="hin">
+  <div>
+   <span class="live"><span class="dot rec"></span>Render 4K · fotogramma 300 di 420</span>
+   <h1>Jarvis sta montando<br><em>Lezione 02</em></h1>
+   <p class="sub">Stile verde · camera del tuo After Effects · 4K 60 fps · parole chiave #00FE38 con light sweep</p>
+   <div class="prog"><div class="bar"><b></b></div>
+    <div class="steps"><span class="done">Trascrizione</span><span class="done">Inquadrature</span><span class="done">Scritte</span><span class="done">Camera</span><span class="on">Render</span><span>Controlli</span><span>4K</span></div></div>
+   <div class="btns"><button class="bw">Apri nell'editor</button><button class="bg">▶ Guarda l'anteprima</button></div>
+  </div>
+  <aside class="team" aria-label="Team di agenti dal vivo">
+   <h3>Team dal vivo</h3>
+   <p class="now"><b>Grafico</b> sta scrivendo «super ricercata»</p>
+   <div class="tree" id="tree"></div>
+  </aside>
+ </div>
+</section>
+
+<section class="s">
+ <div class="sh"><div><h2>I tuoi <em>progetti</em></h2><p>Tocca un progetto per aprirlo nell'editor.</p></div>
+  <div class="filters"><button class="on">Tutti</button><button>Lezioni</button><button>Reel</button><button>Spot</button><button>In lavorazione</button></div></div>
+ <div class="rail" id="rail"></div>
+</section>
+
+<section class="s">
+ <div class="sh"><div><h2>Stili <em>pronti</em></h2><p>Ogni stile è misurato su un tuo render o su un riferimento.</p></div></div>
+ <div class="grid4" id="styles"></div>
+</section>
+
+<section class="s two">
+ <div class="card"><div class="sh" style="margin-bottom:14px"><div><h2 style="font-size:30px">Ultimi <em>controlli</em></h2><p>Lezione 02 · prima della consegna</p></div></div><div class="ck" id="checks"></div></div>
+ <div class="card"><div class="sh" style="margin-bottom:8px"><div><h2 style="font-size:30px">Attività <em>del team</em></h2><p>Cosa hanno fatto gli agenti, in ordine</p></div></div><div class="feed" id="feed"></div></div>
+</section>
+<p class="note">Mockup: schermata ferma con i dati veri della lezione 02. Le funzioni di oggi restano, cambia l'aspetto.</p>
+</div>
+
+<div class="cmd" role="search">
+ <div class="in"><div class="q"><span class="add" aria-hidden="true">+</span><input id="cq" placeholder="Dì a Jarvis cosa montare, o trascina qui il tuo video…" aria-label="Comando a Jarvis"></div>
+  <div class="chips"><span class="chip">Studio verde ▾</span><span class="chip"><i></i>Parole chiave</span><span class="chip">Light sweep · on</span><span class="chip">4K · 60 fps</span><span class="chip">Italiano</span><span class="chip">−14 LUFS</span><span class="chip">Niente musica</span></div></div>
+ <button class="go">MONTA</button>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// team tree: real hierarchy of the engine (JARVIS, 4 heads, operators)
+const heads=[['Regista','#A78BFA'],['Montaggio','#6F9BFF'],['Audio','#2BD96B'],['Controllo','#FFC94D']];
+const ops=[[0,'Sceneggiatore','done'],[0,'Analista','wait'],[1,'Trascrittore','done'],[1,'Camera','done'],[1,'Grafico','work'],[1,'Tagliatore','done'],[2,'Mixer','done'],[2,'Sound','wait'],[3,'Sincro','wait'],[3,'Safe zone','wait'],[3,'Audio','wait']];
+const W=400,H=210,cx=W/2;let g='';const hx=heads.map((h,i)=>40+i*(W-80)/3);
+heads.forEach((h,i)=>{g+=`<path class="edge${i===1?' flow':''}" d="M${cx} 34 C${cx} 70 ${hx[i]} 60 ${hx[i]} 92"/>`});
+const opx={};ops.forEach((o,j)=>{const sib=ops.filter(x=>x[0]===o[0]);const k=sib.indexOf(o);const x=hx[o[0]]+(k-(sib.length-1)/2)*30;opx[j]=x;g+=`<path class="edge${o[2]==='work'?' flow':''}" d="M${hx[o[0]]} 104 C${hx[o[0]]} 140 ${x} 136 ${x} 168"/>`});
+g+=`<g class="nd work"><circle cx="${cx}" cy="22" r="16" fill="#D4FF3A"/><circle class="ring" cx="${cx}" cy="22" r="16"/><text x="${cx}" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#0A0A0A">J</text></g>`;
+heads.forEach((h,i)=>{g+=`<g class="nd${i===1?' work':''}"><circle cx="${hx[i]}" cy="98" r="11" fill="${h[1]}"/><circle class="ring" cx="${hx[i]}" cy="98" r="11"/><text x="${hx[i]}" y="124" text-anchor="middle" font-size="11" fill="#C8C8CD">${h[0]}</text></g>`});
+ops.forEach((o,j)=>{const c=o[2]==='work'?'#D4FF3A':o[2]==='done'?'#3B3B42':'#26262B';g+=`<g class="nd${o[2]==='work'?' work':''}"><circle cx="${opx[j]}" cy="174" r="7" fill="${c}" stroke="${o[2]==='done'?'#2BD96B':'none'}" stroke-width="1.5"/><circle class="ring" cx="${opx[j]}" cy="174" r="7"/></g>`});
+g+=`<text x="${opx[4]}" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#D4FF3A">Grafico</text>`;
+document.getElementById('tree').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="JARVIS in alto, quattro capi reparto e gli agenti sotto; il Grafico sta lavorando">${g}</svg>`;
+// projects: real videos of the project folder
+const P=[['p_lezione-studio-verde-4k.jpg','Lezione 02 · stile verde','7 s · camera AE','live','In lavoro',1],['p_superpowers-1080.jpg','Superpowers','21 s · motion design','ok','Pubblicato'],['p_bitcoin-ai-4k.jpg','Bitcoin × AI','33 s · motion design','k4','4K'],['p_amazon-concept-4k.jpg','Amazon · spec ad','21 s · spot','k4','4K'],['p_spot-mcdonalds-concept.jpg','Fast food · spot','18 s · spot','',''],['p_instagram-chiude-3d.jpg','Instagram chiude?','38 s · 3D','',''],['p_motion-v2-1080.jpg','Motion v2','20 s · motion design','',''],['p_claude-film-1080.jpg','Claude film','26 s · trailer','','',1]];
+document.getElementById('rail').innerHTML=P.map(p=>`<article class="pc"><img src="${esc(p[0])}" alt="" style="${p[5]?'object-position:50% 40%':''}">${p[3]?`<span class="bd ${p[3]}">${esc(p[4])}</span>`:''}<span class="pl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z" fill="#000"/></svg></span><div class="ov"><b>${esc(p[1])}</b><small>${esc(p[2])}</small></div></article>`).join('');
+const ST=[['s_lezione-02-live-4k.jpg','Studio verde','Il tuo: SF Pro, verde neon, light sweep, camera AE','Approvato',1],['s_test-titolo-elegante-anteprima.jpg','Titolo elegante','Serif corsivo oro che si accende','Da rifinire'],['s_test-hormozi-anteprima.jpg','Hormozi','Didascalie bianche e rosse, due righe','Da rifinire'],['s_test-neon-titoli-anteprima.jpg','Neon titoli','Titoli al neon e parole a scomparsa','Da rifinire']];
+document.getElementById('styles').innerHTML=ST.map(s=>`<article class="sc"><div class="im"><img src="${esc(s[0])}" alt=""><span class="bd ${s[4]?'ok':''}">${esc(s[3])}</span></div><div class="tx"><b>${esc(s[1])}</b><p>${esc(s[2])}</p><button class="use ${s[4]?'':'alt'}">${s[4]?'Usa per il prossimo video':'Apri lo stile'}</button></div></article>`).join('');
+const C=[['Scritte a tempo','0,07 s','scarto massimo · OK'],['Tempo di lettura','0,79 s','3 blocchi corti · avviso',1],['Faccia libera','0','sovrapposizioni · OK'],['Safe zone','Dentro','OK'],['Secondi fermi','0 su 6','OK'],['Volume','−14,0','LUFS · picco −1,5 dB']];
+document.getElementById('checks').innerHTML=C.map(c=>`<div class="cv${c[3]?' wa':''}"><small>${esc(c[0])}</small><strong>${esc(c[1])}</strong><span>${esc(c[2])}</span></div>`).join('');
+const F=[['J','#D4FF3A','<b>JARVIS</b> ha esportato il 4K (28,2 MB)','09:52'],['C','#FFC94D','<b>Controllo qualità</b>: formato 3840×2160 · 60 fps','09:52'],['A','#2BD96B','<b>Controllo audio</b>: −14,0 LUFS, picco −1,5 dB','09:52'],['S','#FFC94D','<b>Safe zone</b>: scritte fuori dalla faccia','09:52'],['M','#6F9BFF','<b>Capo montaggio</b>: video unito, 60 fps','09:52'],['G','#6F9BFF','<b>Grafico</b>: 420 fotogrammi di scritte in 435 s','09:48']];
+document.getElementById('feed').innerHTML=F.map(f=>`<div class="fi"><span class="av" style="background:${f[1]}">${f[0]}</span><p>${f[2]}</p><time>${f[3]}</time></div>`).join('');
+}
+</script></body></html>
