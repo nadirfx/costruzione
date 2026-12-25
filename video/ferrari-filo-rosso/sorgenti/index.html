@@ -212,5 +212,17 @@ function seek(t){
   const v=fx.createRadialGradient(540,900,500,540,900,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${0.10+0.25*dark})`);fx.fillStyle=v;fx.fillRect(0,0,1080,1920);
 }
 window.seek=seek;window.TOTAL=TOTAL;
+// timing of the visual hits, used by the sound design (same delays as seek())
+window.events=()=>{const ev=[];S.forEach((s,si)=>{let d=si===0?-0.95:0.06;s.items.forEach(it=>{
+  if(it.lead){d+=0.017*it.lead.length+.08}
+  else if(it.kw||it.num){ev.push(['kw',s.t+d,(it.kw||it.num).length]);d+=.16}
+  else if(it.sub){d+=.1}
+  else if(it.count){ev.push(['count',s.t+d]);d+=.2}
+  else if(it.mot){ev.push(['mot',s.t+d]);d+=.45}
+  else if(it.prod){ev.push(['prod',s.t+d]);d+=.15}
+  else if(it.bars){it.bars.forEach((b,k)=>ev.push(['bar',s.t+d+.15+k*.18]))}
+  else if(it.stairs){ev.push(['stairs',s.t+d-.1])}
+  else if(it.pills){it.pills.forEach((p,k)=>ev.push(['pill',s.t+d+k*.95]))}
+  else if(it.cta){ev.push(['cta',s.t+1.9])}});ev.push(['scene',s.t,s.dark?1:0])});return ev};
 document.fonts.ready.then(()=>{layout();seek(0);window.ready=true});
 </script></body></html>

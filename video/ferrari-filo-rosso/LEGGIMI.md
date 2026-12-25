@@ -1,6 +1,6 @@
 # Ferrari · stile Filo rosso (prova, senza voce)
 
-- File: `ferrari-filo-rosso-4k.mp4`, 2160×3840, 60 fps, 34 s, traccia audio muta (la musica la aggiunge l'utente).
+- File: `ferrari-filo-rosso-4k.mp4`, 2160×3840, 60 fps, 34 s, sound design di soli effetti (niente musica), −14,8 LUFS, picco −1,4 dB. Effetti generati da `sorgenti/sfx.py` sui tempi esatti delle animazioni (`sorgenti/events.json`): whoosh sul filo, colpo sotto ogni parola chiave, tic delle lettere e dei contatori, boom sugli schermi neri, riser e campanello sulla CTA.
 - Sorgente: `sorgenti/index.html` (ogni fotogramma è calcolato dal tempo, render con Playwright). I font Apple vanno in `sorgenti/fonts/` (non nel repo).
 - Stile: analisi in `docs/analisi-faceless-filo-rosso.md`.
 
