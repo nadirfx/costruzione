@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Ferrari · Filo rosso</title>
+<style>
+@font-face{font-family:NYI;src:url(fonts/NewYorkMedium-RegularItalic.otf)}
+@font-face{font-family:NYB;src:url(fonts/NewYorkLarge-HeavyItalic.otf)}
+@font-face{font-family:SFB;src:url(fonts/SF-Pro-Display-Black.otf)}
+@font-face{font-family:SFH;src:url(fonts/SF-Pro-Display-Heavy.otf)}
+@font-face{font-family:SFS;src:url(fonts/SF-Pro-Display-Semibold.otf)}
+@font-face{font-family:SFM;src:url(fonts/SF-Pro-Display-Medium.otf)}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F3F2EF}
+#bg,#fx{position:absolute;inset:0;width:1080px;height:1920px}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+.sc{position:absolute;width:1080px;height:1920px;left:0;top:0;transform-origin:540px 860px}
+.it{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.lead{font-family:NYI;font-size:70px;color:#1b1b1d;letter-spacing:-.5px}
+.kw{font-family:SFB;font-size:150px;line-height:1;letter-spacing:-3px;text-transform:uppercase}
+.num{font-family:SFB;line-height:1;letter-spacing:-6px;color:#111}
+.sub{font-family:NYI;font-size:54px;color:#2b2b2e}
+.small{font-family:SFS;font-size:30px;color:#8b8b90;letter-spacing:.5px}
+.mot{font-family:SFH;font-size:34px;letter-spacing:16px;color:#141414;padding-left:16px}
+.ch{display:inline-block;will-change:transform,filter,opacity}
+.prod{position:absolute;left:0;width:1080px;display:flex;justify-content:center}
+.pill{position:absolute;left:70px;width:940px;height:132px;border-radius:66px;display:flex;align-items:center;justify-content:center;font-family:SFS;font-size:64px}
+.bar{position:absolute;left:150px;height:58px;border-radius:30px}
+.blab{position:absolute;left:150px;font-family:NYI;font-size:44px;color:#333}
+.bval{position:absolute;font-family:SFH;font-size:46px}
+#thread{position:absolute;left:0;top:0;overflow:visible}
+</style></head><body>
+<div id="stage"><canvas id="bg" width="1080" height="1920"></canvas>
+<div id="world"><svg id="thread" width="1" height="1"></svg></div>
+<canvas id="fx" width="1080" height="1920"></canvas></div>
+<script>
+const RED='#D3122B',INK='#111113';
+const TOTAL=34.0;
+const ease={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out:t=>1-Math.pow(1-t,3),out5:t=>1-Math.pow(1-t,5),in:t=>t*t*t,ios:t=>-(Math.cos(Math.PI*t)-1)/2};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pr=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,u)=>a+(b-a)*u;
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+// ---------- product drawings (original, generic) ----------
+function car(kind,w){
+  const P={
+   wedge:{c1:'#FF9A2E',c2:'#C25A00',body:'M12,96 L44,72 L150,54 L246,40 L300,42 L368,62 L392,78 L394,96 Z',win:'M156,56 L244,44 L284,47 L298,58 L172,63 Z',w:[92,318]},
+   curvy:{c1:'#F0353F',c2:'#9C0D17',body:'M8,96 C10,80 30,71 72,66 C112,61 142,45 190,41 C240,37 272,45 302,58 C342,62 382,66 392,80 L394,96 Z',win:'M162,57 C186,45 230,43 266,51 L280,61 Z',w:[90,320]},
+   hyper:{c1:'#E0202E',c2:'#7E0811',body:'M6,98 C22,82 62,75 112,70 C152,52 210,45 252,47 C292,51 322,61 352,64 L386,64 L390,54 L398,54 L397,98 Z',win:'M168,60 C194,50 236,48 270,55 L284,64 Z',w:[94,326]}}[kind];
+  const id='g'+Math.random().toString(36).slice(2,7);
+  return `<svg width="${w}" height="${w*0.34}" viewBox="0 0 400 136" style="overflow:visible">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.c1}"/><stop offset="1" stop-color="${P.c2}"/></linearGradient>
+  <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="${id}b"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <ellipse cx="200" cy="120" rx="196" ry="12" fill="#000" opacity=".22" filter="url(#${id}b)"/>
+  <path d="${P.body}" fill="url(#${id})"/>
+  <path d="${P.body}" fill="url(#${id}s)" opacity=".35" transform="translate(0,-4) scale(1,.55) translate(0,40)"/>
+  <path d="${P.win}" fill="#1a1d22"/><path d="${P.win}" fill="#9fb3c8" opacity=".25" transform="translate(6,1) scale(.92,.6) translate(10,30)"/>
+  ${P.w.map(x=>`<circle cx="${x}" cy="96" r="25" fill="#111"/><circle cx="${x}" cy="96" r="15" fill="#3a3c40"/><circle cx="${x}" cy="96" r="5" fill="#888"/>`).join('')}
+  </svg>`}
+function hourglass(){return `<svg width="390" height="546" viewBox="0 0 300 420">
+  <defs><linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#5a2a18"/><stop offset=".5" stop-color="#8a4a2c"/><stop offset="1" stop-color="#4a2012"/></linearGradient></defs>
+  <rect x="30" y="10" width="240" height="30" rx="8" fill="url(#hw)"/><rect x="30" y="380" width="240" height="30" rx="8" fill="url(#hw)"/>
+  <rect x="44" y="40" width="12" height="340" fill="url(#hw)"/><rect x="244" y="40" width="12" height="340" fill="url(#hw)"/>
+  <path d="M70,40 C70,150 140,170 146,210 C140,250 70,270 70,380 L230,380 C230,270 160,250 154,210 C160,170 230,150 230,40 Z" fill="#dfe7ec" fill-opacity=".45" stroke="#8f9ba3" stroke-width="5"/>
+  <path id="sandT" fill="${RED}"/><path id="sandB" fill="${RED}"/><rect id="sandS" x="148" y="210" width="4" height="0" fill="${RED}"/>
+  </svg>`}
+
+// ---------- scenes ----------
+// each: t (start), p (world pos), kind 'light'|'dark', items
+const S=[
+ {t:0.00,p:[0,0],items:[{lead:'questa è una',y:470},{kw:'LAMBORGHINI',y:560,c:INK},{prod:car('wedge',960),y:900,from:'right'}]},
+ {t:1.70,p:[60,-1300],items:[{lead:'e questa è una',y:470},{kw:'FERRARI',y:560,c:RED,size:180},{prod:car('curvy',960),y:920,from:'left'}]},
+ {t:3.40,p:[980,-1420],items:[{lead:'ma c\'è una cosa che',y:640},{kw:'NON TORNA',y:730,c:INK,size:170}]},
+ {t:4.95,p:[980,-2720],items:[{lead:'Ferrari vende',y:360},{count:[0,2893],pre:'+',y:450,size:230,c:RED},{sub:'auto in più',y:700},
+    {bars:[['Lamborghini','10.747',10747,INK],['Ferrari','13.640',13640,RED]],max:13640,y:900}]},
+ {t:7.25,p:[1900,-2840],items:[{lead:'ma incassa',y:360},{kw:'×2,2',y:450,c:RED,size:260},
+    {bars:[['Lamborghini','3,2 mld €',3.20,INK],['Ferrari','7,1 mld €',7.146,RED]],max:7.146,y:900},{small:'Risultati 2025 di Ferrari e Lamborghini',y:1260}]},
+ {t:9.45,p:[1900,-4140],items:[{lead:'e i motivi sono',y:430},{num:'3',y:520,size:520},{sub:'precisi',y:1080}]},
+ {t:11.10,p:[2820,-4260],items:[{mot:1,y:330},{lead:'il numero',y:820},{kw:'LIMITATO',y:910,c:RED,size:170}]},
+ {t:13.10,p:[2820,-5560],items:[{lead:'ordini già pieni fino al',y:520},{count:[2020,2027],y:610,size:300,c:INK,plain:true},{small:'Ferrari, conti del primo semestre 2026',y:1000}]},
+ {t:15.10,p:[3740,-5680],items:[{lead:'devi',y:320},{kw:'ASPETTARE',y:400,c:INK,size:160},{prod:hourglass(),y:640,hg:true}]},
+ {t:17.10,dark:true,p:[3740,-6980],items:[{pills:['e più aspetti','più la desideri'],y:760}]},
+ {t:19.10,p:[4660,-7100],items:[{mot:2,y:330},{lead:'la Ferrari',y:820},{kw:'DELLE FERRARI',y:910,c:RED,size:140}]},
+ {t:21.10,p:[4660,-8400],items:[{kw:'F80',y:330,c:INK,size:220},{count:[0,3600000],post:' €',y:590,size:120,c:RED},{prod:car('hyper',980),y:880,from:'right'}]},
+ {t:23.20,p:[5580,-8520],items:[{num:'799',y:380,size:330},{kw:'PEZZI',y:740,c:INK,size:120},{sub:'e le richieste erano il triplo',y:900}]},
+ {t:25.30,p:[5580,-9820],items:[{lead:'ogni Ferrari è un',y:330},{kw:'GRADINO',y:420,c:RED,size:180},{stairs:true,y:700}]},
+ {t:27.40,p:[6500,-9940],items:[{mot:3,y:330},{lead:'non vende solo',y:820},{kw:'AUTO',y:910,c:INK,size:200}]},
+ {t:29.30,p:[6500,-11240],items:[{lead:'sponsor, Formula 1 e marchio',y:480},{count:[0,670],post:' mln €',y:570,size:200,c:RED},{small:'solo nel 2024',y:820}]},
+ {t:31.30,dark:true,p:[7420,-11360],items:[{pills:['Ferrari non vende auto','vende l\'attesa'],y:620},{cta:true,y:1060}]},
+];
+S.forEach((s,i)=>{s.end=i+1<S.length?S[i+1].t:TOTAL+1});
+
+// ---------- build DOM ----------
+const world=document.getElementById('world');
+function chars(txt){return [...txt].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('')}
+S.forEach((s,si)=>{
+  const el=document.createElement('div');el.className='sc';el.style.left=s.p[0]+'px';el.style.top=s.p[1]+'px';
+  let h='';
+  s.items.forEach((it,ii)=>{
+    const id=`s${si}i${ii}`;if(!it._y){it._y=1;it.y+=110}
+    if(it.lead)h+=`<div class="it lead" id="${id}" style="top:${it.y}px"><span class="w">${chars(it.lead)}</span></div>`;
+    if(it.kw)h+=`<div class="it kw" id="${id}" style="top:${it.y}px;color:${it.c};font-size:${it.size||150}px"><span class="w">${chars(it.kw)}</span></div>`;
+    if(it.num)h+=`<div class="it num" id="${id}" style="top:${it.y}px;font-size:${it.size}px"><span class="w">${chars(it.num)}</span></div>`;
+    if(it.count)h+=`<div class="it num" id="${id}" style="top:${it.y}px;font-size:${it.size}px;color:${it.c}"><span class="w"></span></div>`;
+    if(it.sub)h+=`<div class="it sub" id="${id}" style="top:${it.y}px"><span class="w">${chars(it.sub)}</span></div>`;
+    if(it.small)h+=`<div class="it small" id="${id}" style="top:${it.y}px"><span class="w">${it.small}</span></div>`;
+    if(it.mot)h+=`<div class="it" id="${id}" style="top:${it.y}px"><div class="mot">MOTIVO</div><div style="font-family:NYB;font-size:300px;line-height:1.05;color:#141414">${it.mot}</div><div class="uln" style="margin:6px auto 0;width:250px;height:5px;background:#141414;transform-origin:center"></div></div>`;
+    if(it.prod)h+=`<div class="prod" id="${id}" style="top:${it.y}px">${it.prod}</div>`;
+    if(it.bars){it.bars.forEach((b,k)=>{const y=it.y+k*150;h+=`<div class="blab" id="${id}l${k}" style="top:${y-58}px">${b[0]}</div><div class="bar" id="${id}b${k}" style="top:${y}px;background:${b[3]};width:0"></div><div class="bval" id="${id}v${k}" style="top:${y+2}px;color:${b[3]}">${b[1]}</div>`})}
+    if(it.stairs)h+=`<svg id="${id}" style="position:absolute;left:140px;top:${it.y}px;overflow:visible" width="800" height="560" viewBox="0 0 800 560"><path id="${id}p" d="M0,540 H160 V430 H320 V320 H480 V210 H640 V100 H800" fill="none" stroke="#141414" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g id="${id}c">${car('hyper',260).replace('<svg ','<svg x="-130" y="-90" ')}</g></svg>`;
+    if(it.pills)it.pills.forEach((p,k)=>{h+=`<div class="pill" id="${id}p${k}" style="top:${it.y}px">${p}</div>`});
+    if(it.cta)h+=`<div class="it" id="${id}" style="top:${it.y}px"><div style="font-family:SFB;font-size:92px;color:#fff;letter-spacing:-2px">SEGUI <span style="color:${RED}">@nadirdesign.ai</span></div><div style="font-family:NYI;font-size:50px;color:#bdbdc2;margin-top:18px">per il prossimo · animato con Claude</div><div style="font-family:SFS;font-size:26px;color:#6e6e74;margin-top:60px">Fonti: risultati ufficiali Ferrari (2024, 2025, 1° sem. 2026) e Lamborghini (2025)</div></div>`;
+  });
+  el.innerHTML=h;world.appendChild(el);s.el=el;
+});
+const thread=document.getElementById('thread');
+thread.innerHTML='<path id="th" fill="none" stroke="#9E1020" stroke-width="5" stroke-linecap="round"/><circle id="tip" r="8" fill="#7E0A16"/><circle id="tip2" r="18" fill="#D3122B" opacity=".18"/>';
+
+// fit and anchors (after fonts load)
+function layout(){
+  S.forEach((s,si)=>{
+    s.items.forEach((it,ii)=>{const e=document.getElementById(`s${si}i${ii}`);if(!e)return;
+      if(it.kw||it.num||it.count){const w=e.querySelector('.w');if(it.count){w.textContent=(it.pre||'')+(it.plain?it.count[1]:fmt(it.count[1]))+(it.post||'')}
+        let fs=parseFloat(e.style.fontSize);while(w.offsetWidth>940&&fs>40){fs-=4;e.style.fontSize=fs+'px'}}});
+    // anchors: in = left of first text line, out = right end of the last text line
+    const txt=s.items.map((it,ii)=>[it,document.getElementById(`s${si}i${ii}`)]).filter(([it,e])=>e&&(it.lead||it.kw||it.num||it.count||it.sub||it.mot));
+    if(txt.length){const f=txt[0][1].querySelector('.w')||txt[0][1].firstElementChild,l=txt[txt.length-1][1].querySelector('.w')||txt[txt.length-1][1].firstElementChild;
+      s.ain=[f.offsetLeft-30+ (txt[0][1].offsetLeft||0), txt[0][1].offsetTop+txt[0][1].offsetHeight*0.55];
+      s.aout=[l.offsetLeft+l.offsetWidth+24,txt[txt.length-1][1].offsetTop+txt[txt.length-1][1].offsetHeight*0.62];}
+    else{s.ain=[160,s.items[0].y+60];s.aout=[920,s.items[0].y+300]}
+  });
+}
+
+// ---------- camera ----------
+const TR=0.62;          // transition length
+function camAt(t){
+  for(let i=0;i<S.length;i++){const s=S[i],n=S[i+1];
+    const tEnd=n?n.t-TR*0.7:TOTAL+5;
+    if(t<tEnd||!n){const hold=Math.max(.01,tEnd-s.t);const d=n?[(n.p[0]-s.p[0])*.05,(n.p[1]-s.p[1])*.05]:[0,-30];
+      const u=cl((t-s.t)/hold);return [s.p[0]+d[0]*u,s.p[1]+d[1]*u,1+0.035*u]}
+    if(t<n.t+TR*0.3){const u=ease.io(pr(t,tEnd,n.t+TR*0.3));const d=[(n.p[0]-s.p[0])*.05,(n.p[1]-s.p[1])*.05];
+      return [lerp(s.p[0]+d[0],n.p[0],u),lerp(s.p[1]+d[1],n.p[1],u),lerp(1.035,1,u)]}
+  }
+  return [0,0,1]}
+
+// ---------- background: perspective dot plane (parallax 0.22) + warm glow ----------
+const bg=document.getElementById('bg').getContext('2d');
+function drawBG(cam,dark){
+  const W=1080,H=1920;bg.fillStyle=dark>0?mix('#F3F2EF','#09090A',dark):'#F3F2EF';bg.fillRect(0,0,W,H);
+  const g=bg.createRadialGradient(540,900,50,540,900,1100);g.addColorStop(0,`rgba(255,236,214,${.55*(1-dark)})`);g.addColorStop(1,'rgba(255,236,214,0)');bg.fillStyle=g;bg.fillRect(0,0,W,H);
+  if(dark>.98)return;
+  const ox=-cam[0]*0.22,oy=-cam[1]*0.22,SP=46;
+  for(let r=-2;r<46;r++){const yy=((r*SP+oy)%(46*SP)+46*SP)%(46*SP)-SP;
+    const persp=0.45+0.8*(yy/H);const a=(0.16+0.3*(yy/H))*(1-dark);if(a<=0)continue;bg.fillStyle=`rgba(150,140,140,${a})`;
+    for(let c=-2;c<26;c++){let xx=((c*SP+ox)%(26*SP)+26*SP)%(26*SP)-SP;xx=540+(xx-540)*(0.75+0.4*persp);bg.beginPath();bg.arc(xx,yy,2.1*persp,0,6.283);bg.fill()}}
+}
+function mix(a,b,u){const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));return `rgb(${pa.map((v,i)=>Math.round(lerp(v,pb[i],u))).join(',')})`}
+
+// ---------- per-frame ----------
+function typeIn(w,lt,step,big){const cs=w.querySelectorAll('.ch');cs.forEach((c,k)=>{const u=pr(lt,k*step,k*step+(big?.22:.16));const e=ease.out(u);
+  c.style.opacity=cl(u*1.6);c.style.filter=u<1?`blur(${(1-e)*(big?14:8)}px)`:'none';c.style.transform=`translate(${(1-e)*(big?34:14)}px,${(1-e)*(big?6:4)}px) scale(${1+(1-e)*(big?.28:.1)})`})}
+function seek(t){
+  const cam=camAt(t);
+  let dark=0;S.forEach(s=>{if(s.dark){dark=Math.max(dark,pr(t,s.t-.25,s.t)*(1-pr(t,s.end-.35,s.end-.05)))}});
+  if(S[S.length-1].dark&&t>=S[S.length-1].t)dark=pr(t,S[S.length-1].t-.25,S[S.length-1].t);
+  drawBG(cam,dark);
+  world.style.transform=`translate(540px,860px) scale(${cam[2]}) translate(${-cam[0]-540}px,${-cam[1]-860}px)`;
+  S.forEach((s,si)=>{
+    const vis=t>s.t-0.6&&t<s.end+0.8;s.el.style.display=vis?'block':'none';if(!vis)return;
+    const lt=t-s.t;const lv=pr(t,s.end-TR*0.55,s.end+0.45);const le=ease.io(lv);
+    s.el.style.opacity=1-le;s.el.style.filter=le>0.01?`blur(${le*12}px)`:'none';s.el.style.transform=`scale(${1-0.16*le})`;
+    let d=si===0?-0.95:0.06;   // first scene: hook already moving at frame 0
+    s.items.forEach((it,ii)=>{const e=document.getElementById(`s${si}i${ii}`);
+      if(it.lead){typeIn(e.querySelector('.w'),lt-d,.017,false);d+=0.017*it.lead.length+.08}
+      else if(it.kw||it.num){typeIn(e.querySelector('.w'),lt-d,(it.num?.06:.034),true);d+=.16}
+      else if(it.sub){typeIn(e.querySelector('.w'),lt-d,.022,false);d+=.1}
+      else if(it.small){const u=ease.out(pr(lt,d+.2,d+.6));e.style.opacity=u;e.style.transform=`translateY(${(1-u)*14}px)`}
+      else if(it.count){const u=pr(lt,d,d+1.0);const v=lerp(it.count[0],it.count[1],ease.out5(u));const w=e.querySelector('.w');w.textContent=(it.pre||'')+(it.plain?Math.round(v):fmt(v))+(it.post||'');
+        const a=ease.out(pr(lt,d,d+.25));e.style.opacity=a;e.style.filter=a<1?`blur(${(1-a)*14}px)`:'none';e.style.transform=`scale(${1.18-.18*a})`;d+=.2}
+      else if(it.mot){const u=ease.out(pr(lt,d,d+.45));e.style.opacity=u;e.style.transform=`translateY(${(1-u)*40}px)`;e.style.filter=u<1?`blur(${(1-u)*10}px)`:'none';
+        e.querySelector('.uln').style.transform=`scaleX(${ease.out(pr(lt,d+.25,d+.7))})`;d+=.45}
+      else if(it.prod){const u=ease.out5(pr(lt,d,d+.8));const dir=it.from==='left'?-1:it.from==='right'?1:0;
+        const px=(cam[0]-s.p[0])*0.18,py=(cam[1]-s.p[1])*0.18;   // fake 3D: the object sits deeper than the text
+        e.style.opacity=cl(u*1.4);e.style.transform=`translate(${dir*(1-u)*420+px}px,${(dir?0:(1-u)*120)+py}px) scale(${.9+.1*u})`;e.style.filter=u<1?`blur(${(1-u)*10}px)`:'none';
+        if(it.hg){const k=pr(lt,d+.2,s.end-s.t);const top=1-k,bot=k;
+          const yT=60+130*(1-top);document.getElementById('sandT').setAttribute('d',`M${150-75*top},${yT} L${150+75*top},${yT} L150,206 Z`);
+          document.getElementById('sandB').setAttribute('d',`M${150-78*Math.sqrt(bot)},378 L${150+78*Math.sqrt(bot)},378 L150,${378-110*bot} Z`);
+          document.getElementById('sandS').setAttribute('height',k>0&&k<1?168:0);e.style.transform+=` rotate(${Math.sin(lt*1.4)*2}deg)`}
+        d+=.15}
+      else if(it.bars){it.bars.forEach((b,k)=>{const u=ease.out5(pr(lt,d+.15+k*.18,d+.95+k*.18));const W=(b[2]/it.max)*620;
+        document.getElementById(`s${si}i${ii}b${k}`).style.width=(W*u)+'px';const v=document.getElementById(`s${si}i${ii}v${k}`);v.style.left=(150+W*u+22)+'px';v.style.opacity=pr(lt,d+.5+k*.18,d+.8+k*.18);
+        const l=document.getElementById(`s${si}i${ii}l${k}`);l.style.opacity=ease.out(pr(lt,d+k*.18,d+.3+k*.18))})}
+      else if(it.stairs){const p=document.getElementById(`s${si}i${ii}p`);const L=p.getTotalLength();const u=ease.ios(pr(lt,d-.1,d+.95));p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-u);
+        const pt=p.getPointAtLength(Math.max(1,L*u));const cg=document.getElementById(`s${si}i${ii}c`);cg.setAttribute('transform',`translate(${pt.x},${pt.y-4})`);cg.style.opacity=cl(u*6)}
+      else if(it.pills){it.pills.forEach((_,k)=>{const pe=document.getElementById(`s${si}i${ii}p${k}`);const st=d+k*0.95;const a=ease.out(pr(lt,st,st+.35));
+        const up=k<it.pills.length-1?ease.io(pr(lt,st+.95,st+1.3)):0;
+        pe.style.opacity=a*(1-.55*up);pe.style.transform=`translateY(${(1-a)*60-up*128}px) scale(${1-.16*up})`;
+        pe.style.background=`rgba(255,255,255,${.10*(1-up)})`;pe.style.color=k===it.pills.length-1&&si===S.length-1?'#fff':'#fff';pe.style.filter=a<1?`blur(${(1-a)*8}px)`:'none'})}
+      else if(it.cta){const u=ease.out(pr(lt,1.9,2.4));e.style.opacity=u;e.style.transform=`translateY(${(1-u)*50}px) scale(${.96+.04*u})`;e.style.filter=u<1?`blur(${(1-u)*10}px)`:'none'}
+    });
+  });
+  // red thread between scenes
+  let drawn=false;const th=document.getElementById('th'),tip=document.getElementById('tip'),tip2=document.getElementById('tip2');
+  for(let i=0;i+1<S.length;i++){const a=S[i],b=S[i+1];if(b.dark||a.dark)continue;const t0=b.t-TR*0.9,t1=b.t+0.35;if(t<t0||t>t1+0.4)continue;
+    const A=[a.p[0]+a.aout[0],a.p[1]+a.aout[1]],B=[b.p[0]+b.ain[0],b.p[1]+b.ain[1]];
+    const dx=B[0]-A[0],dy=B[1]-A[1];const c1=[A[0]+dx*.15+dy*.18,A[1]+dy*.35-dx*.1],c2=[B[0]-dx*.35-dy*.12,B[1]-dy*.1+dx*.18];
+    th.setAttribute('d',`M${A[0]},${A[1]} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${B[0]},${B[1]}`);
+    const L=th.getTotalLength();const head=ease.io(pr(t,t0,t1));const tail=ease.io(pr(t,t0+.18,t1+.3));
+    th.style.strokeDasharray=`${Math.max(0,(head-tail)*L)} ${L*3}`;th.style.strokeDashoffset=-tail*L;
+    const P=th.getPointAtLength(head*L);tip.setAttribute('cx',P.x);tip.setAttribute('cy',P.y);tip2.setAttribute('cx',P.x);tip2.setAttribute('cy',P.y);
+    const op=1-pr(t,t1,t1+.35);th.style.opacity=op;tip.style.opacity=op;tip2.style.opacity=op*.18/.18;drawn=true;break}
+  if(!drawn){th.style.opacity=0;tip.style.opacity=0;tip2.style.opacity=0}
+  // vignette + grain
+  const fx=document.getElementById('fx').getContext('2d');fx.clearRect(0,0,1080,1920);
+  const v=fx.createRadialGradient(540,900,500,540,900,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${0.10+0.25*dark})`);fx.fillStyle=v;fx.fillRect(0,0,1080,1920);
+}
+window.seek=seek;window.TOTAL=TOTAL;
+document.fonts.ready.then(()=>{layout();seek(0);window.ready=true});
+</script></body></html>
