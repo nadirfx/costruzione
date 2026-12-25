@@ -56,6 +56,23 @@ for e in ev:
     elif kind=='cta': add(t-1.2,riser(1.2),0.18); add(t,chime(880),0.22); add(t,impact(0.9,60),0.35)
 for _,t,dk in scenes:
     if dk: add(t-0.08,boom(),0.55)
+def engine(dur=1.3,f0=55,f1=140):
+    n=int(dur*SR); t=np.arange(n)/SR; u=t/dur
+    f=f0+(f1-f0)*(1-np.exp(-u*4)); ph=2*np.pi*np.cumsum(f)/SR
+    saw=sum(np.sin(k*ph)/k for k in range(1,9)); grit=lp(rng.standard_normal(n),0.08)*0.4
+    e=np.minimum(1,u*8)*np.exp(-np.maximum(0,u-0.55)*5); y=(saw*0.5+grit)*e; return y/np.abs(y).max()
+prods=[e[1] for e in ev if e[0]=='prod']
+for k,t in enumerate(prods[:2]): add(max(0,t-0.1),engine(1.4,50+k*8,135+k*20),0.22,pan=(0.3 if k==0 else -0.3))
+# space: a short stereo room reverb on everything (makes the hits sound finished, not dry)
+ir_n=int(0.9*SR); ir_t=np.arange(ir_n)/SR
+irL=rng.standard_normal(ir_n)*np.exp(-ir_t*6.5); irR=rng.standard_normal(ir_n)*np.exp(-ir_t*6.5)
+irL[:int(0.012*SR)]=0; irR[:int(0.017*SR)]=0
+def conv(x,ir):
+    m=len(x)+len(ir); F=1<<(m-1).bit_length(); return np.fft.irfft(np.fft.rfft(x,F)*np.fft.rfft(ir,F),F)[:len(x)]
+wetL=conv(L,irL); wetR=conv(R,irR); k=0.16*np.abs(L).max()/(np.abs(wetL).max()+1e-9)
+L=L+wetL*k; R=R+wetR*k
+# gentle glue: soft clip
+L=np.tanh(L*1.4)/1.4; R=np.tanh(R*1.4)/1.4
 st=np.stack([L,R],1); st/=np.abs(st).max()+1e-9; st*=0.7
 import wave
 w=wave.open(sys.argv[1],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st*32767).astype('<i2').tobytes()); w.close()

@@ -38,6 +38,7 @@ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pr=(t,a,b)=>cl((t-a)/(b-a)),lerp
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 
 // ---------- product drawings (original, generic) ----------
+function photo(src,w,flip){return `<div style="position:relative;width:${w}px"><div style="position:absolute;left:8%;right:8%;bottom:-2%;height:9%;border-radius:50%;background:rgba(0,0,0,.34);filter:blur(22px)"></div><img src="${src}" style="position:relative;display:block;width:${w}px;transform:${flip?'scaleX(-1)':'none'};filter:drop-shadow(0 18px 22px rgba(0,0,0,.18))"></div>`}
 function car(kind,w){
   const P={
    wedge:{c1:'#FF9A2E',c2:'#C25A00',body:'M12,96 L44,72 L150,54 L246,40 L300,42 L368,62 L392,78 L394,96 Z',win:'M156,56 L244,44 L284,47 L298,58 L172,63 Z',w:[92,318]},
@@ -65,8 +66,8 @@ function hourglass(){return `<svg width="390" height="546" viewBox="0 0 300 420"
 // ---------- scenes ----------
 // each: t (start), p (world pos), kind 'light'|'dark', items
 const S=[
- {t:0.00,p:[0,0],items:[{lead:'questa è una',y:470},{kw:'LAMBORGHINI',y:560,c:INK},{prod:car('wedge',960),y:900,from:'right'}]},
- {t:1.70,p:[60,-1300],items:[{lead:'e questa è una',y:470},{kw:'FERRARI',y:560,c:RED,size:180},{prod:car('curvy',960),y:920,from:'left'}]},
+ {t:0.00,p:[0,0],items:[{lead:'questa è una',y:470},{kw:'LAMBORGHINI',y:560,c:INK},{prod:photo('img/lambo.png',960),y:860,from:'right'}]},
+ {t:1.70,p:[60,-1300],items:[{lead:'e questa è una',y:470},{kw:'FERRARI',y:560,c:RED,size:180},{prod:photo('img/ferrari.png',1000),y:900,from:'left'}]},
  {t:3.40,p:[980,-1420],items:[{lead:'ma c\'è una cosa che',y:640},{kw:'NON TORNA',y:730,c:INK,size:170}]},
  {t:4.95,p:[980,-2720],items:[{lead:'Ferrari vende',y:360},{count:[0,2893],pre:'+',y:450,size:230,c:RED},{sub:'auto in più',y:700},
     {bars:[['Lamborghini','10.747',10747,INK],['Ferrari','13.640',13640,RED]],max:13640,y:900}]},
@@ -78,7 +79,7 @@ const S=[
  {t:15.10,p:[3740,-5680],items:[{lead:'devi',y:320},{kw:'ASPETTARE',y:400,c:INK,size:160},{prod:hourglass(),y:640,hg:true}]},
  {t:17.10,dark:true,p:[3740,-6980],items:[{pills:['e più aspetti','più la desideri'],y:760}]},
  {t:19.10,p:[4660,-7100],items:[{mot:2,y:330},{lead:'la Ferrari',y:820},{kw:'DELLE FERRARI',y:910,c:RED,size:140}]},
- {t:21.10,p:[4660,-8400],items:[{kw:'F80',y:330,c:INK,size:220},{count:[0,3600000],post:' €',y:590,size:120,c:RED},{prod:car('hyper',980),y:880,from:'right'}]},
+ {t:21.10,p:[4660,-8400],items:[{lead:'la nuova',y:400},{kw:'F80',y:490,c:INK,size:300},{count:[0,3600000],post:' €',y:840,size:130,c:RED},{small:'1.200 CV · da 0 a 100 km/h in 2,15 s',y:1030}]},
  {t:23.20,p:[5580,-8520],items:[{num:'799',y:380,size:330},{kw:'PEZZI',y:740,c:INK,size:120},{sub:'e le richieste erano il triplo',y:900}]},
  {t:25.30,p:[5580,-9820],items:[{lead:'ogni Ferrari è un',y:330},{kw:'GRADINO',y:420,c:RED,size:180},{stairs:true,y:700}]},
  {t:27.40,p:[6500,-9940],items:[{mot:3,y:330},{lead:'non vende solo',y:820},{kw:'AUTO',y:910,c:INK,size:200}]},
@@ -104,7 +105,7 @@ S.forEach((s,si)=>{
     if(it.mot)h+=`<div class="it" id="${id}" style="top:${it.y}px"><div class="mot">MOTIVO</div><div style="font-family:NYB;font-size:300px;line-height:1.05;color:#141414">${it.mot}</div><div class="uln" style="margin:6px auto 0;width:250px;height:5px;background:#141414;transform-origin:center"></div></div>`;
     if(it.prod)h+=`<div class="prod" id="${id}" style="top:${it.y}px">${it.prod}</div>`;
     if(it.bars){it.bars.forEach((b,k)=>{const y=it.y+k*150;h+=`<div class="blab" id="${id}l${k}" style="top:${y-58}px">${b[0]}</div><div class="bar" id="${id}b${k}" style="top:${y}px;background:${b[3]};width:0"></div><div class="bval" id="${id}v${k}" style="top:${y+2}px;color:${b[3]}">${b[1]}</div>`})}
-    if(it.stairs)h+=`<svg id="${id}" style="position:absolute;left:140px;top:${it.y}px;overflow:visible" width="800" height="560" viewBox="0 0 800 560"><path id="${id}p" d="M0,540 H160 V430 H320 V320 H480 V210 H640 V100 H800" fill="none" stroke="#141414" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g id="${id}c">${car('hyper',260).replace('<svg ','<svg x="-130" y="-90" ')}</g></svg>`;
+    if(it.stairs)h+=`<svg id="${id}" style="position:absolute;left:140px;top:${it.y}px;overflow:visible" width="800" height="560" viewBox="0 0 800 560"><path id="${id}p" d="M0,540 H160 V430 H320 V320 H480 V210 H640 V100 H800" fill="none" stroke="#141414" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><g id="${id}c"><g transform="scale(-1,1)"><image href="img/ferrari.png" x="-150" y="-100" width="300" height="101"/></g></g></svg>`;
     if(it.pills)it.pills.forEach((p,k)=>{h+=`<div class="pill" id="${id}p${k}" style="top:${it.y}px">${p}</div>`});
     if(it.cta)h+=`<div class="it" id="${id}" style="top:${it.y}px"><div style="font-family:SFB;font-size:92px;color:#fff;letter-spacing:-2px">SEGUI <span style="color:${RED}">@nadirdesign.ai</span></div><div style="font-family:NYI;font-size:50px;color:#bdbdc2;margin-top:18px">per il prossimo · animato con Claude</div><div style="font-family:SFS;font-size:26px;color:#6e6e74;margin-top:60px">Fonti: risultati ufficiali Ferrari (2024, 2025, 1° sem. 2026) e Lamborghini (2025)</div></div>`;
   });
