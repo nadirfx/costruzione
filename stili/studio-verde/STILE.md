@@ -79,3 +79,8 @@ Richiesta dell'utente: deve esserci **sempre**, su ogni cambio di telecamera (la
 - **Ultimo taglio:** −4% prima del taglio, poi l'inquadratura larga si apre da 1,199× a 1,052× in 0,6 s.
 - **Scritte sul taglio:** il blocco non si spegne prima del taglio; resta pieno fino a +0,06 s e sparisce a +0,21 s (taglio di panoramica) o +0,13 → +0,33 s (verso l'inquadratura larga), scivolando con la stessa velocità della camera (nessun fermo).
 - Confronto motore/suo: zoom entro 0,01–0,02× su tutto il clip.
+
+## Zoom out sull'ultimo taglio (misurato sul suo After Effects, 26 dic 2026)
+- Prima del taglio: lo zoom out accelera (ease-in cubico) per 0,40 s, −4,2 %, e arriva al taglio a −0,49 % a fotogramma (60 fps).
+- Dopo il taglio: parte da 1,215× e continua alla stessa velocità (−0,6 % a fotogramma), picco a 0,06 s, fermo a 1,052× entro 0,6 s: s = 1,052 + 0,163·(1 + 7,81·τ)·e^(−10,5·τ).
+- Prima era 1,199× con velocità tripla subito dopo il taglio: l'utente lo vedeva come un piccolo scatto. Verificato sul 4K: scarto massimo 0,004 di zoom e 0,06 % a fotogramma.

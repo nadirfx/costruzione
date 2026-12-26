@@ -891,7 +891,10 @@ def cam_curve(meta, shots, plan, n, fps):
         if sh_ is shots[-1] and len(shots) > 1:   # last shot: pull back (measured "zoom out finale")
             # measured on the user's render: starts 14.7 % wider-than-final and settles in 0.6 s (ease-out)
             ck_ = float(plan.get('cutk', {}).get(str(len(shots) - 2), 1.0)) if STYLE.get('cut_move', True) else 1.0
-            s = (AE['z_end'] if ae else 1.0) + 0.147 * ck_ * (1 - eo(p(t, sh_['t0'], sh_['t0'] + 0.6)))
+            # measured on the user's AE render (25 dic): 1.215x right after the cut, the zoom keeps the speed it had
+            # before the cut (-0.6 %/frame), peaks at 0.06 s and settles by 0.6 s: g(tau) = (1 + 7.81 tau) e^(-10.5 tau)
+            tau = max(0.0, t - sh_['t0'])
+            s = (AE['z_end'] if ae else 1.0) + 0.163 * ck_ * (1 + 7.81 * tau) * math.exp(-10.5 * tau)
         for k in kws:   # a keyword zoom that is still returning at a cut carries on through it (no jump)
             if k['a'] <= t + 1e-6:
                 s += k.get('punch', 0.0 if ae else st['punch']) * eo(p(t, k['a'], k['a'] + st['punch_in'])) * (1 - eio(p(t, pout[id(k)], pout[id(k)] + st['punch_out'])))
@@ -905,9 +908,9 @@ def cam_curve(meta, shots, plan, n, fps):
             ck = plan.get('cutk', {})   # intensity per cut set in the editor (1 = as measured, 0 = off)
             if nxt is not None:
                 kc = float(ck.get(str(k_), 1.0))
-                u = p(t, sh_['t1'] - (0.45 if to_last else 0.38), sh_['t1'])
-                if to_last:   # into the final wide shot: the zoom out starts before the cut (-4.2 % in 0.45 s)
-                    s *= 1 - 0.042 * kc * u * u
+                u = p(t, sh_['t1'] - (0.40 if to_last else 0.38), sh_['t1'])
+                if to_last:   # into the final wide shot: the zoom out speeds up into the cut (-4.2 % in 0.40 s, ease-in)
+                    s *= 1 - 0.042 * kc * u * u * u
                 else:         # pan: the picture slides 5 % of the width in 0.38 s, accelerating
                     dx = -0.05 * kc * u * u
             if k_ > 0 and sh_ is not shots[-1]:   # after the cut: keeps sliding, slowing down (12.5 % of the width, tau 0.45 s)
@@ -1219,7 +1222,8 @@ def run(args):
         plan = go('layout', layout)
         n = int(meta['dur'] * fps)
         cam = go('camera', cam_curve, meta, shots, plan, n, fps)
-        S.log('camera', f'Curva camera: spinta lenta per inquadratura, punch-in +8% in 0,38 s su ogni parola chiave, ritorno 0,25 s.')
+        S.log('camera', 'Curva camera del tuo After Effects: spinta 1,32× → 1,61×, zoom fermo nel taglio, zoom out sull\'ultimo taglio a velocità continua.' if STYLE.get('cam_model') == 'ae'
+              else 'Curva camera: spinta lenta per inquadratura, punch-in +8% in 0,38 s su ogni parola chiave, ritorno 0,25 s.')
         S.agent('camera', 'done', 'Camera pronta')
         # face-overlap guard before rendering: push text away from the face and re-layout (max 3 tries)
         flips = set()

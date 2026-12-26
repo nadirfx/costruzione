@@ -487,6 +487,16 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 .pgi code{font-family:var(--mono);font-size:11.5px;color:#55555C;overflow-wrap:anywhere}
 .sgrid.big{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 @media(max-width:600px){.verd{grid-template-columns:1fr;justify-items:start}.psearch{margin-left:0;width:100%}.psearch input{width:100%}}
+
+.wkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wkc{background:var(--k1);border-radius:24px;padding:16px;min-height:160px}
+.wkh{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin:2px 4px 12px}.wkh i{width:9px;height:9px;border-radius:50%;background:#777}.wkh b{margin-left:auto;font-family:var(--disp);font-weight:400;font-size:22px;color:#9a9aa3}
+.now .wkh i{background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 1.4s infinite}.todo .wkh i{background:#FFC94D}.done .wkh i{background:#2BD96B}
+.wki{background:#151518;border-radius:16px;padding:12px 14px;margin-bottom:8px;animation:insin .35s cubic-bezier(.2,.8,.2,1) both}
+.wkc .wki b{display:block;font-size:14.5px;line-height:1.35;font-family:inherit!important;color:#fff!important;font-weight:700;letter-spacing:0}.wki span{display:block;color:#9a9aa3;font-size:13px;margin-top:3px;line-height:1.4}.wki small{display:block;color:#5e5e66;font-size:11.5px;margin-top:6px;font-family:var(--mono)}
+.done .wki b{color:#C8C8CD}.wkp{height:4px;border-radius:3px;background:#26262b;margin-top:9px;overflow:hidden}.wkp i{display:block;height:100%;background:var(--lime);transition:width .8s}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:900px){.wkg{grid-template-columns:1fr}}
 </style>
 
 <div class="app">
@@ -543,6 +553,13 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
     <section class="sec2" aria-label="Stili">
      <div class="sh2"><div><h2 class="h2b">Stili <em>pronti</em></h2><p>Ogni cliente ha la sua luce e il suo set: scegli lo stile giusto, Jarvis lo applica con i numeri misurati.</p></div></div>
      <div class="sgrid" id="cStyles"></div>
+    </section>
+
+    <section class="sec2" id="cWork">
+     <div class="sh2"><div><h2 class="h2b">I <em>lavori</em></h2><p id="wkSub">Cosa sto facendo adesso, cosa è finito e cosa resta da fare. Si aggiorna mentre lavoro.</p></div></div>
+     <div class="wkg"><div class="wkc now"><div class="wkh"><i></i>In corso <b id="wkN0">0</b></div><div id="wk0"><div class="empty">Niente in corso.</div></div></div>
+      <div class="wkc todo"><div class="wkh"><i></i>Da fare <b id="wkN1">0</b></div><div id="wk1"><div class="empty">Niente da fare.</div></div></div>
+      <div class="wkc done"><div class="wkh"><i></i>Fatti <b id="wkN2">0</b></div><div id="wk2"><div class="empty">Ancora niente.</div></div></div></div>
     </section>
 
     <section class="sec2 two2">
@@ -885,9 +902,9 @@ function camLive(t,ft){const P=EP(),C=P.camStyle,SH=P.shots;
  let s,dxp=0;
  if(ae&&(kk===0||SH.length===1)){[s,dxp]=push(kk,t)}else if(ae&&!last){s=push(0,SH[0].t1)[0]}
  else if(kk>0&&!last&&C.cut_move){s=b0+C.push+.04*pr2(t,sh.t0,sh.t0+L)}else{s=b0+C.push*pr2(t,sh.t0,sh.t0+L)}
- if(last&&SH.length>1)s=(ae?AE.zEnd:1)+.147*(C.cut_move?CUTK(SH.length-2):1)*(1-eo3(pr2(t,sh.t0,sh.t0+.6)));
+ if(last&&SH.length>1){const tau=Math.max(0,t-sh.t0);s=(ae?AE.zEnd:1)+.163*(C.cut_move?CUTK(SH.length-2):1)*(1+7.81*tau)*Math.exp(-10.5*tau)}
  P.els.forEach(e=>{if(e.kind!=='kw'&&!(e.kind==='cap'&&e.iskw))return;if(e.a<=t+1e-6){const pu=e.punch??(ae?0:C.punch);if(!pu)return;let o=e.fade[0];SH.slice(0,-1).forEach(x=>{const mv=x.t1-.45;if(o<x.t1+.2&&o+C.punch_out>mv&&e.a<mv)o=Math.max(e.a+C.punch_in,mv-C.punch_out)});s+=pu*eo3(pr2(t,e.a,e.a+C.punch_in))*(1-eio3(pr2(t,o,o+C.punch_out)))}});
- let dx=0;if(C.cut_move&&SH.length>1){const nxt=SH[kk+1],toLast=nxt&&kk+1===SH.length-1;if(nxt){const kc=CUTK(kk),u=pr2(t,sh.t1-(toLast?.45:.38),sh.t1);if(toLast)s*=1-.042*kc*u*u;else dx=-.05*kc*u*u}
+ let dx=0;if(C.cut_move&&SH.length>1){const nxt=SH[kk+1],toLast=nxt&&kk+1===SH.length-1;if(nxt){const kc=CUTK(kk),u=pr2(t,sh.t1-(toLast?.40:.38),sh.t1);if(toLast)s*=1-.042*kc*u*u*u;else dx=-.05*kc*u*u}
   if(kk>0&&!last)dx+=.125*CUTK(kk-1)*Math.exp(-(t-sh.t0)/.45)}
  const mg=Math.max(0,(s-1)/2-Math.abs(ax-.5)*(s-1));const tot=Math.max(-mg,Math.min(mg,dx+dxp));
  return [s,ax,ay,tot,tot-dxp]}
@@ -1373,6 +1390,9 @@ function rProjects(){const P=S.projects;const SL=Object.fromEntries(STYLES.map(s
   return `<article class="pg"><button class="pc2 inpg" type="button" data-id="${esc(p.id)}">${th?`<img src="${esc(th)}" alt="" loading="lazy" style="${p.vertical===false?'object-position:50% 40%':''}">`:''}${pv?`<video data-src="${esc(pv)}" muted loop playsinline preload="none"></video>`:''}${S.job&&p.id===S.job.id?'<span class="bd2 ok">Nell\'editor</span>':''}</button>
   <div class="pgi"><b>${esc(p.name)}</b><span>${esc([p.kind||SL[p.style]||p.style,p.dur?String(p.dur).replace('.',',')+' s':''].filter(Boolean).join(' · '))}</span>
   <div class="pgm">${col?`<i style="background:${col}"></i>`:''}<span>${esc(p.statusLabel||p.status||'')}</span><span>${esc(p.date||'')}</span></div><code>${esc(p.path||'')}${p.mb?` · ${esc(p.mb)} MB`:''}</code></div></article>`}).join(''):'<div class="empty">Nessun progetto trovato.</div>'}
+function rTasks(){const T=S.tasks||{};const cols=[T.now||[],T.todo||[],T.done||[]];
+ cols.forEach((L,i)=>{$('wkN'+i).textContent=L.length;$('wk'+i).innerHTML=L.length?L.map(x=>`<div class="wki"><b>${esc(x.t||'')}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${x.when?`<small>${esc(x.when)}</small>`:''}${i===0&&typeof x.p==='number'?`<div class="wkp"><i style="width:${Math.max(3,Math.min(100,x.p))}%"></i></div>`:''}</div>`).join(''):'<div class="empty">'+(['Niente in corso.','Niente da fare.','Ancora niente.'][i])+'</div>'});
+ if(T.at)$('wkSub').textContent='Aggiornato '+T.at+' · si aggiorna mentre lavoro.'}
 function rChecksC(){const C=S.checks;if(!C||!C.items)return;const lab={ok:'OK',warn:'avviso',fail:'bocciato'};$('ckSub').textContent=(S.job&&S.job.title?S.job.title+' · ':'')+'prima della consegna';
  $('cChecks').innerHTML=C.items.slice(0,6).map(c=>`<div class="ckv ${esc(c.st)}"><small>${esc(c.n)}</small><strong>${esc(String(c.v).split(/[,(]/)[0])}</strong><span>${esc(lab[c.st]||c.st)}</span></div>`).join('')}
 function rCmds(){const C=S.cmds;$('cCmds').innerHTML=C.length?C.slice(0,4).map(c=>`<div class="cq2"><span>${esc(c.text)}</span><span class="bd2 ${c.status==='fatto'?'ok':''}" style="position:static">${esc(c.status||'in coda')}</span></div>`).join(''):'<div class="empty">Nessun comando in coda.</div>';$('ctab').innerHTML=C.length?C.map(c=>`<div class="cq2"><span>${esc(c.text)}<small style="display:block;color:#7A7A82;margin-top:2px">${esc(c.when||'')}</small></span><span class="bd2 ${c.status==='fatto'?'ok':''}" style="position:static">${esc(c.status||'in coda')}</span></div>`).join(''):'<div class="empty">Nessun comando.</div>'}
@@ -1391,7 +1411,7 @@ build3D();
  doc('live/job','job',rJob);
  db.doc('live/agents').onSnapshot(s=>{ok();S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
  db.doc('live/log').onSnapshot(s=>{ok();S.log=(s.exists&&s.data().entries)||[];rLog()},err);
- doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('live/preview','pv',rPv);doc('live/plan','plan',rPlan);
+ doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);doc('live/preview','pv',rPv);doc('live/plan','plan',rPlan);
  db.collection('projects').onSnapshot(q=>{ok();S.projects=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));rProjects()},err);
  db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds()},()=>{});
  $('cmdf').addEventListener('submit',async e=>{e.preventDefault();const v=$('cmdi').value.trim();if(!v)return;const d=new Date();const when=d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
