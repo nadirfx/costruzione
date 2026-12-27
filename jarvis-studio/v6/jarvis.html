@@ -1,11 +1,13 @@
 <title>Jarvis</title>
 <meta name="claude:search" content="Centro di comando dal vivo per uno studio di montaggio video automatico. Mostra il team di agenti come un grafo orbitale 3D, il log, l'editor con trascrizione e timeline che si riempie mentre il video viene montato, i controlli di qualità, i progetti salvati e gli stili. Simile a una sala regia o a un sistema operativo per l'AI, scuro.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
 :root{--mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;color-scheme:dark;--bg:#05070A;--p1:#0A0D11;--p2:#10141A;--ln:#161C24;--ln2:#232B36;--ink:#E9ECEF;--mut:#8E98A3;--dim:#5F6A76;--ok:#34E27A;--wk:#5AA9FF;--ko:#FF5C5C;--wa:#FFB547;--kw:#00FE38}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight",system-ui,sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}
 button,input{font:inherit;color:inherit}
@@ -506,6 +508,13 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 .wki small em{font-style:normal;font-weight:700;color:#000;background:#FFC94D;border-radius:5px;padding:1px 6px;margin-right:7px;font-family:inherit;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
 .done .wki small em{background:#2BD96B}
 #wk0,#wk1,#wk2{max-height:520px;overflow:auto}
+
+/* ===== Jarvis on the Mac ===== */
+.macb{height:40px;padding:0 15px;border-radius:12px;background:#1b1b20;color:#fff;font-weight:700;font-size:14px;border:1px solid rgba(212,255,58,.45);cursor:pointer;white-space:nowrap}.macb:hover{background:#25252b}.macb[hidden]{display:none!important}
+.ckeys input{background:none;border:0;outline:0;color:#fff;font:inherit;width:190px}.ckeys:focus-within{box-shadow:inset 0 0 0 1px rgba(212,255,58,.6)}
+.hstop{height:44px;padding:0 18px;border-radius:14px;background:rgba(255,92,92,.16);color:#FF9A9A;font-weight:700;font-size:15px;border:0;cursor:pointer}.hstop[hidden]{display:none!important}
+.mlive{position:absolute;inset:0;margin:0;z-index:4;background:#000}.mlive[hidden]{display:none!important}.mlive img{width:100%;height:100%;object-fit:contain;display:block}
+.mlive figcaption{position:absolute;right:12px;bottom:12px;padding:6px 11px;border-radius:10px;background:rgba(0,0,0,.68);color:#fff;font:600 12.5px var(--mono)}
 </style>
 
 <div class="app">
@@ -523,7 +532,7 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
     <button data-v="progetti">Progetti</button>
     <button data-v="stili">Stili</button>
   </nav>
-  <button class="hcta" id="bNew" type="button">+ Nuovo video</button>
+  <button class="macb" id="bMac" type="button" hidden></button><button class="hcta" id="bNew" type="button">+ Nuovo video</button>
 </header>
 <main>
   <section class="view" id="v-comando">
@@ -535,7 +544,7 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
       <h1 class="ht"><span id="j-lead">Mandami un</span><br><em id="j-title">video</em></h1>
       <p class="hsub" id="j-sub">Trascinalo nella barra qui sotto o mandamelo in chat: lo vedi montare qui, dal vivo.</p>
       <div class="hprog"><div class="hbar"><i id="j-bar"></i></div><div class="hsteps" id="steps"></div><div class="hmeta"><span id="j-step">—</span><span id="j-pct">0%</span></div></div>
-      <div class="hbtns"><button class="bw" id="hEdit" type="button">Apri nell'editor</button><button class="bglass" id="hWatch" type="button">▶ Guarda il 4K</button></div>
+      <div class="hbtns"><button class="bw" id="hEdit" type="button">Apri nell'editor</button><button class="bglass" id="hWatch" type="button">▶ Guarda il 4K</button><button class="hstop" id="hStop" type="button" hidden>Ferma</button></div>
      </div>
     </section>
 
@@ -579,7 +588,7 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 
    <form class="cmd2" id="cmdf" autocomplete="off">
     <div class="cin"><div class="cq"><span class="cadd" aria-hidden="true">+</span><input id="cmdi" placeholder="Dì a Jarvis cosa montare… es. «monta la lezione 03, parole chiave oro»" aria-label="Comando a Jarvis"></div>
-     <div class="cchips"><label class="cchip"><span class="sr">Stile</span><select id="cStyle"></select></label><label class="cchip" title="Colore delle parole chiave"><input type="color" id="cColor" value="#00FE38" aria-label="Colore delle parole chiave"><span id="cColorT">#00FE38</span></label><label class="cchip"><input type="checkbox" id="cSweep" checked> Light sweep</label><span class="cchip">4K · 60 fps</span><span class="cchip">−14 LUFS</span><span class="cchip">Niente musica</span></div>
+     <div class="cchips"><label class="cchip"><span class="sr">Stile</span><select id="cStyle"></select></label><label class="cchip ckeys" title="Le parole da evidenziare, separate da virgola"><span class="sr">Parole chiave</span><input id="cKeys" maxlength="200" placeholder="Parole chiave, con virgola" autocomplete="off"></label><label class="cchip" title="Colore delle parole chiave"><input type="color" id="cColor" value="#00FE38" aria-label="Colore delle parole chiave"><span id="cColorT">#00FE38</span></label><label class="cchip"><input type="checkbox" id="cSweep" checked> Light sweep</label><span class="cchip">4K · 60 fps</span><span class="cchip">−14 LUFS</span><span class="cchip">Niente musica</span></div>
      <div class="chint" id="cmdh">I comandi restano in coda: li eseguo appena mi scrivi in chat.</div></div>
     <button class="cgo" type="submit">MONTA</button>
    </form>
@@ -610,7 +619,7 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
         <button class="ib" id="bRerender">Rifai render 4K</button><button class="ib" id="showR" hidden aria-label="Apri pannello codice"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button></div>
       <div class="stagew" id="stagew">
         <div class="stage" id="stage"><video id="pvVid" playsinline preload="auto"></video><canvas id="pvCv"></canvas>
-          <div id="abWrap" hidden><video id="refVid" playsinline preload="auto" muted></video><span class="abl">RIFERIMENTO</span></div><span class="abr" id="abR" hidden>JARVIS</span><div class="empty" id="pvEmpty">Il monitor si accende appena il motore ha impaginato le scritte.</div></div>
+          <div id="abWrap" hidden><video id="refVid" playsinline preload="auto" muted></video><span class="abl">RIFERIMENTO</span></div><span class="abr" id="abR" hidden>JARVIS</span><figure class="mlive" id="mLiveF" hidden><img id="mLiveI" alt=""><figcaption id="mLiveT"></figcaption></figure><div class="empty" id="pvEmpty">Il monitor si accende appena il motore ha impaginato le scritte.</div></div>
         <div class="safe" id="safe1" hidden></div><div class="safe" id="safe2" hidden></div>
         <div class="abline" id="abLine" hidden role="separator" aria-label="Trascina per confrontare"></div>
         <div class="badges"><div class="seg" role="group" aria-label="Sorgente del monitor"><button id="mLive" aria-pressed="true">Anteprima dal vivo</button><button id="mRend" aria-pressed="false" disabled>Render 4K</button></div>
@@ -697,7 +706,8 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,+s||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(2).padStart(5,'0')};
-const safeUrl=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('https://')||u.startsWith('data:image/jpeg;base64,')||u.startsWith('data:image/png;base64,'))?u:null;
+const locUrl=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('blob:'));
+const safeUrl=u=>typeof u==='string'&&(locUrl(u)||u.startsWith('https://')||u.startsWith('data:image/jpeg;base64,')||u.startsWith('data:image/png;base64,'))?u:null;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const COL={idle:'#3A3A40',working:'#D4FF3A',done:'#2BD96B',error:'#FF5C5C'};
 const TEAM=[
@@ -901,7 +911,7 @@ function dCap(e,t){if(t<e.a||t>=e.b)return;const u=eOut(pr(t,e.a,e.a+.1));const 
  e.lines.forEach((ln,j)=>{g.font=F(e.font,e.size);const w=g.measureText(ln.t).width;const Y=e.y+e.size*.82+j*e.size*e.lh;g.save();g.translate(e.x,Y-e.size*.3);g.scale(sc,sc);
   const X=-w/2,yy=e.size*.3;if(e.hard){g.fillStyle='rgba(0,0,0,.85)';g.fillText(ln.t,X+e.hard,yy+e.hard)}g.fillStyle=ln.c;if(e.glow)glowT(ln.t,X,yy,ln.g||ln.c,e.glow);else g.fillText(ln.t,X,yy);g.restore()});g.restore()}
 const CUTK=i=>{const p=PATCH['cut'+i];if(p&&'cutk' in p)return +p.cutk<0?0:+p.cutk;const P=S.plan;const v=P&&P.cutk&&P.cutk[String(i)];return v==null?1:+v};
-function camLive(t,ft){const P=EP(),C=P.camStyle,SH=P.shots;
+function camLive(t,ft){const P=EP(),C=P.camStyle,SH=P.shots||S.plan.shots;
  if(ft!=null){const j=SH.findIndex(x=>x.t0-1e-3<=ft&&ft<x.t1);if(j>=0){const x=SH[j];t=Math.min(Math.max(t,x.t0),x.t1-1e-4)}}const pr2=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),eo3=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3),eio3=u=>{u=Math.min(1,Math.max(0,u));return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
  const k_=Math.max(0,SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)),sh=SH.findIndex(x=>x.t0-1e-3<=t&&t<x.t1)<0?SH[SH.length-1]:SH[k_];const kk=SH.indexOf(sh);
  const f=sh.face||[.4,.2,.6,.55],ax=(f[0]+f[2])/2,ay=(f[1]+f[3])/2,L=Math.max(.5,sh.t1-sh.t0),b0=C.land?C.base_zoom:C.base_zoom_v;const last=kk===SH.length-1;
@@ -927,8 +937,8 @@ function drawOverlay(t){const P=EP();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0
 // a text rides the camera move on cuts; one that crosses a cut keeps the motion it had (same as the engine)
 function textDx(e,t){const c=e.carry;const d=u=>{const q=camAt(u);return (q[4]??q[3])||0};if(!c||t<c.t)return d(t);if(c.last)return 0;const SH=(S.plan&&S.plan.shots)||[];const k=SH.findIndex(x=>Math.abs(x.t1-c.t)<.01);const kc=k>=0?CUTK(k):(c.kc??1);return -0.05*kc-0.125*kc*(1-Math.exp(-(t-c.t)/.45))}
 // ---------- monitor ----------
-const proxyUrl=()=>S.plan&&safeUrl(S.plan.proxy)&&String(S.plan.proxy).startsWith('/_blob/')?S.plan.proxy:null;
-const finalUrl=()=>S.pv&&safeUrl(S.pv.video)&&String(S.pv.video).startsWith('/_blob/')?S.pv.video:null;
+const proxyUrl=()=>S.plan&&safeUrl(S.plan.proxy)&&locUrl(S.plan.proxy)?S.plan.proxy:null;
+const finalUrl=()=>S.pv&&safeUrl(S.pv.video)&&locUrl(S.pv.video)?S.pv.video:null;
 function setMode(m,user){if(m!==mode){const st=$('stage');st.classList.add('swap');setTimeout(()=>st.classList.remove('swap'),260)}mode=m;if(user)modeChosen=true;$('mLive').setAttribute('aria-pressed',m==='live');$('mRend').setAttribute('aria-pressed',m==='render');ensureSrc();dirty=true}
 $('mLive').addEventListener('click',()=>setMode('live',true));$('mRend').addEventListener('click',()=>{if(finalUrl())setMode('render',true)});
 function ensureSrc(){const u=mode==='render'?finalUrl():proxyUrl();$('pvEmpty').hidden=!!u||(mode==='live'&&S.plan&&S.plan.ready);
@@ -966,7 +976,7 @@ addEventListener('keydown',e=>{if(!V.hidden&&(e.metaKey||e.ctrlKey)&&(e.key==='k
  else if(k==='j'||k==='J'){pause();seek(cur()-1)}else if(k==='l'||k==='L'){play()}else if(k==='Home')seek(0);else if(k==='End')seek(durOf());else if(k==='+'||k==='='){setZoom(zoom*1.25)}else if(k==='-'){setZoom(zoom/1.25)}});
 // ---------- filmstrip under the monitor ----------
 let stripImg=null,stripKey='';
-function loadStrip(){const P=S.plan;const u=P&&safeUrl(P.stripSrc)&&String(P.stripSrc).startsWith('/_blob/')?P.stripSrc:null;if(!u||u===stripKey)return;stripKey=u;const im=new Image();im.onload=()=>{stripImg=im;drawStrip();dirtyTL=true};im.src=u}
+function loadStrip(){const P=S.plan;const u=P&&safeUrl(P.stripSrc)&&locUrl(P.stripSrc)?P.stripSrc:null;if(!u||u===stripKey)return;stripKey=u;const im=new Image();im.onload=()=>{stripImg=im;drawStrip();dirtyTL=true};im.src=u}
 function drawStrip(){const c=$('stripCv');const w=c.clientWidth,h=c.clientHeight;if(!w)return;const dpr=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);const P=S.plan,D=durOf();
  if(stripImg&&P&&P.strip){const n=P.strip.n,tw=P.strip.tw,th=P.strip.th;const cw=h*tw/th;for(let X=0;X<w;X+=cw){const i=Math.min(n-1,Math.floor(X/w*n));x.drawImage(stripImg,i*tw,0,tw,th,X,0,cw+.5,h)}x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,w,h)}
@@ -1138,7 +1148,7 @@ $('trK').addEventListener('click',()=>fromWords('kw'));$('trL').addEventListener
 function rBin(){const j=S.job||{};const kc=okHex(j.color)?j.color:'#00FE38';const it=[['#7C6CF0','Video sorgente',j.src||'—'],['#2FB67C','Voce',j.dur?j.dur.toFixed(2).replace('.',',')+' s':'—'],['#E8EAED','SF Pro Display Semibold','scritte'],[kc,'SF Pro Display Black Italic','parole chiave'],['#4C8DFF','Stile',j.styleName||'—'],['#F5A524','Formato',j.mode||'—']];
  $('bin').innerHTML=it.map(i=>`<div class="bi"><span class="sw" style="background:${i[0]};width:14px;height:14px"></span><span>${esc(i[1])}</span><span>${esc(i[2])}</span></div>`).join('');$('seqn').textContent=j.title||'—';$('seqTab').textContent=j.title||'Sequenza'}
 // ---------- data from the team ----------
-function rPlan(){heroVid();loadStrip();rAB();if(!modeChosen)setMode(proxyUrl()?'live':(finalUrl()?'render':'live'));ensureSrc();layoutStage();dirty=true;if(sel)select(sel.name,sel.c)}
+function rPlan(){epCache=null;heroVid();loadStrip();rAB();if(!modeChosen)setMode(proxyUrl()?'live':(finalUrl()?'render':'live'));ensureSrc();layoutStage();dirty=true;if(sel)select(sel.name,sel.c)}
 function rTl(){const T=S.tl;if(!T||!T.tracks)return;const before=new Set(seen.keys());let fresh=[];T.tracks.forEach(t=>t.clips.forEach(c=>{const k=t.name+'|'+c[0]+'|'+c[2];if(!firstTL&&!before.has(k))fresh.push([c[0],t.name,c[2],c[3]])}));
  heads();sizeTL();rCode();dirtyTL=true;
  if(fresh.length&&!playing){fresh.sort((a,b)=>a[0]-b[0]);let i=0;const tick=()=>{if(i>=fresh.length){setTimeout(()=>$('adding').classList.remove('on'),2500);return}const f=fresh[i++];$('adding').textContent=`${NAME[f[3]]||f[3]||''} ha aggiunto “${f[2]}” a ${smpte(f[0])}`;$('adding').classList.add('on');flyT={from:curT,to:f[0],t0:performance.now()};setTimeout(tick,RM.matches?0:260)};tick()}}
@@ -1212,7 +1222,7 @@ function drawMeter(){const c=$('meter');if(!c)return;const x=c.getContext('2d');
 
 // ---------- A/B with the reference render ----------
 const refV=$('refVid');let ab=false,abX=.5,DL=null;
-const refUrl=()=>S.plan&&safeUrl(S.plan.ref)&&String(S.plan.ref).startsWith('/_blob/')?S.plan.ref:null;
+const refUrl=()=>S.plan&&safeUrl(S.plan.ref)&&locUrl(S.plan.ref)?S.plan.ref:null;
 function rAB(){const u=refUrl();$('bAB').disabled=!u;$('bAB').title=u?'Confronto con '+(S.plan.refName||'il riferimento'):'Nessun riferimento per questo video';if(!u&&ab)toggleAB(false)}
 function toggleAB(on){ab=on&&!!refUrl();$('bAB').setAttribute('aria-pressed',ab);$('abWrap').hidden=!ab;$('abLine').hidden=!ab;$('abR').hidden=!ab;if(ab){const u=refUrl();if(refV.dataset.u!==u){refV.dataset.u=u;refV.src=u}refV.muted=true;refV.playbackRate=vid.playbackRate;syncRef(true);if(playing)refV.play().catch(()=>{})}else refV.pause();placeAB();dirty=true}
 $('bAB').addEventListener('click',()=>toggleAB(!ab));
@@ -1431,6 +1441,71 @@ function rCmds(){const C=S.cmds;$('cCmds').innerHTML=C.length?C.slice(0,4).map(c
 
 // ---------- live data ----------
 build3D();
+// ---------- Jarvis on the Mac: reads the engine's live state from disk and starts it (desktop app only) ----------
+var MAC={d:null,on:false,own:false,cloud:[],local:[],id:null,run:false,m:0,urls:new Map(),prev:{},busy:false,note:''};
+const MB='~/JarvisMotore';
+const macProjects=()=>{const ids=new Set(MAC.local.map(p=>p.id));return [...MAC.local,...MAC.cloud.filter(p=>!ids.has(p.id))].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))};
+const macSay=t=>{MAC.note=t;$('cmdh').textContent=t};
+const macErr=e=>{const m=String(e&&e.message||e);return /^EPERM/.test(m)?'Permesso negato: premi «Permessi» in alto e attiva l\'accesso completo.':m.replace(/^[A-Z]+: /,'')};
+function macBtn(label,fn){const b=$('bMac');b.hidden=!label;b.textContent=label||'';b.onclick=fn||null}
+function macIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#E2FF6B');g.addColorStop(1,'#B6E800');x.fillStyle=g;x.beginPath();x.roundRect(16,16,224,224,52);x.fill();x.strokeStyle='#0A0A0A';x.lineWidth=20;x.beginPath();x.arc(128,128,66,0,7);x.stroke();x.fillStyle='#0A0A0A';x.beginPath();x.arc(128,128,30,0,7);x.fill();return c.toDataURL('image/png')}
+async function macInit(){let d=null;try{d=await window.claude.use('desktop')}catch(_){}if(!d)return;MAC.d=d;
+ if(!d.fs){const st=d.install?await d.install.state().catch(()=>'unavailable'):'unavailable';
+  if(st==='available')macBtn('Installa sul Mac',()=>d.install.request().then(r=>{if(r==='installed')toast('Jarvis si sta installando: poi aprila dalle tue app','ok')}).catch(()=>toast('Installazione non riuscita')));
+  else if(st==='installed'&&d.install.open)macBtn('Apri l\'app Mac',()=>d.install.open().catch(()=>{}));return}
+ try{await d.app.dock.setIcon(macIcon())}catch(_){}
+ const st=await d.permissions.state('full-access').catch(()=>'unavailable');
+ if(st==='granted')macConnect();else if(st==='denied')macBtn('Permessi',()=>d.permissions.manage().then(macInit).catch(()=>{}));
+ else{macBtn('Collega il motore',macConnect);macSay('Premi «Collega il motore» in alto: il Mac ti chiede il permesso di leggere i file e avviare il motore.')}}
+async function macConnect(){const d=MAC.d;try{if(!await d.fs.exists(MB+'/repo/jarvis-studio/engine/mac/lavora.sh')){macSay('Motore non trovato in ~/JarvisMotore: chiedi a Claude di installarlo o aggiornarlo.');return}}
+ catch(e){macSay(macErr(e));const st=await d.permissions.state('full-access').catch(()=>'');if(st==='denied')macBtn('Permessi',()=>d.permissions.manage().then(macInit).catch(()=>{}));return}
+ MAC.on=true;macBtn('');macSay('Motore del Mac collegato. Premi MONTA, scegli il video e parto subito.');$('s-eng').textContent='Motore sul Mac';
+ await macLocal();macLoop()}
+async function macLocal(){try{if(await MAC.d.fs.exists(MB+'/live/progetti.json')){MAC.local=await macMedia(JSON.parse(await MAC.d.fs.readFile(MB+'/live/progetti.json','utf8')));S.projects=macProjects();rProjects();rTasks()}}catch(_){}}
+const MIME={mp4:'video/mp4',mov:'video/quicktime',jpg:'image/jpeg',png:'image/png'};
+async function macUrl(u){if(MAC.urls.has(u))return MAC.urls.get(u);const p=u.slice(4,u.lastIndexOf('?'));let url=null;try{const b=await MAC.d.fs.readFile(p);url=URL.createObjectURL(new Blob([b],{type:MIME[p.split('.').pop().toLowerCase()]||'application/octet-stream'}))}catch(e){return null}
+ // a newer version of the same file replaces the old one
+ for(const [k,v] of MAC.urls)if(k.slice(4,k.lastIndexOf('?'))===p){MAC.urls.delete(k);setTimeout(()=>URL.revokeObjectURL(v),4000)}
+ if(/\/live_\d+\.jpg$/.test(p))for(const [k,v] of [...MAC.urls])if(/\/live_\d+\.jpg\?/.test(k)){MAC.urls.delete(k);setTimeout(()=>URL.revokeObjectURL(v),2000)}
+ MAC.urls.set(u,url);return url}
+async function macMedia(o){if(typeof o==='string')return o.startsWith('mac:')?await macUrl(o):o;if(Array.isArray(o)){if(!o.length||typeof o[0]==='number')return o;const r=[];for(const x of o)r.push(await macMedia(x));return r}
+ if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=await macMedia(o[k]);return r}return o}
+async function macLoop(){if(MAC.busy)return;MAC.busy=true;try{await macTick()}catch(e){console.warn('mac',e)}MAC.busy=false;setTimeout(macLoop,MAC.run?250:1000)}
+async function macTick(){const f=MB+'/live/stato.json';if(!await MAC.d.fs.exists(f))return;const st=await MAC.d.fs.stat(f);if(st.mtimeMs===MAC.m)return;
+ const o=JSON.parse(await MAC.d.fs.readFile(f,'utf8'));MAC.m=st.mtimeMs;const was=MAC.run;
+ // the runner keeps a pid file: a state left "running" by a crash or a restart is not a live job
+ MAC.run=!!o.running&&await MAC.d.fs.exists(MB+'/live/attivo.pid');
+ if(MAC.id!==o.id){MAC.id=o.id;MAC.prev={};if(MAC.run)modeChosen=false}
+ if(o.docs)await macApply(o.docs);
+ $('hStop').hidden=!MAC.run;$('s-eng').textContent=MAC.run?'Motore sul Mac al lavoro':'Motore sul Mac';
+ if(was&&!MAC.run){await macLocal();const red=((S.checks&&S.checks.items)||[]).filter(x=>x.st==='fail').length;const t=o.error?'Si è fermato: '+o.error:red?`Video in Documenti › Jarvis, ma ${red===1?'un controllo è rosso':red+' controlli sono rossi'}: guarda Controlli`:'Video pronto in Documenti › Jarvis';macSay(t);toast(t,o.error?'':'ok');MAC.d.notification.show({body:((S.job&&S.job.title)||'Jarvis')+' · '+t}).catch(()=>{});if(!o.error&&finalUrl())setMode('render',true)}}
+async function macApply(D){MAC.own=true;const ch=k=>{const j=JSON.stringify(D[k]);if(MAC.prev[k]===j)return false;MAC.prev[k]=j;return true};
+ const go=async(k,key,fn,pick)=>{if(!D[k]||!ch(k))return;const v=await macMedia(D[k]);S[key]=pick?pick(v):v;try{fn()}catch(e){console.warn(k,e)}};
+ await go('live/plan','plan',rPlan);await go('live/timeline','tl',rTl);await go('live/transcript','tr',()=>{rTr();place()});
+ await go('live/agents','agents',rAgents,v=>v.map||{});await go('live/log','log',rLog,v=>v.entries||[]);await go('live/job','job',rJob);
+ await go('live/checks','checks',rChecks);await go('live/preview','pv',()=>{rPv();macFrame()});macFrame()}
+function macFrame(){const L=S.pv&&S.pv.live,on=!!(MAC.run&&L&&safeUrl(L.src));$('mLiveF').hidden=!on;if(on&&$('mLiveI').dataset.u!==L.src){$('mLiveI').dataset.u=L.src;$('mLiveI').src=L.src;$('mLiveT').textContent='Render · '+smpte(L.t)}}
+const macSlug=t=>(t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,''))||'video';
+async function macRun(job){const d=MAC.d;await d.fs.mkdir(MB+'/lavori',{recursive:true});await d.fs.writeFile(MB+'/lavori/'+job.id+'.json',JSON.stringify(job),'utf8');await d.fs.mkdir(MB+'/log',{recursive:true});
+ // the id is a slug made of a-z, 0-9 and "-" only, so it is safe on the command line; nohup: the edit goes on if the window closes
+ if(!/^[a-z0-9][a-z0-9-]*$/.test(job.id))throw new Error('nome non valido');
+ const r=await d.childProcess.exec(`nohup "$HOME/JarvisMotore/repo/jarvis-studio/engine/mac/lavora.sh" ${job.id} > "$HOME/JarvisMotore/log/avvio.txt" 2>&1 & sleep 1.5; cat "$HOME/JarvisMotore/log/avvio.txt"`);
+ const out=(r.stdout||'').trim();if(/già in corso|non ancora nel motore|non valido|Error|No such/i.test(out))throw new Error(out.split('\n').pop());MAC.m=0;MAC.run=true}
+async function macMonta(v){if(MAC.run){macSay('C\'è già un montaggio in corso: aspetta che finisca o premi Ferma.');return}
+ const st=$('cStyle').value;if(!['studio-verde','titolo-elegante','hormozi','neon-titoli'].includes(st)){macSay('Questo stile non è ancora nel motore. Pronti: Studio verde, Titolo elegante, Hormozi, Neon titoli.');return}
+ macSay('Scegli il video…');const r=await MAC.d.childProcess.exec(`osascript -e 'POSIX path of (choose file with prompt "Scegli il video da montare" of type {"public.movie"})'`);const path=(r.stdout||'').trim();if(!path){macSay('Nessun video scelto.');return}
+ let name=v.replace(/^\s*monta(re)?\s+(la|il|lo|le|i|gli|l')?\s*/i,'').trim()||path.split('/').pop().replace(/\.[^.]+$/,'');name=name.charAt(0).toUpperCase()+name.slice(1,60);
+ let id=macSlug(name),n=2;const base=id;while(await MAC.d.fs.exists(MB+'/repo/jarvis-studio/projects/'+id))id=base+'-'+n++;
+ const keys=$('cKeys').value.trim();macSay('Avvio il motore…');
+ await macRun({id,name,video:path,style:st,color:$('cColor').value.toUpperCase(),sweep:$('cSweep').checked||st==='studio-verde',keywords:keys});
+ $('cmdi').value='';$('cKeys').value='';macSay(keys?'Partito: lo vedi crescere qui e nell\'editor.':'Partito, senza parole evidenziate: per averle scrivile nel campo «Parole chiave».');location.hash='editor';show('editor')}
+$('cmdf').addEventListener('submit',e=>{if(!MAC.on)return;e.preventDefault();e.stopImmediatePropagation();macMonta($('cmdi').value.trim()).catch(x=>macSay('Non è partito: '+macErr(x)))},true);
+$('bRerender').addEventListener('click',e=>{const j=S.job;if(!MAC.on||!j||!j.mac)return;e.stopImmediatePropagation();(async()=>{if(MAC.run){toast('C\'è già un montaggio in corso');return}
+ const job=JSON.parse(await MAC.d.fs.readFile(MB+'/lavori/'+j.id+'.json','utf8'));job.edits=nEdits()?{patches:PATCH}:null;await macRun(job);toast('Render 4K partito sul Mac','ok')})().catch(x=>toast('Non è partito: '+macErr(x)))},true);
+$('hStop').addEventListener('click',()=>{MAC.d.fs.writeFile(MB+'/live/ferma','1','utf8').then(()=>toast('Fermo il montaggio…')).catch(x=>toast(macErr(x)))});
+$('bDl').addEventListener('click',e=>{const p=S.job&&S.job.finalPath;if(!MAC.on||!p)return;e.stopImmediatePropagation();MAC.d.shell.showItemInFolder(p).catch(x=>toast(macErr(x)))},true);
+$('cmdf').addEventListener('drop',e=>{if(!MAC.on)return;e.preventDefault();e.stopImmediatePropagation();$('cmdf').classList.remove('drop');macSay('Premi MONTA e scegli il file: trascinato qui non posso leggerne la posizione.')},true);
+if(window.claude&&window.claude.use)macInit();
 (async()=>{
  const conn=(t,c)=>{$('s-conn').textContent=t;$('d-conn').style.background=c||''};
  const timer=setTimeout(()=>conn('Collegamento lento…',COL.error),10000);
@@ -1439,16 +1514,16 @@ build3D();
  DB=db;claude.use('downloads').then(d=>{DL=d;if(!d)$('bShot').hidden=true}).catch(()=>{$('bShot').hidden=true});
  db.collection('notes').onSnapshot(q=>{NOTES=q.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.t==='number'&&typeof n.text==='string');rNotes()},()=>{});
  let got=false;const ok=()=>{if(!got){got=true;clearTimeout(timer);conn('Claude collegato',COL.done)}};const err=()=>{clearTimeout(timer);conn('Errore di collegamento',COL.error)};
- const doc=(p,key,fn)=>db.doc(p).onSnapshot(s=>{ok();S[key]=s.exists?s.data():null;fn()},err);
+ const doc=(p,key,fn)=>db.doc(p).onSnapshot(s=>{ok();if(MAC.own&&key!=='tasks')return;S[key]=s.exists?s.data():null;fn()},err);
  doc('live/job','job',rJob);
- db.doc('live/agents').onSnapshot(s=>{ok();S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
- db.doc('live/log').onSnapshot(s=>{ok();S.log=(s.exists&&s.data().entries)||[];rLog()},err);
+ db.doc('live/agents').onSnapshot(s=>{ok();if(MAC.own)return;S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
+ db.doc('live/log').onSnapshot(s=>{ok();if(MAC.own)return;S.log=(s.exists&&s.data().entries)||[];rLog()},err);
  doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);db.collection('todo').onSnapshot(q=>{TODO=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.t==='string');rTasks()},()=>{});doc('live/preview','pv',rPv);doc('live/plan','plan',rPlan);
- db.collection('projects').onSnapshot(q=>{ok();S.projects=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));rProjects();rTasks()},err);
+ db.collection('projects').onSnapshot(q=>{ok();MAC.cloud=q.docs.map(d=>({id:d.id,...d.data()}));S.projects=macProjects();rProjects();rTasks()},err);
  db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds();rTasks()},()=>{});
  $('cmdf').addEventListener('submit',async e=>{e.preventDefault();const v=$('cmdi').value.trim();if(!v)return;const d=new Date();const when=d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-  const st=$('cStyle').value,stn=(STYLES.find(x=>x[0]===st)||[0,st])[1],col=$('cColor').value.toUpperCase(),sw=$('cSweep').checked;
-  try{await db.collection('commands').add({text:`${v.slice(0,420)} — stile ${stn}, parole chiave ${col}${sw?', light sweep':''}, 4K`,style:st,color:col,sweep:sw,at:d.getTime(),when,status:'in coda'});$('cmdi').value='';$('cmdh').textContent='In coda. Scrivimi «esegui» in chat e parto.'}catch(_){$('cmdh').textContent='Non salvato: su questa pagina puoi solo guardare.'}});
+  const st=$('cStyle').value,stn=(STYLES.find(x=>x[0]===st)||[0,st])[1],col=$('cColor').value.toUpperCase(),sw=$('cSweep').checked,ky=$('cKeys').value.trim();
+  try{await db.collection('commands').add({text:`${v.slice(0,420)} — stile ${stn}, parole chiave ${ky?ky+' in ':''}${col}${sw?', light sweep':''}, 4K`,keywords:ky,style:st,color:col,sweep:sw,at:d.getTime(),when,status:'in coda'});$('cmdi').value='';$('cKeys').value='';$('cmdh').textContent='In coda. Scrivimi «esegui» in chat e parto.'}catch(_){$('cmdh').textContent='Non salvato: su questa pagina puoi solo guardare.'}});
 })();
 }
 </script>

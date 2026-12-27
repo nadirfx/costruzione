@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 PROJECTS = os.path.join(HERE, '..', 'projects')
 WORK = os.path.join(HERE, 'work')
+LIVE_EVERY = int(os.environ.get('JARVIS_LIVE_EVERY') or 60)   # frames between two live updates (the Mac app uses 6)
 
 # ---- measured style values (stili/studio-verde/STILE.md) ----
 STYLE = {
@@ -1043,7 +1044,7 @@ def step_render(S, args, wd, meta, plan, cam, fps):
         a = ov[:, :, 3:4].astype(np.float32) / 255.0
         o = (g.astype(np.float32) * (1 - a) + ov[:, :, :3].astype(np.float32) * a).clip(0, 255).astype(np.uint8)
         wr.stdin.write(o.tobytes())
-        if i % 60 == 0:
+        if i % LIVE_EVERY == 0:
             # a small frame of the edit just made, so Jarvis can show the video growing while it renders
             jp = os.path.join(wd, f'live_{i:05d}.jpg')
             cv2.imwrite(jp, cv2.cvtColor(cv2.resize(o, (640, int(640 * OH / OW))), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 80])
@@ -1110,7 +1111,8 @@ def cut_smoothness(cam, shots, fps):
         pa = (cam[ic + 1][3] - cam[ic][3]) * 100 / k
         res = []
         for what, b_, a_ in (('zoom', zb, za), ('panoramica', pb, pa)):
-            tol = max(0.15, 0.4 * max(abs(b_), abs(a_)))
+            # at 30 fps (previews) one step covers twice the time, so part of the normal acceleration counts as a jump
+            tol = max(0.15, (0.4 if fps >= 50 else 0.5) * max(abs(b_), abs(a_)))
             res.append((abs(a_ - b_) / tol, what, b_, a_))
         worst = max(res)
         out.append({'t': round(sh['t0'], 3), 'zoom': [round(zb, 3), round(za, 3)], 'pan': [round(pb, 3), round(pa, 3)],

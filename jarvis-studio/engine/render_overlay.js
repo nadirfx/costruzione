@@ -22,7 +22,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
     const f=path.join(out,String(i).padStart(5,'0')+'.png');if(fs.existsSync(f))continue;
     await p.evaluate(t=>window.seek(t),i/(+fps));
     const el=await p.$('#c');await el.screenshot({path:f,omitBackground:true});
-    if(i%60===0)console.log('frame',i)
+    if(i%(+process.env.JARVIS_LIVE_EVERY||60)===0)console.log('frame',i)
   }
   await br.close();console.log('done')
 })().catch(e=>{console.error(e);process.exit(1)});
