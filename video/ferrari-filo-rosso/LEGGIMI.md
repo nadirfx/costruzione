@@ -24,3 +24,12 @@
 - Mandate dall'utente il 25 dic 2026, scontornate con rembg (isnet) e ingrandite: `sorgenti/img/lambo.png` (vernice portata ad arancione per distinguerla dalla Ferrari) e `sorgenti/img/ferrari.png` (LaFerrari).
 - La LaFerrari NON è usata nella scena della F80 (sarebbe un'auto sbagliata): la F80 è solo tipografia e numeri.
 - Le foto sorgenti sono piccole (circa 600 px) e la Lamborghini ha watermark deboli di pngtree.
+
+# Versione con la voce dell'utente (27 dic 2026)
+- File: `ferrari-voce-4k.mp4`, 2160×3840, 60 fps, 48,6 s, BT.709. Sorgenti in `sorgenti-voce/`.
+- **Voce** (`voce/voce.wav`, da memo WhatsApp): `clean.py` ripara 192 campioni distorti, toglie bassi-medi (290 e 480 Hz), alza la presenza (2,8 kHz), attenua acuti e "s", livella. Velocità intatta, tolti solo 0,55 s di silenzio. Trascrizione prima/dopo identica.
+- **Tempi:** `voce/allinea.py` (allineamento forzato MMS_FA) dà l'inizio esatto di ogni parola; faster-whisper sbagliava fino a 0,2 s. In `index.html` ogni elemento ha `at` = secondo della parola.
+- **Suono:** `sfx.py` (effetti su `events.json`), `mix.py` (ducking, minimo 6 dB sotto la voce su ogni parola, −14 LUFS). Niente musica.
+- **Rispetto alla prima versione:** 799 puntini veri (17×47) che diventano tre volte tanti su "triplo", anni 2024→2027 a scatti, sponsor/Formula 1/marchio, chiusura "commenta AI" con barra dei commenti, spinta del 3 % sulle parole chiave, sfondo sempre in movimento, schermi neri con luce rossa.
+- CTA nella voce: **commenta "AI"**.
+- Jarvis: `sorgenti-voce/jarvis_live.py` + `engine/manuale.py` mostrano nell'app un montaggio fatto a mano.

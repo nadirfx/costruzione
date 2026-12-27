@@ -1484,7 +1484,7 @@ async function macApply(D){MAC.own=true;const ch=k=>{const j=JSON.stringify(D[k]
  await go('live/plan','plan',rPlan);await go('live/timeline','tl',rTl);await go('live/transcript','tr',()=>{rTr();place()});
  await go('live/agents','agents',rAgents,v=>v.map||{});await go('live/log','log',rLog,v=>v.entries||[]);await go('live/job','job',rJob);
  await go('live/checks','checks',rChecks);await go('live/preview','pv',()=>{rPv();macFrame()});macFrame()}
-function macFrame(){const L=S.pv&&S.pv.live,on=!!(MAC.run&&L&&safeUrl(L.src));$('mLiveF').hidden=!on;if(on&&$('mLiveI').dataset.u!==L.src){$('mLiveI').dataset.u=L.src;$('mLiveI').src=L.src;$('mLiveT').textContent='Render · '+smpte(L.t)}}
+function macFrame(){const L=S.pv&&S.pv.live,on=!!((MAC.run||(!MAC.own&&S.job&&S.job.status==='working'))&&L&&safeUrl(L.src));$('mLiveF').hidden=!on;if(on&&$('mLiveI').dataset.u!==L.src){$('mLiveI').dataset.u=L.src;$('mLiveI').src=L.src;$('mLiveT').textContent='Render · '+smpte(L.t)}}
 const macSlug=t=>(t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,''))||'video';
 async function macRun(job){const d=MAC.d;await d.fs.mkdir(MB+'/lavori',{recursive:true});await d.fs.writeFile(MB+'/lavori/'+job.id+'.json',JSON.stringify(job),'utf8');await d.fs.mkdir(MB+'/log',{recursive:true});
  // the id is a slug made of a-z, 0-9 and "-" only, so it is safe on the command line; nohup: the edit goes on if the window closes
@@ -1515,10 +1515,10 @@ if(window.claude&&window.claude.use)macInit();
  db.collection('notes').onSnapshot(q=>{NOTES=q.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.t==='number'&&typeof n.text==='string');rNotes()},()=>{});
  let got=false;const ok=()=>{if(!got){got=true;clearTimeout(timer);conn('Claude collegato',COL.done)}};const err=()=>{clearTimeout(timer);conn('Errore di collegamento',COL.error)};
  const doc=(p,key,fn)=>db.doc(p).onSnapshot(s=>{ok();if(MAC.own&&key!=='tasks')return;S[key]=s.exists?s.data():null;fn()},err);
- doc('live/job','job',rJob);
+ doc('live/job','job',()=>{rJob();macFrame()});
  db.doc('live/agents').onSnapshot(s=>{ok();if(MAC.own)return;S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
  db.doc('live/log').onSnapshot(s=>{ok();if(MAC.own)return;S.log=(s.exists&&s.data().entries)||[];rLog()},err);
- doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);db.collection('todo').onSnapshot(q=>{TODO=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.t==='string');rTasks()},()=>{});doc('live/preview','pv',rPv);doc('live/plan','plan',rPlan);
+ doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);db.collection('todo').onSnapshot(q=>{TODO=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.t==='string');rTasks()},()=>{});doc('live/preview','pv',()=>{rPv();macFrame()});doc('live/plan','plan',rPlan);
  db.collection('projects').onSnapshot(q=>{ok();MAC.cloud=q.docs.map(d=>({id:d.id,...d.data()}));S.projects=macProjects();rProjects();rTasks()},err);
  db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds();rTasks()},()=>{});
  $('cmdf').addEventListener('submit',async e=>{e.preventDefault();const v=$('cmdi').value.trim();if(!v)return;const d=new Date();const when=d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});

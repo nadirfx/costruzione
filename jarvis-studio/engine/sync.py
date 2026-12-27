@@ -10,7 +10,7 @@ Claude sends them with ArtifactData "batch" (set, pinned with if_version).
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STYLE_NAMES = {'studio-verde': 'Studio verde', 'titolo-elegante': 'Titolo elegante', 'hormozi': 'Hormozi', 'neon-titoli': 'Neon titoli'}
+STYLE_NAMES = {'studio-verde': 'Studio verde', 'titolo-elegante': 'Titolo elegante', 'hormozi': 'Hormozi', 'neon-titoli': 'Neon titoli', 'filo-rosso': 'Filo rosso'}
 SN = {'wait': 'idle', 'work': 'working', 'done': 'done', 'fail': 'error'}
 STATUS = {'al lavoro': 'working', 'pronto': 'done', 'da correggere': 'done', 'errore': 'error'}
 
@@ -69,7 +69,7 @@ def build(pid):
     docs[f'projects/{pid}'] = {'name': p['name'], 'style': p['style'], 'color': p['color'], 'status': p['status'],
                                'statusLabel': p['status'] + (f" · controlli {ok}/{len(st['checks'])}" if st.get('checks') else ''),
                                'date': p['created'].replace('T', ' ')[:16], 'path': out.get('path'), 'mb': out.get('mb'),
-                               'dur': p.get('dur'), 'kind': 'Lezione · ' + STYLE_NAMES.get(p['style'], p['style']), 'live': True,
+                               'dur': p.get('dur'), 'kind': p.get('kind') or 'Lezione · ' + STYLE_NAMES.get(p['style'], p['style']), 'live': True,
                                'vertical': (p.get('h') or 0) > (p.get('w') or 0)}
     pv0 = next((f.get('src') for f in st.get('previews', []) if f.get('src')), None)
     if pv0:
