@@ -142,13 +142,14 @@ def check_fonts():
 def step_ingest(S, args, wd):
     S.agent('jarvis', 'work', 'Leggo il video')
     check_fonts()
-    info = json.loads(sh(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height,r_frame_rate:format=duration',
+    info = json.loads(sh(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,duration:format=duration',
                           '-of', 'json', args.video]))
     v = [s for s in info['streams'] if s['codec_type'] == 'video'][0]
     has_a = any(s['codec_type'] == 'audio' for s in info['streams'])
     num, den = v['r_frame_rate'].split('/')
     meta = {'w': int(v['width']), 'h': int(v['height']), 'fps': float(num) / float(den),
-            'dur': float(info['format']['duration']), 'audio': has_a}
+            # the picture's own length: some ffprobe builds report a container up to 40 ms longer (2 extra frames)
+            'dur': float(v.get('duration') or info['format']['duration']), 'audio': has_a}
     if not has_a:
         raise RuntimeError('Il video non ha audio: serve la voce per sincronizzare le scritte.')
     shutil.copy(args.video, os.path.join(wd, 'src.mp4'))
