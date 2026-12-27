@@ -33,3 +33,4 @@
 - **Rispetto alla prima versione:** 799 puntini veri (17×47) che diventano tre volte tanti su "triplo", anni 2024→2027 a scatti, sponsor/Formula 1/marchio, chiusura "commenta AI" con barra dei commenti, spinta del 3 % sulle parole chiave, sfondo sempre in movimento, schermi neri con luce rossa.
 - CTA nella voce: **commenta "AI"**.
 - Jarvis: `sorgenti-voce/jarvis_live.py` + `engine/manuale.py` mostrano nell'app un montaggio fatto a mano.
+- **Sound design v2:** i colpi della v1 stavano sotto i 100 Hz e sul telefono sparivano (effetti a −24/−31 dB dalla voce nella banda 300–8000 Hz). Ora colpi a 4 strati con corpo a 120–260 Hz, motore a impulsi, whoosh a 3 bande; `mix.py` regola il livello parola per parola (margine ≥ 7,5 dB sulla voce, anche nelle pause).

@@ -3,6 +3,10 @@ import numpy as np, json, re, subprocess, sys
 SR=48000; T=48.6; N=int(SR*T)
 L=np.zeros(N); R=np.zeros(N)
 rng=np.random.default_rng(7)
+import scipy.signal as sg
+def band(x,lo,hi,o=2): return sg.sosfilt(sg.butter(o,[lo,hi],'band',fs=SR,output='sos'),x)
+def nrm(x): return x/(np.abs(x).max()+1e-9)
+def sat(x,d): return np.tanh(x*d)/np.tanh(d)
 def env(n,a,d):  # attack/decay envelope in samples
     e=np.ones(n); a=max(1,int(a)); e[:a]=np.linspace(0,1,a); e[a:]=np.exp(-np.linspace(0,1,n-a)*d); return e
 def add(t,sig,gain=1.0,pan=0.0):
@@ -14,39 +18,51 @@ def lp(x,a):  # one-pole lowpass, a in 0..1 (array or scalar)
     for k in range(len(x)): v+=a[k]*(x[k]-v); y[k]=v
     return y
 def whoosh(dur=0.6,up=True):
-    n=int(dur*SR); x=rng.standard_normal(n); u=np.linspace(0,1,n)
-    cut=0.02+0.25*(np.sin(np.pi*u)**2); y=lp(x,cut); y=y-lp(y,0.01)
-    e=np.sin(np.pi*u)**1.6; return y*e/ (np.abs(y).max()+1e-9)
+    # air moving past: noise through a resonance that rises and falls, plus a low body
+    n=int(dur*SR); u=np.linspace(0,1,n); x=rng.standard_normal(n+SR//10)[:n]
+    lay=[(250,700,1.4),(600,1800,2.2),(1500,5200,3.6)]
+    y=sum(nrm(band(x,a,b))*np.sin(np.pi*u**.8)**p for a,b,p in lay)
+    return nrm(y)
 def tick(f=2600,dur=0.025):
-    n=int(dur*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*f*t)*env(n,SR*0.001,18)
+    n=int(dur*SR); t=np.arange(n)/SR; return nrm(np.sin(2*np.pi*f*t)*env(n,SR*0.001,18)+.6*nrm(band(rng.standard_normal(n),2500,8000))*np.exp(-t*420))
 def impact(dur=0.7,f0=70):
-    n=int(dur*SR); t=np.arange(n)/SR; f=f0*np.exp(-t*6)+38; ph=2*np.pi*np.cumsum(f)/SR
-    body=np.sin(ph)*env(n,SR*0.002,7); cl=lp(rng.standard_normal(n),0.3)*env(n,1,60)*0.5; return body+cl
+    # four layers: sub, punch at 120-260 Hz (what a phone can play), knock, air tail
+    n=int(dur*SR); t=np.arange(n)/SR
+    sub=np.sin(2*np.pi*np.cumsum(f0*np.exp(-t*6)+38)/SR)*env(n,SR*0.002,7)
+    punch=sat(np.sin(2*np.pi*np.cumsum(190*np.exp(-t*26)+f0*1.9)/SR)*np.exp(-t*15),2.6)
+    knock=nrm(band(rng.standard_normal(n),700,2600))*np.exp(-t*85)
+    air=nrm(band(rng.standard_normal(n),1800,7000))*np.exp(-t*16)
+    return nrm(.55*sub+.85*punch+.5*knock+.12*air)
 def boom(dur=1.6):
-    n=int(dur*SR); t=np.arange(n)/SR; ph=2*np.pi*np.cumsum(45*np.exp(-t*1.5)+28)/SR
-    return np.sin(ph)*env(n,SR*0.01,3.5)+lp(rng.standard_normal(n),0.02)*env(n,SR*0.01,4)*2
+    n=int(dur*SR); t=np.arange(n)/SR; s0=np.sin(2*np.pi*np.cumsum(45*np.exp(-t*1.5)+28)/SR)*env(n,SR*0.01,3.5)
+    grow=sat(np.sin(2*np.pi*np.cumsum(120*np.exp(-t*3)+70)/SR),3)*env(n,SR*.004,5)
+    return nrm(.7*s0+.6*grow+.25*nrm(band(rng.standard_normal(n),200,1400))*env(n,SR*.004,7))
 def riser(dur=1.2):
     n=int(dur*SR); u=np.linspace(0,1,n); y=lp(rng.standard_normal(n),0.01+0.3*u**2); return y*u**2/(np.abs(y).max()+1e-9)
 def chime(f=880,dur=1.4):
     n=int(dur*SR); t=np.arange(n)/SR; s=sum(np.sin(2*np.pi*f*h*t)/h for h in (1,2.01,3.02))*env(n,SR*0.003,4); return s/2
 
-def engine(dur=1.3,f0=55,f1=140):
+def engine(dur=1.6,f0=70,f1=190):
+    # firing pulses with uneven cylinders, exhaust resonances, saturation and intake noise; a blip, then the rev falls
     n=int(dur*SR); t=np.arange(n)/SR; u=t/dur
-    f=f0+(f1-f0)*(1-np.exp(-u*4)); ph=2*np.pi*np.cumsum(f)/SR
-    saw=sum(np.sin(k*ph)/k for k in range(1,9)); grit=lp(rng.standard_normal(n),0.08)*0.4
-    e=np.minimum(1,u*8)*np.exp(-np.maximum(0,u-0.55)*5); y=(saw*0.5+grit)*e; return y/np.abs(y).max()
+    f=f0+(f1-f0)*(np.exp(-((u-.18)/.10)**2)*.55+np.exp(-((u-.52)/.22)**2)); f*=1+.012*np.sin(2*np.pi*13*t)
+    ph=np.cumsum(f)/SR; cyl=np.array([1,.82,.95,.74,.9,.8])[(ph.astype(int))%6]
+    p=np.exp(-(ph%1)*7)*cyl; p=p-np.mean(p)
+    y=1.0*nrm(band(p,90,320))+.9*nrm(band(p,420,900))+.55*nrm(band(p,1300,3200))
+    y=sat(y,1.6)+.22*nrm(band(rng.standard_normal(n),500,3500))*(.4+.6*(f-f0)/(f1-f0))
+    return nrm(y*np.minimum(1,u*14)*(1-np.clip((u-.62)/.38,0,1))**1.6)
 # hit times exported from the page: every sound sits on the spoken word
 ev=json.load(open('events.json'))
 scenes=[e for e in ev if e[0]=='scene']
 def pop(f=520,dur=0.16):
     n=int(dur*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*np.cumsum(f*(1+.9*np.exp(-t*45)))/SR)*env(n,SR*0.002,9)
-add(0.0,impact(0.9,62),0.55); add(0.0,whoosh(0.5),0.25); add(0.05,engine(1.5,50,140),0.26,0.25)
+add(0.0,impact(0.9,62),0.55); add(0.0,whoosh(0.5),0.25); add(0.05,engine(1.9,62,185),0.42,0.25)
 for k,(_,t,dk) in enumerate(scenes[1:],1): add(t-0.5,whoosh(0.66),0.30,pan=(-0.4 if k%2 else 0.4))
 for k in range(1,len(scenes)):
     if scenes[k][2] and not scenes[k-1][2]: add(scenes[k][1]-0.1,boom(),0.55)
 prods=[e for e in ev if e[0]=='prod' and e[1]>0]
 for e in prods:
-    if not e[2]: add(e[1]-0.05,engine(1.4,60,165),0.28,-0.3)
+    if not e[2]: add(e[1]-0.05,engine(1.8,85,260),0.42,-0.3)
     else:
         for q in range(4): add(e[1]+0.25+q*0.28,tick(1500 if q%2 else 1900,0.03),0.10)      # the hourglass ticks
 for e in ev:
