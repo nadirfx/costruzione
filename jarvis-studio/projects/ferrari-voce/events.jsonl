@@ -1,0 +1,17 @@
+{"t": "22:23:19", "who": "JARVIS", "agent": "jarvis", "msg": "Memo vocale ricevuto: 48,9 s. Video da rifare sui tempi della tua voce.", "level": "info"}
+{"t": "22:23:19", "who": "Mixer", "agent": "mixer", "msg": "Voce originale: −17,5 LUFS, 192 campioni distorti, troppi bassi-medi tra 200 e 500 Hz.", "level": "warn"}
+{"t": "22:23:19", "who": "Mixer", "agent": "mixer", "msg": "Voce pulita: distorsione riparata, meno cupa, volume più uniforme (LRA da 7,9 a 3,8). Nessuna parola persa.", "level": "ok"}
+{"t": "22:23:19", "who": "Tagliatore", "agent": "tagliatore", "msg": "Accorciate solo le 2 pause più lunghe: 0,55 s in tutto. La velocità resta la tua.", "level": "info"}
+{"t": "22:23:19", "who": "Trascrittore", "agent": "trascrittore", "msg": "123 parole con i secondi.", "level": "ok"}
+{"t": "22:25:31", "who": "Regista", "agent": "regista", "msg": "19 scene agganciate alle tue parole. Nuove: 799 puntini veri, richieste in triplo, sponsor · Formula 1 · marchio, chiusura «commenta AI».", "level": "ok"}
+{"t": "22:25:31", "who": "Grafico", "agent": "grafico", "msg": "Ogni parola entra quando la dici; colpo di zoom del 3% su ogni parola chiave.", "level": "info"}
+{"t": "22:27:04", "who": "Sound designer", "agent": "sound", "msg": "Effetti sonori agganciati alle parole, sempre almeno 6,8 dB sotto la tua voce. Nessuna canzone.", "level": "ok"}
+{"t": "22:27:04", "who": "Capo montaggio", "agent": "montaggio", "msg": "Anteprima veloce pronta: premi play.", "level": "ok"}
+{"t": "22:27:04", "who": "Safe zone e movimento", "agent": "ctl_safe", "msg": "4 secondi quasi fermi (35, 38, 40 e 47 s): aggiungo movimento allo sfondo e agli schermi neri.", "level": "warn", "tc": 35}
+{"t": "22:28:33", "who": "Trascrittore", "agent": "trascrittore", "msg": "Parole riallineate sull'attacco vero della voce: prima l'errore arrivava a 0,2 s.", "level": "ok"}
+{"t": "22:28:33", "who": "Grafico", "agent": "grafico", "msg": "Tutte le scritte spostate sul secondo esatto.", "level": "ok"}
+{"t": "22:28:33", "who": "Operatore camera", "agent": "camera", "msg": "Tolto un lampo grigio tra due schermi neri. Sfondo sempre in movimento.", "level": "ok"}
+{"t": "22:34:23", "who": "Sincronizzazione", "agent": "ctl_sync", "msg": "Bocciato: «3», «AUTO» e «ARTIFICIALE» restavano meno di 0,4 s. Allungo e rifaccio il render.", "level": "err", "tc": 10.5}
+{"t": "22:43:31", "who": "Sincronizzazione", "agent": "ctl_sync", "msg": "Ricontrollato: ora ogni parola chiave resta almeno 0,7 s.", "level": "ok"}
+{"t": "22:43:31", "who": "Controllo qualità", "agent": "controllo", "msg": "Tutti i controlli superati, con 2 avvisi.", "level": "ok"}
+{"t": "22:43:31", "who": "JARVIS", "agent": "jarvis", "msg": "Consegnato: ferrari-voce-4k.mp4 (57,4 MB).", "level": "ok"}
