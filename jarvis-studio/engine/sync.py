@@ -250,3 +250,9 @@ if __name__ == '__main__':
         total += os.path.getsize(fn)
         print(fn, os.path.getsize(fn))
     print('totale', total)
+    # links the app needs: say it loudly instead of publishing an editor without preview
+    miss = [n for n, ok in (('proxy', (docs.get('live/plan') or {}).get('proxy')), ('pellicola', (docs.get('live/plan') or {}).get('strip')),
+                            ('riferimento A/B', (docs.get('live/plan') or {}).get('ref')), ('fotogrammi chiave', docs['live/preview']['frames']),
+                            ('video finale', docs['live/preview']['video'])) if not ok]
+    if miss:
+        print('ATTENZIONE, mancano i collegamenti a:', ', '.join(miss))

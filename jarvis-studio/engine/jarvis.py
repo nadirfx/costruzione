@@ -1242,7 +1242,14 @@ def run(args):
     pid = args.project
     S = State(pid, args.name or pid, args)
     wd = os.path.join(WORK, pid)
+    keep = {}   # a rerun must not lose the A/B reference; the other links belong to the old render and are made again
+    try:
+        keep = {k: v for k, v in json.load(open(os.path.join(wd, 'media.json'))).items() if k in ('ref', 'refName')}
+    except (OSError, ValueError):
+        pass
     shutil.rmtree(wd, ignore_errors=True); os.makedirs(wd, exist_ok=True)
+    if keep:
+        json.dump(keep, open(os.path.join(wd, 'media.json'), 'w'), ensure_ascii=False)
     fps = 30 if args.preview else 60
     cur_step = None
     try:
