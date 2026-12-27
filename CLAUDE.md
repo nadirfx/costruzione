@@ -21,6 +21,7 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - Parole chiave evidenziate: **zoom in sull'entrata e zoom out per tornare**; il **colore** è quello che indica l'utente (default dello stile se non lo dice).
 - Niente musica (la aggiunge lui); effetti sonori solo se richiesti o nello stile, sempre almeno 6 dB sotto la voce; audio a −14 LUFS.
 - Consegna in **4K** (niente 1080 se non richiesto); commit e push sul branch di lavoro e invio del file.
+- **Colori:** ogni video si esporta in BT.709 e lo dichiara nel file (`-vf scale=out_color_matrix=bt709:out_range=tv` + `-color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709`), anche quelli fatti fuori dal motore. Senza, i colori cambiano da un lettore all'altro.
 - Firma sempre **@nadirdesign.ai**. Solo affermazioni vere e verificate.
 - Reel: hook dal primo fotogramma, testo nella safe zone di Instagram, tutto in Anton maiuscolo centrato per i motion design (stile reel), SF Pro per lo stile Studio verde.
 

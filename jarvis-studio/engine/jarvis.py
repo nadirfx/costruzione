@@ -139,17 +139,23 @@ def check_fonts():
         raise RuntimeError('Font mancanti in engine/fonts: ' + ', '.join(miss) + ' (vedi engine/fonts.txt).')
 
 
+# Colours: everything is written as BT.709 and says so in the file. Without this ffmpeg converts RGB with the old SD
+# matrix (BT.601) and players that assume BT.709 show the keyword green #00FE38 as 218 instead of 254.
+BT709 = ['-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']
+
+
 def step_ingest(S, args, wd):
     S.agent('jarvis', 'work', 'Leggo il video')
     check_fonts()
-    info = json.loads(sh(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,duration:format=duration',
+    info = json.loads(sh(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,duration,color_space:format=duration',
                           '-of', 'json', args.video]))
     v = [s for s in info['streams'] if s['codec_type'] == 'video'][0]
     has_a = any(s['codec_type'] == 'audio' for s in info['streams'])
     num, den = v['r_frame_rate'].split('/')
     meta = {'w': int(v['width']), 'h': int(v['height']), 'fps': float(num) / float(den),
             # the picture's own length: some ffprobe builds report a container up to 40 ms longer (2 extra frames)
-            'dur': float(v.get('duration') or info['format']['duration']), 'audio': has_a}
+            'dur': float(v.get('duration') or info['format']['duration']), 'audio': has_a,
+            'matrix': v.get('color_space') or 'unknown'}
     if not has_a:
         raise RuntimeError('Il video non ha audio: serve la voce per sincronizzare le scritte.')
     shutil.copy(args.video, os.path.join(wd, 'src.mp4'))
@@ -1008,11 +1014,14 @@ def step_render(S, args, wd, meta, plan, cam, fps):
     OW = int(round(plan['W'] * plan['scale'] / 2) * 2)
     OH = int(round(plan['H'] * plan['scale'] / 2) * 2)
     outp = os.path.join(wd, 'out.mp4')
-    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(wd, 'src.mp4'), '-vf', f'scale={OW}:{OH}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+    # an untagged HD/4K source is BT.709 like every player assumes; a tagged one keeps its own matrix
+    cin = ':in_color_matrix=bt709' if meta.get('matrix', 'unknown') == 'unknown' and max(meta['w'], meta['h']) >= 1280 else ''
+    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(wd, 'src.mp4'), '-vf', f'scale={OW}:{OH}{cin}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                           stdout=subprocess.PIPE)
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{OW}x{OH}', '-r', str(fps), '-i', '-',
                            '-i', os.path.join(wd, 'audio.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium' if args.preview else 'slow',
-                           '-crf', '18' if args.preview else '15', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-shortest', outp],
+                           '-crf', '18' if args.preview else '15', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
+                           '-pix_fmt', 'yuv420p', *BT709, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', '-shortest', outp],
                           stdin=subprocess.PIPE)
     cur, fr = -1, None
     nsrc = int(meta['dur'] * meta['fps'])
@@ -1186,6 +1195,10 @@ def step_checks(S, args, wd, meta, plan, shots, cam, fps, outp, words):
     info = json.loads(sh(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'json', outp]))['streams'][0]
     want4k = not args.preview
     okf = (max(info['width'], info['height']) >= 3840) if want4k else True
+    ct = json.loads(sh(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=color_space,color_range', '-of', 'json', outp]))['streams'][0]
+    csp, crg = ct.get('color_space', 'non dichiarato'), ct.get('color_range', 'non dichiarato')
+    add('controllo', 'Colori', 'BT.709 dichiarato nel file' if csp == 'bt709' and crg == 'tv' else f'{csp} / {crg}',
+        'BT.709: stesso colore su ogni lettore', csp == 'bt709' and crg == 'tv')
     add('controllo', 'Formato', f"{info['width']}×{info['height']} · {info['r_frame_rate'].split('/')[0]} fps", '4K' if want4k else 'anteprima', okf)
     S.s['checks'] = checks
     S.save()
