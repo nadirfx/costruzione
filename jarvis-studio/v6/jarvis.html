@@ -497,6 +497,15 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 .done .wki b{color:#C8C8CD}.wkp{height:4px;border-radius:3px;background:#26262b;margin-top:9px;overflow:hidden}.wkp i{display:block;height:100%;background:var(--lime);transition:width .8s}
 @keyframes pulse{50%{opacity:.35}}
 @media(max-width:900px){.wkg{grid-template-columns:1fr}}
+
+.wkadd{display:flex;gap:8px;margin:0 0 10px}.wkadd input{flex:1;min-width:0;background:#151518;border:1px solid transparent;border-radius:14px;padding:11px 13px;color:#fff;font-size:14px;outline:0}.wkadd input:focus{border-color:rgba(212,255,58,.5)}
+.wkadd button{width:42px;border-radius:14px;background:var(--lime);color:#000;font-size:22px;font-weight:800;border:0;cursor:pointer}
+.wki{display:flex;gap:10px;align-items:flex-start}.wkt{flex:1;min-width:0}.wki.job,.wki.proj{cursor:pointer}.wki.job:hover,.wki.proj:hover{background:#1b1b20}
+.wkchk{flex:none;width:20px;height:20px;margin-top:1px;border-radius:7px;border:2px solid #4a4a52;background:none;cursor:pointer;padding:0}.wkchk.on{background:#2BD96B;border-color:#2BD96B;box-shadow:inset 0 0 0 3px #151518}
+.wkdel{flex:none;background:none;border:0;color:#55555c;font-size:18px;cursor:pointer;padding:0 2px;line-height:1}.wkdel:hover{color:#FF7A7A}
+.wki small em{font-style:normal;font-weight:700;color:#000;background:#FFC94D;border-radius:5px;padding:1px 6px;margin-right:7px;font-family:inherit;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+.done .wki small em{background:#2BD96B}
+#wk0,#wk1,#wk2{max-height:520px;overflow:auto}
 </style>
 
 <div class="app">
@@ -556,9 +565,9 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
     </section>
 
     <section class="sec2" id="cWork">
-     <div class="sh2"><div><h2 class="h2b">I <em>lavori</em></h2><p id="wkSub">Cosa sto facendo adesso, cosa è finito e cosa resta da fare. Si aggiorna mentre lavoro.</p></div></div>
+     <div class="sh2"><div><h2 class="h2b">I <em>lavori</em></h2><p id="wkSub">Si aggiornano da soli: il lavoro del motore, i comandi MONTA, i video finiti e le tue cose da fare.</p></div></div>
      <div class="wkg"><div class="wkc now"><div class="wkh"><i></i>In corso <b id="wkN0">0</b></div><div id="wk0"><div class="empty">Niente in corso.</div></div></div>
-      <div class="wkc todo"><div class="wkh"><i></i>Da fare <b id="wkN1">0</b></div><div id="wk1"><div class="empty">Niente da fare.</div></div></div>
+      <div class="wkc todo"><div class="wkh"><i></i>Da fare <b id="wkN1">0</b></div><form id="wkAdd" class="wkadd" autocomplete="off"><input id="wkIn" maxlength="160" placeholder="Aggiungi un lavoro…" aria-label="Aggiungi un lavoro"><button type="submit" aria-label="Aggiungi">+</button></form><div id="wk1"><div class="empty">Niente da fare.</div></div></div>
       <div class="wkc done"><div class="wkh"><i></i>Fatti <b id="wkN2">0</b></div><div id="wk2"><div class="empty">Ancora niente.</div></div></div></div>
     </section>
 
@@ -824,7 +833,7 @@ function focusOn(id){const f=$('focus');if(!id){f.hidden=true;return}const a=TEA
 
 // ---------- renderers ----------
 const SN={wait:'idle',work:'working',done:'done',fail:'error'};
-function rJob(){const j=S.job;if(!j)return;rLive();watchEdits();watchVers();$('j-title').textContent=j.title||'Lavoro';$('j-sub').textContent=[j.styleName,'parole chiave '+(j.color||''),j.mode?j.mode+' 60 fps':'',j.dur?j.dur.toFixed(1).replace('.',',')+' s':''].filter(Boolean).join(' · ');
+function rJob(){const j=S.job;if(!j)return;try{rTasks()}catch(_){};rLive();watchEdits();watchVers();$('j-title').textContent=j.title||'Lavoro';$('j-sub').textContent=[j.styleName,'parole chiave '+(j.color||''),j.mode?j.mode+' 60 fps':'',j.dur?j.dur.toFixed(1).replace('.',',')+' s':''].filter(Boolean).join(' · ');
  $('j-lead').textContent=j.status==='working'?'Jarvis sta montando':j.status==='error'?'Problema su':'Ultimo montaggio';$('hero').classList.toggle('work',j.status==='working');
  $('cDot').className='dot2 '+(j.status==='working'?'work':j.status==='error'?'err':'done');heroVid();tickEta();
  $('j-bar').style.width=(j.progress||0)+'%';$('j-pct').textContent=(j.progress||0)+'%';
@@ -1390,9 +1399,32 @@ function rProjects(){const P=S.projects;const SL=Object.fromEntries(STYLES.map(s
   return `<article class="pg"><button class="pc2 inpg" type="button" data-id="${esc(p.id)}">${th?`<img src="${esc(th)}" alt="" loading="lazy" style="${p.vertical===false?'object-position:50% 40%':''}">`:''}${pv?`<video data-src="${esc(pv)}" muted loop playsinline preload="none"></video>`:''}${S.job&&p.id===S.job.id?'<span class="bd2 ok">Nell\'editor</span>':''}</button>
   <div class="pgi"><b>${esc(p.name)}</b><span>${esc([p.kind||SL[p.style]||p.style,p.dur?String(p.dur).replace('.',',')+' s':''].filter(Boolean).join(' · '))}</span>
   <div class="pgm">${col?`<i style="background:${col}"></i>`:''}<span>${esc(p.statusLabel||p.status||'')}</span><span>${esc(p.date||'')}</span></div><code>${esc(p.path||'')}${p.mb?` · ${esc(p.mb)} MB`:''}</code></div></article>`}).join(''):'<div class="empty">Nessun progetto trovato.</div>'}
-function rTasks(){const T=S.tasks||{};const cols=[T.now||[],T.todo||[],T.done||[]];
- cols.forEach((L,i)=>{$('wkN'+i).textContent=L.length;$('wk'+i).innerHTML=L.length?L.map(x=>`<div class="wki"><b>${esc(x.t||'')}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${x.when?`<small>${esc(x.when)}</small>`:''}${i===0&&typeof x.p==='number'?`<div class="wkp"><i style="width:${Math.max(3,Math.min(100,x.p))}%"></i></div>`:''}</div>`).join(''):'<div class="empty">'+(['Niente in corso.','Niente da fare.','Ancora niente.'][i])+'</div>'});
- if(T.at)$('wkSub').textContent='Aggiornato '+T.at+' · si aggiorna mentre lavoro.'}
+let TODO=[];
+const tsFmt=ms=>{if(!ms)return '';const d=new Date(ms);return d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})};
+function rTasks(){const T=S.tasks||{},J=S.job,now=[],todo=[],done=[];
+ // 1) the engine at work, with real progress and time left
+ if(J&&J.status==='working'){const st=(J.steps||[]).find(x=>x.state==='work');const left=J.etaAt?Math.max(0,Math.round((J.etaAt-Date.now())/1000)):null;
+  now.push({k:'job',t:'Montaggio · '+(J.title||J.id),d:(st?st.name:'Al lavoro')+(left!=null&&left>0?' · mancano ~'+fmtLeft(left):''),p:J.progress||0,act:'editor'})}
+ (T.now||[]).forEach(x=>now.push({...x,k:'me'}));
+ // 2) MONTA commands waiting / done
+ (S.cmds||[]).forEach(c=>{const it={k:'cmd',t:c.text||'Comando',when:c.when||tsFmt(c.at),at:c.at||0,badge:c.kind==='render'?'render':'MONTA'};(c.status==='fatto'?done:todo).push(it)});
+ // 3) the user's own to-dos
+ TODO.forEach(x=>{const it={k:'todo',id:x.id,t:x.t,when:tsFmt(x.at),at:x.at||0,doneAt:x.doneAt};(x.done?done:todo).push(it)});
+ (T.todo||[]).forEach(x=>todo.push({...x,k:'me'}));
+ // 4) finished videos
+ (S.projects||[]).filter(p=>p.status==='pronto').forEach(p=>done.push({k:'proj',id:p.id,t:'Video pronto · '+(p.name||p.id),d:[p.kind,p.statusLabel].filter(Boolean).join(' · '),when:p.date||'',at:Date.parse((p.date||'').replace(' ','T'))||0}));
+ (T.done||[]).forEach(x=>{if(!done.some(y=>y.t===x.t))done.push({...x,k:'me'})});
+ todo.sort((a,b)=>(a.at||0)-(b.at||0));done.sort((a,b)=>(b.doneAt||b.at||0)-(a.doneAt||a.at||0));
+ const cols=[now,todo,done.slice(0,12)];
+ const card=(x,i)=>`<div class="wki ${x.k}" ${x.id?`data-id="${esc(x.id)}"`:''} data-k="${x.k}">${x.k==='todo'?`<button class="wkchk ${i===2?'on':''}" data-a="chk" aria-label="${i===2?'Segna da fare':'Segna come fatto'}"></button>`:''}<div class="wkt"><b>${esc(x.t||'')}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${x.when||x.badge?`<small>${x.badge?`<em>${esc(x.badge)}</em>`:''}${esc(x.when||'')}</small>`:''}${i===0&&typeof x.p==='number'?`<div class="wkp"><i style="width:${Math.max(3,Math.min(100,x.p))}%"></i></div>`:''}</div>${x.k==='todo'?`<button class="wkdel" data-a="del" aria-label="Elimina">×</button>`:''}</div>`;
+ cols.forEach((L,i)=>{$('wkN'+i).textContent=i===2?done.length:L.length;$('wk'+i).innerHTML=L.length?L.map(x=>card(x,i)).join(''):'<div class="empty">'+(['Niente in corso.','Niente da fare: scrivi qui sopra o usa MONTA.','Ancora niente.'][i])+'</div>'});
+}
+setInterval(()=>{if(S.job&&S.job.status==='working'&&!document.hidden)rTasks()},1000);
+$('wkAdd').addEventListener('submit',async e=>{e.preventDefault();const v=$('wkIn').value.trim();if(!v)return;
+ try{await DB.collection('todo').add({t:v.slice(0,160),at:Date.now(),done:false});$('wkIn').value='';toast('Aggiunto ai lavori da fare','ok')}catch(_){toast('Non salvato: su questa pagina puoi solo guardare')}});
+$('cWork').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(b){const c=b.closest('.wki');const x=TODO.find(t=>t.id===c.dataset.id);if(!x)return;
+  try{if(b.dataset.a==='del'){await DB.doc('todo/'+x.id).delete();toast('Eliminato')}else{const d=!x.done;await DB.doc('todo/'+x.id).set({t:x.t,at:x.at||Date.now(),done:d,doneAt:d?Date.now():null});toast(d?'Fatto ✓':'Rimesso da fare','ok')}}catch(_){toast('Non salvato')}return}
+ const c=e.target.closest('.wki');if(!c)return;if(c.dataset.k==='job'){location.hash='editor';show('editor')}else if(c.dataset.k==='proj'){openProject(c.dataset.id)}});
 function rChecksC(){const C=S.checks;if(!C||!C.items)return;const lab={ok:'OK',warn:'avviso',fail:'bocciato'};$('ckSub').textContent=(S.job&&S.job.title?S.job.title+' · ':'')+'prima della consegna';
  $('cChecks').innerHTML=C.items.slice(0,6).map(c=>`<div class="ckv ${esc(c.st)}"><small>${esc(c.n)}</small><strong>${esc(String(c.v).split(/[,(]/)[0])}</strong><span>${esc(lab[c.st]||c.st)}</span></div>`).join('')}
 function rCmds(){const C=S.cmds;$('cCmds').innerHTML=C.length?C.slice(0,4).map(c=>`<div class="cq2"><span>${esc(c.text)}</span><span class="bd2 ${c.status==='fatto'?'ok':''}" style="position:static">${esc(c.status||'in coda')}</span></div>`).join(''):'<div class="empty">Nessun comando in coda.</div>';$('ctab').innerHTML=C.length?C.map(c=>`<div class="cq2"><span>${esc(c.text)}<small style="display:block;color:#7A7A82;margin-top:2px">${esc(c.when||'')}</small></span><span class="bd2 ${c.status==='fatto'?'ok':''}" style="position:static">${esc(c.status||'in coda')}</span></div>`).join(''):'<div class="empty">Nessun comando.</div>'}
@@ -1411,9 +1443,9 @@ build3D();
  doc('live/job','job',rJob);
  db.doc('live/agents').onSnapshot(s=>{ok();S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
  db.doc('live/log').onSnapshot(s=>{ok();S.log=(s.exists&&s.data().entries)||[];rLog()},err);
- doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);doc('live/preview','pv',rPv);doc('live/plan','plan',rPlan);
- db.collection('projects').onSnapshot(q=>{ok();S.projects=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));rProjects()},err);
- db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds()},()=>{});
+ doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);db.collection('todo').onSnapshot(q=>{TODO=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.t==='string');rTasks()},()=>{});doc('live/preview','pv',rPv);doc('live/plan','plan',rPlan);
+ db.collection('projects').onSnapshot(q=>{ok();S.projects=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));rProjects();rTasks()},err);
+ db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds();rTasks()},()=>{});
  $('cmdf').addEventListener('submit',async e=>{e.preventDefault();const v=$('cmdi').value.trim();if(!v)return;const d=new Date();const when=d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
   const st=$('cStyle').value,stn=(STYLES.find(x=>x[0]===st)||[0,st])[1],col=$('cColor').value.toUpperCase(),sw=$('cSweep').checked;
   try{await db.collection('commands').add({text:`${v.slice(0,420)} — stile ${stn}, parole chiave ${col}${sw?', light sweep':''}, 4K`,style:st,color:col,sweep:sw,at:d.getTime(),when,status:'in coda'});$('cmdi').value='';$('cmdh').textContent='In coda. Scrivimi «esegui» in chat e parto.'}catch(_){$('cmdh').textContent='Non salvato: su questa pagina puoi solo guardare.'}});
