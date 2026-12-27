@@ -23,7 +23,7 @@ python3 jarvis.py run --video IN.mp4 --project lezione-03 --name "Lezione 03" \
 Prima del render, se una scritta finisce sulla faccia, il controllo la boccia e il Grafico la sposta dall'altra parte (fino a 3 tentativi).
 
 ## Controlli (misure vere sul file finito)
-Sincronizzazione con la voce (±0,05 s) · tempo di lettura · scritte fuori dalla faccia · safe zone · secondi fermi · volume −14 LUFS e picco · effetti sotto la voce · formato.
+Sincronizzazione con la voce (±0,05 s) · tempo di lettura · scritte fuori dalla faccia · safe zone · **fluidità dei tagli** (velocità di zoom e panoramica uguale ai due lati di ogni taglio: scarto ≤ 40 %, minimo 0,15 % a fotogramma a 60 fps; il suo AE passa con −0,49 → −0,60) · secondi fermi · volume −14 LUFS e picco · effetti sotto la voce · formato.
 Esito: OK, Avviso (si consegna, da guardare) o Bocciato (non si consegna).
 
 ## Dal vivo

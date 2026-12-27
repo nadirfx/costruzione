@@ -1082,6 +1082,32 @@ def face_overlap(plan, shots, cam, fps, bx):
     return bad
 
 
+def cut_smoothness(cam, shots, fps):
+    """Camera speed just before and just after every cut, in % per frame at 60 fps (zoom: relative scale change,
+    pan: change of the picture offset in % of the width). A jump in speed reads as a small lag on the cut."""
+    out, k = [], 60.0 / fps
+    for sh in shots[1:]:
+        ic = int(math.ceil(sh['t0'] * fps - 1e-6))
+        # the cut frame is where the framing jumps (anchor or scale), within 2 frames of the detected cut
+        cand = [i for i in range(ic - 2, ic + 3) if 1 <= i < len(cam)]
+        if cand:
+            ic = max(cand, key=lambda i: abs(cam[i][0] / cam[i - 1][0] - 1) + abs(cam[i][1] - cam[i - 1][1]) + abs(cam[i][2] - cam[i - 1][2]))
+        if ic < 2 or ic + 1 >= len(cam):
+            continue
+        zb = (cam[ic - 1][0] / cam[ic - 2][0] - 1) * 100 / k
+        za = (cam[ic + 1][0] / cam[ic][0] - 1) * 100 / k
+        pb = (cam[ic - 1][3] - cam[ic - 2][3]) * 100 / k
+        pa = (cam[ic + 1][3] - cam[ic][3]) * 100 / k
+        res = []
+        for what, b_, a_ in (('zoom', zb, za), ('panoramica', pb, pa)):
+            tol = max(0.15, 0.4 * max(abs(b_), abs(a_)))
+            res.append((abs(a_ - b_) / tol, what, b_, a_))
+        worst = max(res)
+        out.append({'t': round(sh['t0'], 3), 'zoom': [round(zb, 3), round(za, 3)], 'pan': [round(pb, 3), round(pa, 3)],
+                    'worst': round(worst[0], 2), 'what': worst[1], 'b': round(worst[2], 2), 'a': round(worst[3], 2), 'ok': worst[0] <= 1.0})
+    return out
+
+
 def step_checks(S, args, wd, meta, plan, shots, cam, fps, outp, words):
     S.agent('controllo', 'work', 'Misuro tutto prima della consegna')
     checks = []
@@ -1134,6 +1160,15 @@ def step_checks(S, args, wd, meta, plan, shots, cam, fps, outp, words):
     mx, my = (0.05 * W, 0.05 * H) if W > H else (0.06 * W, 0.12 * H)
     out_ = [b['id'] for b in bx if b['x0'] < mx - 1 or b['x1'] > W - mx + 1 or b['y0'] < my - 1 or b['y1'] > H - (my if W > H else 0.2 * H) + 1]
     add('ctl_safe', 'Safe zone', 'dentro' if not out_ else f'{len(out_)} scritte fuori', 'dentro', not out_)
+    # smooth cuts: the camera must keep its speed through every cut (the user's AE: -0.49 -> -0.60 %/frame)
+    cs = cut_smoothness(cam, shots, fps)
+    jumps = [c for c in cs if not c['ok']]
+    S.s['cut_speed'] = cs
+    if cs:
+        w_ = max(cs, key=lambda c: c['worst'])
+        add('ctl_safe', 'Fluidità dei tagli',
+            f"{len(jumps)} salti su {len(cs)} tagli · peggiore a {w_['t']:.2f} s: {w_['what']} {w_['b']:+.2f} → {w_['a']:+.2f} %/fot",
+            'stessa velocità ai due lati del taglio (scarto ≤ 40 %, min 0,15 %/fot)', not jumps)
     # motion per second on the output
     mw, mh = (160, 90) if W > H else (90, 160)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', outp, '-vf', f'scale={mw}:{mh}', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
