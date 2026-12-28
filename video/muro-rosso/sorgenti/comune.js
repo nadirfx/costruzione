@@ -24,7 +24,7 @@ const lampo=(t,at,a=.55)=>{const u=t-at;if(u>=0&&u<.4){x.fillStyle=`rgba(255,214
 
 // ===== the camera: one null for the whole film. Before every camera change it leaves, after the change it arrives at the same speed =====
 const TAGLI=[[5.12,-1],[10.0,1],[11.84,-1]],AMP=92;
-const passo=t=>{let d=0;for(const [c,v] of TAGLI){const a=pr(t,c-.26,c),b=pr(t,c,c+.42);if(a>0&&a<1)d+=v*AMP*a*a*a;else if(t>=c&&b<1)d-=v*AMP*1.62*Math.pow(1-b,3)*.617}return d};
+const passo=t=>{let d=0;for(const [c,v] of TAGLI){const a=pr(t,c-.26,c),b=pr(t,c,c+.42);if(a>0&&a<1)d+=v*AMP*.619*a*a*a;else if(t>=c&&b<1)d-=v*AMP*Math.pow(1-b,3)}return d};
 // pushes: in on every strong word, out to come back
 const SPINTE=[[2.16,.05,.9],[3.80,.09,1.25],[9.05,.07,.8],[11.17,.06,.6],[15.24,.05,.55],[17.26,.07,1.4]];
 const zoom=t=>{let z=1.17+.045*io(pr(t,0,5.1));for(const [a,k,d] of SPINTE)z+=k*eo(pr(t,a-.12,a+.3))*(1-io(pr(t,a+d*.75,a+d*.75+.6)));return z};

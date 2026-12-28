@@ -48,9 +48,9 @@ function seek(t){TXT.length=0;if(!SC.length){M.setTransform(1,0,0,1,0,0);M.fillS
   const cut=q=>q&&q.tipo==='taglio';const out=n&&!cut(n)&&t>s.end-TR?pr(t,s.end-TR,s.end):0,inn=i>0&&!cut(s)&&t<s.t+TR*1.9?1-pr(t,s.t,s.t+TR*1.9):0;
   const zo=q=>q&&q.tipo==='zoom';if(out>0&&zo(n)){const u=out*out*out;sc=1+.95*u;v=3*out*out/TR}else if(inn>0&&zo(s)){const u=inn*inn*inn;sc=1-.46*u;v=3*inn*inn/(TR*1.9)}else if(out>0){dir=n.dir||[1,0];const u=out*out*out;dx=-dir[0]*u*kx;dy=-dir[1]*u*ky;v=3*out*out/TR;sc=1+.10*u}
   else if(inn>0){dir=s.dir||[1,0];const u=inn*inn*inn;dx=dir[0]*u*kx;dy=dir[1]*u*ky;v=3*inn*inn/(TR*1.9);sc=1+.10*u}
-  if(s.mov){_layer(s,t);const e=1/240,a=s.mov(t-e),b=s.mov(t+e),m=s.mov(t);M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.fillStyle='#050506';M.fillRect(0,0,C.width,C.height);
+  if(s.mov){_layer(s,t);const e=1/240,mv=q=>s.mov(Math.max(s.t,Math.min(s.end-1e-4,q))),a=mv(t-e),b=mv(t+e),m=mv(t);/* the blur never looks across the cut */M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.fillStyle='#050506';M.fillRect(0,0,C.width,C.height);
     const spd=Math.abs(b.z-a.z)/m.z*700+Math.hypot((b.dx||0)-(a.dx||0),(b.dy||0)-(a.dy||0)),N=Math.max(1,Math.min(s.sfoca||16,Math.round(spd*.9)));
-    for(let k=0;k<N;k++){const u=N>1?k/(N-1)-.5:0,q=N>1?s.mov(t+u/110):m,cx=q.cx??W/2,cy=q.cy??H/2;M.globalAlpha=1/(k+1);M.setTransform(q.z,0,0,q.z,(cx*(1-q.z)+(q.dx||0))*Q,(cy*(1-q.z)+(q.dy||0))*Q);M.imageSmoothingQuality='high';M.drawImage(LA.canvas,0,0);const l=cx*(1-q.z)+(q.dx||0),o=cy*(1-q.z)+(q.dy||0),sx=l>0?-1:l+W*q.z<W?1:0,sy=o>0?-1:o+H*q.z<H?1:0;if(s.striscia&&sy>0)M.drawImage(LA.canvas,0,C.height-3,C.width,3,0,C.height-1,C.width,C.height);else for(const [a,b] of [[sx,0],[0,sy],[sx,sy]]){if(!a&&!b||(sx&&sy&&0))continue;M.save();if(a){M.translate(a<0?0:2*C.width,0);M.scale(-1,1)}if(b){M.translate(0,b<0?0:2*C.height);M.scale(1,-1)}M.drawImage(LA.canvas,0,0);M.restore()}}
+    for(let k=0;k<N;k++){const u=N>1?k/(N-1)-.5:0,q=N>1?mv(t+u/110):m,cx=q.cx??W/2,cy=q.cy??H/2;M.globalAlpha=1/(k+1);M.setTransform(q.z,0,0,q.z,(cx*(1-q.z)+(q.dx||0))*Q,(cy*(1-q.z)+(q.dy||0))*Q);M.imageSmoothingQuality='high';M.drawImage(LA.canvas,0,0);const l=cx*(1-q.z)+(q.dx||0),o=cy*(1-q.z)+(q.dy||0),sx=l>0?-1:l+W*q.z<W?1:0,sy=o>0?-1:o+H*q.z<H?1:0;if(s.striscia&&sy>0)M.drawImage(LA.canvas,0,C.height-3,C.width,3,0,C.height-1,C.width,C.height);else for(const [a,b] of [[sx,0],[0,sy],[sx,sy]]){if(!a&&!b||(sx&&sy&&0))continue;M.save();if(a){M.translate(a<0?0:2*C.width,0);M.scale(-1,1)}if(b){M.translate(0,b<0?0:2*C.height);M.scale(1,-1)}M.drawImage(LA.canvas,0,0);M.restore()}}
     M.setTransform(Q,0,0,Q,0,0);M.globalAlpha=1;if(s.sopra){x=M;_ora=s;M.save();s.sopra(t);M.restore();x=LA}
     const cx=m.cx??W/2,cy=m.cy??H/2,fz=spd<1.5;for(const b of TXT){if(!b.m){b.x0=cx+(b.x0-cx)*m.z+(m.dx||0);b.x1=cx+(b.x1-cx)*m.z+(m.dx||0);b.y0=cy+(b.y0-cy)*m.z+(m.dy||0);b.y1=cy+(b.y1-cy)*m.z+(m.dy||0)}
       b.fuori=(b.m||fz)&&b.y1>0&&b.y0<H&&(b.x0<ZONA.x0-2||b.x1>ZONA.x1+2||b.y0<ZONA.y0-2||b.y1>ZONA.y1+2||(b.y1>ZONA.bassoY&&b.x1>ZONA.bassoX+2))}
@@ -93,7 +93,7 @@ const lampo=(t,at,a=.55)=>{const u=t-at;if(u>=0&&u<.4){x.fillStyle=`rgba(255,214
 
 // ===== the camera: one null for the whole film. Before every camera change it leaves, after the change it arrives at the same speed =====
 const TAGLI=[[5.12,-1],[10.0,1],[11.84,-1]],AMP=92;
-const passo=t=>{let d=0;for(const [c,v] of TAGLI){const a=pr(t,c-.26,c),b=pr(t,c,c+.42);if(a>0&&a<1)d+=v*AMP*a*a*a;else if(t>=c&&b<1)d-=v*AMP*1.62*Math.pow(1-b,3)*.617}return d};
+const passo=t=>{let d=0;for(const [c,v] of TAGLI){const a=pr(t,c-.26,c),b=pr(t,c,c+.42);if(a>0&&a<1)d+=v*AMP*.619*a*a*a;else if(t>=c&&b<1)d-=v*AMP*Math.pow(1-b,3)}return d};
 // pushes: in on every strong word, out to come back
 const SPINTE=[[2.16,.05,.9],[3.80,.09,1.25],[9.05,.07,.8],[11.17,.06,.6],[15.24,.05,.55],[17.26,.07,1.4]];
 const zoom=t=>{let z=1.17+.045*io(pr(t,0,5.1));for(const [a,k,d] of SPINTE)z+=k*eo(pr(t,a-.12,a+.3))*(1-io(pr(t,a+d*.75,a+d*.75+.6)));return z};
@@ -252,7 +252,7 @@ function mesi(t){const p=corsa(t),vel=(corsa(t+.02)-corsa(t-.02))/.04;[[110,1,0,
   T(t,'and over the space of',1100,74,[14.40,14.58,14.70,14.80,15.08],{via:15.6});
   KW(t,'months',1240,164,15.24,v);
   KW(t,'even years',1385,154,15.66,v);
-  T(t,'you get this',1485,76,[16.10,16.32,16.52],{via:16.62})
+  T(t,'you get this',1485,76,[16.10,16.32,16.52])
  })}}
 ))}catch(e){ERR.push('09-years.js: '+e.message)}</script><script>try{SCENA(9,(
 {t:16.62,nome:'Insider information: il muro esplode',fine:18.6,tipo:'taglio',vig:.45,
@@ -265,10 +265,11 @@ function mesi(t){const p=corsa(t),vel=(corsa(t+.02)-corsa(t-.02))/.04;[[110,1,0,
     onda(t,B,560,560,1500,1,40);onda(t,B+.12,560,560,1200,1,16)}});
   else{x.fillStyle='#050204';x.fillRect(-200,-200,1500,2400)}
   muro(b=>{if(u<0)return{a:1};const a=Math.atan2(b.y-900,b.x-540),v=900+1500*b.s;return{a:cl(1.25-u*1.5),dx:Math.cos(a)*v*u,dy:Math.sin(a)*v*u+500*u*u,z:1+u*(1.5+4*b.s),rot:(b.s-.5)*7*u}},540,900,.36+.5*pr(t,16.7,B),420);
-  if(u<0){luce(540,900,800,.6*pr(t,16.75,B));crepe(eo(pr(t,16.72,B)));const k=x.createLinearGradient(0,1080,0,1420);k.addColorStop(0,'rgba(6,1,3,0)');k.addColorStop(.5,'rgba(6,1,3,.85)');k.addColorStop(1,'rgba(6,1,3,.9)');x.fillStyle=k;x.fillRect(-100,1000,1300,1100)}
+  if(u<0){luce(540,900,800,.6*pr(t,16.75,B));crepe(eo(pr(t,16.72,B)));const k=x.createLinearGradient(0,860,0,1200);k.addColorStop(0,'rgba(6,1,3,0)');k.addColorStop(.4,'rgba(6,1,3,.93)');k.addColorStop(1,'rgba(6,1,3,.9)');x.fillStyle=k;x.fillRect(-100,860,1300,1200)}
   lampo(t,B,.6)
  },
  sopra(t){
+  T(t,'you get this',1485,76,[16.10,16.32,16.52],{via:17.14});
   KW(t,'insider',1240,180,16.78,{glow:1.1});
   KW(t,'information',1405,160,17.26,{glow:1.2})
  }}
