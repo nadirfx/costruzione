@@ -5,3 +5,5 @@
 {"t": "20:00:56", "who": "Grafico", "agent": "grafico", "msg": "Tornato il suo sfondo vero: gli effetti entrano solo su thoughts, world e proactive", "level": "info"}
 {"t": "20:02:28", "who": "Capo montaggio", "agent": "montaggio", "msg": "Transizioni rifinite, parte il render 4K", "level": "info"}
 {"t": "20:12:50", "who": "Grafico", "agent": "grafico", "msg": "Tolto il lag del video originale: 60 fps veri", "level": "info"}
+{"t": "20:26:33", "who": "Capo montaggio", "agent": "montaggio", "msg": "Render 4K finale a 60 fps", "level": "info"}
+{"t": "20:41:48", "who": "JARVIS", "agent": "jarvis", "msg": "Awareness · Studio blu pronto in 4K", "level": "ok"}
