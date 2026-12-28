@@ -181,3 +181,9 @@ Mockup approvati da usare come base: https://claude.ai/artifact/XPRFRxtzmzqqLu45
 - [ ] Stili faceless, capitoli, notizia + 3 step.
 - [ ] Taglio pause, effetti sonori, B-roll.
 - [ ] Premiere Pro (serve il Mac collegato).
+
+## 14. Stato al 28 dic 2026
+- [x] Animazioni dal vivo nel monitor (Scena viva): codice vero, fotogramma e scena a schermo, "Segui Claude", codice con righe nuove evidenziate.
+- [x] Controllo automatico della zona Instagram, nel monitor e prima del render.
+- [x] Monitor a tutta altezza per i video verticali.
+- [ ] Scritte delle scene modificabili dall'editor (oggi si guardano soltanto).

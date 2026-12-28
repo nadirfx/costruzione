@@ -1,0 +1,4 @@
+{t:43.94,nome:'A meno che Cuba non risponda',colpi:[44.46,45.06],tipo:'taglio',d(t){ // radar around the island
+  pelle(t,.7,540,1090,.7);const a=t*2.6;x.save();x.translate(540,1090);x.strokeStyle='rgba(227,18,43,.45)';x.lineWidth=2.5;for(let r=1;r<5;r++){x.beginPath();x.arc(0,0,r*98,0,7);x.stroke()}x.beginPath();x.moveTo(-392,0);x.lineTo(392,0);x.moveTo(0,-392);x.lineTo(0,392);x.stroke();const g=x.createConicGradient(a,0,0);g.addColorStop(0,'rgba(227,18,43,0)');g.addColorStop(.82,'rgba(227,18,43,0)');g.addColorStop(1,'rgba(227,18,43,.62)');x.fillStyle=g;x.beginPath();x.arc(0,0,392,0,7);x.fill();x.restore();
+  isola(t,540,1090,560+16*(t-44),{h:14,rot:-.03,glow:50,c:'#fff',lato:'#8a867e'});const p=.5+.5*Math.sin(t*9);x.fillStyle=RED;x.shadowColor=RED;x.shadowBlur=40*Q;x.beginPath();x.arc(385,1036,13+7*p,0,7);x.fill();x.shadowBlur=0;
+  P(t,'A meno che Cuba',420,88,[43.98,44.06,44.28,44.46]);G(t,'non risponda',590,196,44.92,{st:.018})}}

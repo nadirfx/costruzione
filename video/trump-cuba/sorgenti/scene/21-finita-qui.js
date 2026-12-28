@@ -1,0 +1,3 @@
+{t:42.0,nome:'Trump dice che è finita qui',colpi:[43.12],tipo:'taglio',vig:.12,d(t){ // portrait again, other side
+  crema(t,{arco:1});const u=eo5(pr(t,41.9,42.6)),k=io(pr(t,43.0,43.4)),z=1+.03*(t-42);x.fillStyle=lerp(0,1,k)>.5?INK:RED;x.beginPath();x.arc(540,650,440*z,0,7);x.fill();ombra(60,0,.35);img(IM.head,540-(1-u)*500,925,1230*z,0);via();
+  const g=x.createLinearGradient(0,1040,0,1330);g.addColorStop(0,'rgba(8,8,9,0)');g.addColorStop(.62,'rgba(8,8,9,.94)');g.addColorStop(1,'#08080A');x.fillStyle=g;x.fillRect(0,1030,W,900);P(t,'Trump dice che è',1246,78,[42.08,42.64,42.98,43.08]);G(t,'finita qui',1412,190,43.10,{st:.016})}}

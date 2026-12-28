@@ -25,6 +25,12 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - Firma sempre **@nadirdesign.ai**. Solo affermazioni vere e verificate.
 - Reel: hook dal primo fotogramma, testo nella safe zone di Instagram, tutto in Anton maiuscolo centrato per i motion design (stile reel), SF Pro per lo stile Studio verde.
 
+## Reel senza volto / motion design (decise dall'utente, 28 dic 2026)
+- **Zona Instagram, controllo obbligatorio prima di ogni consegna:** nessuna scritta fuori da x 90–990, y 270–1500 (sotto y 1050, a destra max x 930), misurata sul fotogramma finito, zoom compresi. Comando: `python3 jarvis-studio/scena/scena.py <cartella> controlla 0.1`. Il primo reel Trump/Cuba è stato bocciato per questo: 40 scritte fuori zona.
+- **Font come i video di esempio, non Anton:** SF Pro Display **minuscolo e stretto**, riga piccola neutra (Medium) + **parola chiave grande e rossa (Black) attaccata sotto**, blocco unico **centrato**. Sfondi che si alternano crema e pelle nera, oggetti con ombra vera, una metafora visiva per ogni frase. Modello: `video/trump-cuba/sorgenti/` (`comune.js` = strumenti, `scene/` = una scena per file). Vince sulla vecchia regola "tutto in Anton maiuscolo" per questo stile.
+- Prima di disegnare, **guardare i fotogrammi dei video di riferimento** dell'utente, non solo le analisi scritte.
+- **Scena viva:** ogni motion design si costruisce una scena alla volta, dal vivo in Jarvis: `scena.py <cartella> pubblica <scena.js>` e poi `scena/base` e `live/scene` nel database. Il monitor esegue il codice vero dell'animazione, segue la scena in lavorazione, mostra le righe cambiate e segna in rosso le scritte fuori zona. `diag/scene` dice se gira nel browser dell'utente.
+
 ## Jarvis (montaggio automatico dal vivo)
 - App: https://claude.ai/artifact/DUWCTa7T96bp35QYXjZSoh (sorgente `jarvis-studio/v6/jarvis.html`, database: `live/*`, `projects/*`, `commands/*`).
 - Motore: `jarvis-studio/engine/` — leggi `README.md`. Quando l'utente manda un video parlato: `python3 jarvis.py run ...` in background, poi `python3 sync.py <id>` + ArtifactData batch a ogni passo, carica video e anteprime come asset, aggiorna `projects/<id>`.

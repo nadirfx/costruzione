@@ -1,0 +1,7 @@
+{t:49.3,nome:'Creato con l\'AI',colpi:[50.62,51.22],dir:[1,0],vig:.12,d(t){ // the video becomes a timeline: this is how it was made
+  crema(t,{arco:0});const u=eo5(pr(t,49.3,49.9));x.save();x.translate(540,1110+(1-u)*500);x.transform(1,-.045,0,1,0,0);x.scale(1+.02*(t-49.3),1+.02*(t-49.3));ombra(70,46,.4);x.fillStyle='#131316';x.beginPath();x.roundRect(-400,-260,800,560,34);x.fill();via();
+  ['#FF5F57','#FEBC2E','#28C840'].forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc(-356+i*34,-220,10,0,7);x.fill()});
+  const T=[[[0,190,RED],[200,150,'#F6F4F1'],[360,220,RED],[590,130,'#F6F4F1']],[[40,120,'#5b5b63'],[170,240,'#5b5b63'],[420,110,'#5b5b63'],[540,180,'#5b5b63']],[[0,300,'#35353b'],[310,150,'#35353b'],[470,250,'#35353b']]];T.forEach((r,j)=>r.forEach(([a,w,c],i)=>{const k=eo5(pr(t,49.5+j*.14+i*.09,49.85+j*.14+i*.09));x.fillStyle=c;x.beginPath();x.roundRect(-360+a,-150+j*86,Math.max(1,w*k),66,13);x.fill()}));
+  x.fillStyle='#34E27A';for(let i=0;i<88;i++){const h=8+60*Math.abs(Math.sin(i*.7)*Math.sin(i*.23+1))*eo(pr(t,49.9+i*.006,50.2+i*.006));x.fillRect(-360+i*8.2,180-h/2,4.5,h)}
+  const X=-360+720*pr(t,49.6,52.1);x.fillStyle='#fff';x.fillRect(X-2.5,-180,5,420);x.beginPath();x.arc(X,-180,13,0,7);x.fill();x.restore();
+  P(t,'Questo video l\'ho creato con',430,76,[49.42,49.72,50.08,50.20,50.52],{c:INK});G(t,'l\'intelligenza',580,180,50.60,{su:1,c:INK,st:.014});G(t,'artificiale',736,186,51.20,{su:1,st:.018})}}

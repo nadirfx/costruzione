@@ -1,0 +1,3 @@
+{t:25.90,nome:'I blackout',colpi:[26.1],tipo:'taglio',d(t){ // the city switches off window by window
+  x.fillStyle='#050506';x.fillRect(0,0,W,H);const o=pr(t,26.12,26.62);for(let b=0;b<9;b++){const X=b*126-20,h=330+rnd(b+2)*520;x.fillStyle='#101116';x.fillRect(X,1500-h,116,H);for(let r=0;r<Math.floor(h/46)+9;r++)for(let c=0;c<3;c++){const i=b*97+r*7+c;if(rnd(i)<.25)continue;const on=rnd(i+.5)>o*1.05||(o>0&&o<1&&Math.sin(t*60+i)>.93);x.fillStyle=on?`rgba(255,${196+rnd(i)*40|0},120,.95)`:'#1a1b21';if(on){x.shadowColor='#FFC670';x.shadowBlur=14*Q}x.fillRect(X+14+c*33,1500-h+18+r*46,22,28);x.shadowBlur=0}}
+  shade(.7,.6,0);const fl=t>26.15&&t<26.5&&Math.sin(t*85)>.2?.35:1;x.globalAlpha*=fl;G(t,'i blackout',640,230,25.93,{c:'#fff',st:.014,glow:40})}}

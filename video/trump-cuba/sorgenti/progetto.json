@@ -5,7 +5,7 @@
  "H": 1920,
  "fps": 60,
  "dur": 55.4,
- "audio_url": "/_blob/2c2e0f2d9daf653bea9c5c6df7518ee0",
+ "audio_url": "/_blob/ddb6bb3801966ee70e843ad88e514548",
  "immagini": {
   "head": {
    "file": "img/head.png",
@@ -29,14 +29,17 @@
   }
  },
  "font": {
-  "AN": {
-   "file": "fonts/Anton-Regular.ttf"
+  "SFM": {
+   "file": "fonts/SF-Pro-Display-Medium.otf"
   },
   "SFS": {
    "file": "fonts/SF-Pro-Display-Semibold.otf"
   },
   "SFH": {
    "file": "fonts/SF-Pro-Display-Heavy.otf"
+  },
+  "SFB": {
+   "file": "fonts/SF-Pro-Display-Black.otf"
   }
  }
 }

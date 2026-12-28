@@ -1,0 +1,5 @@
+{t:32.0,nome:'Gli americani dicono di sì',colpi:[33.55],tipo:'zoom',vig:.12,d(t){ // a sheet, a check mark: one single source
+  crema(t,{arco:1});const u=eo5(pr(t,31.95,32.5));x.save();x.translate(540,1010+(1-u)*600);x.rotate(.035+.015*Math.sin(t*1.8));x.scale(1+.02*(t-32),1+.02*(t-32));ombra(60,36,.3);x.fillStyle='#fff';x.beginPath();x.roundRect(-330,-250,660,560,24);x.fill();via();
+  x.fillStyle='#DDD8CC';[[-180,440],[-126,380],[-72,460]].forEach(([y,w],i)=>{x.beginPath();x.roundRect(-270,y,w*eo(pr(t,32.2+i*.12,32.6+i*.12)),20,10);x.fill()});puntina(0,-250,1.1);
+  const k=eo5(pr(t,33.5,33.8));if(k>0){x.save();x.translate(0,130);x.scale(1.6-.6*k,1.6-.6*k);x.globalAlpha*=k;x.strokeStyle=RED;x.lineWidth=15;x.beginPath();x.arc(0,0,122,-.4,-.4+6.283*eo(pr(t,33.5,33.85)));x.stroke();x.lineCap='round';x.lineJoin='round';x.lineWidth=26;const c=eo(pr(t,33.62,33.86));x.beginPath();x.moveTo(-54,4);x.lineTo(-54+42*cl(c*2.4),4+42*cl(c*2.4));if(c>.42)x.lineTo(-12+72*cl((c-.42)/.58),46-90*cl((c-.42)/.58));x.stroke();x.restore()}x.restore();
+  P(t,'Gli americani dicono',430,84,[32.05,32.17,33.09],{c:INK});G(t,'di sì',612,210,33.39,{su:1})}}

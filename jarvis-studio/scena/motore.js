@@ -20,31 +20,32 @@ function _box(s,x0,y0,x1,y1,u){if(u<.85||x.globalAlpha<.5)return;const m=x.getTr
 // real optical centre: from the painted edges, without the trailing letter space
 function _w(s,ls){return x.measureText(s).width-(s.length?ls:0)}
 function fit(txt,font,size,max,ls){x.font=F(font,size);x.letterSpacing=ls+'px';const w=_w(txt,ls);return w>max?size*max/w:size}
-function K(t,txt,y,size,at,o={}){const c=o.c||'#F6F4F1',f=o.f||'AN',ls=o.ls??1,max=o.max||800;if(t<at-.05)return;_reg('kw',txt,at);size=fit(txt,f,size,max,ls);x.font=F(f,size);x.letterSpacing=ls+'px';x.textBaseline='alphabetic';x.textAlign='left';
+function K(t,txt,y,size,at,o={}){const c=o.c||'#F6F4F1',f=o.f||'AN',ls=o.ls??1,max=o.max||800;if(t<at-.05)return;_reg('kw',txt,at);x.wordSpacing=(o.ws||0)*size+'px';size=fit(txt,f,size,max,ls);x.font=F(f,size);x.letterSpacing=ls+'px';x.textBaseline='alphabetic';x.textAlign='left';
   const w=_w(txt,ls),cx=o.x??W/2,X=cx-w/2,st=o.st??.018,du=o.du||.2,pop=1+.10*Math.exp(-Math.max(0,t-at-.06)*9)*(o.pop??1);
   x.save();x.translate(cx,y);x.scale(pop,pop);x.translate(-cx,-y);
   for(let i=0;i<txt.length;i++){const a=at+i*st,u=pr(t,a,a+du);if(u<=0||txt[i]===' ')continue;const e=eo(u),dx=x.measureText(txt.slice(0,i)).width;x.save();x.globalAlpha*=cl(u*1.7);if(u<1)x.filter=`blur(${(1-e)*16*Q}px)`;
     x.shadowColor=c;x.shadowBlur=(o.glow??26)*Q*(.6+.9*Math.exp(-Math.max(0,t-at)*3));x.fillStyle=c;x.fillText(txt[i],X+dx+(1-e)*36,y+(1-e)*(o.up||0));x.restore()}
-  _box(txt,X,y-size*.86,X+w,y+size*.02,pr(t,at,at+du+txt.length*st));x.restore()}
-function L(t,txt,y,size,wt,o={}){_reg('l',txt,wt[0]);const ws=txt.split(' '),f=o.f||'SFS',max=o.max||800,ls=-.5;size=fit(txt,f,size,max,ls);x.font=F(f,size);x.letterSpacing=ls+'px';x.textAlign='left';x.textBaseline='alphabetic';const w=_w(txt,ls),X0=(o.x??W/2)-w/2;let X=X0;
-  ws.forEach((q,i)=>{const a=wt[Math.min(i,wt.length-1)]+(i>=wt.length?(i-wt.length+1)*.06:0),u=pr(t,a-.02,a+.2),e=eo(u);if(u>0){x.save();x.globalAlpha*=cl(u*1.5)*(o.a??1);if(u<1)x.filter=`blur(${(1-e)*9*Q}px)`;x.shadowColor=o.c||'#F6F4F1';x.shadowBlur=12*Q;x.fillStyle=o.c||'#F6F4F1';x.fillText(q,X,y+(1-e)*22);x.restore()}X+=x.measureText(q+' ').width});
+  _box(txt,X,y-size*.86,X+w,y+size*.02,pr(t,at,at+du+txt.length*st));x.restore();x.wordSpacing='0px'}
+function L(t,txt,y,size,wt,o={}){_reg('l',txt,wt[0]);x.wordSpacing='0px';const ws=txt.split(' '),f=o.f||'SFS',max=o.max||800,ls=o.ls??-.5;size=fit(txt,f,size,max,ls);x.font=F(f,size);x.letterSpacing=ls+'px';x.textAlign='left';x.textBaseline='alphabetic';const w=_w(txt,ls),X0=(o.x??W/2)-w/2;let X=X0;
+  ws.forEach((q,i)=>{const a=wt[Math.min(i,wt.length-1)]+(i>=wt.length?(i-wt.length+1)*.06:0),u=pr(t,a-.02,a+.2),e=eo(u);if(u>0){x.save();x.globalAlpha*=cl(u*1.5)*(o.a??1);if(u<1)x.filter=`blur(${(1-e)*9*Q}px)`;x.shadowColor=o.c||'#F6F4F1';x.shadowBlur=(o.glow??12)*Q;x.fillStyle=o.c||'#F6F4F1';x.fillText(q,X,y+(1-e)*22);x.restore()}X+=x.measureText(q+' ').width});
   if((o.a??1)>.5&&t>=wt[wt.length-1])_box(txt,X0,y-size*.75,X0+w,y+size*.2,1)}
 const PUSH={amp:.035};
 const push=t=>{let z=0;for(const h of HITS)if(t>h-.04&&t<h+1.1)z=Math.max(z,eo(pr(t,h-.04,h+.2))*(1-io(pr(t,h+.32,h+1.0))));return 1+PUSH.amp*z};
 const TR=.17; // half of a scene move: the speed is the same on both sides of the cut
-function _layer(s,t){x=LA;x.setTransform(Q,0,0,Q,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.fillStyle='#050506';x.fillRect(0,0,W,H);let n=0;x.save();
+function _layer(s,t){x=LA;x.setTransform(Q,0,0,Q,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';x.shadowBlur=0;x.shadowColor='transparent';x.setLineDash([]);x.fillStyle='#050506';x.fillRect(0,0,W,H);x.save();
   _ora=s;try{s.d(t);s.err=null}catch(e){s.err=String(e.message||e)}
   x.restore();LA.setTransform(Q,0,0,Q,0,0)}
 function seek(t){TXT.length=0;if(!SC.length){M.setTransform(1,0,0,1,0,0);M.fillStyle='#050506';M.fillRect(0,0,C.width,C.height);return}
   let i=SC.findIndex(s=>t<s.end);if(i<0)i=SC.length-1;const s=SC[i],n=SC[i+1];let dx=0,dy=0,sc=1,v=0,dir=[0,0];const kx=W*.574,ky=H*.469;
-  const out=n&&t>s.end-TR?pr(t,s.end-TR,s.end):0,inn=i>0&&t<s.t+TR*1.9?1-pr(t,s.t,s.t+TR*1.9):0;
-  if(out>0){dir=n.dir||[1,0];const u=out*out*out;dx=-dir[0]*u*kx;dy=-dir[1]*u*ky;v=3*out*out/TR;sc=1+.10*u}
+  const cut=q=>q&&q.tipo==='taglio';const out=n&&!cut(n)&&t>s.end-TR?pr(t,s.end-TR,s.end):0,inn=i>0&&!cut(s)&&t<s.t+TR*1.9?1-pr(t,s.t,s.t+TR*1.9):0;
+  const zo=q=>q&&q.tipo==='zoom';if(out>0&&zo(n)){const u=out*out*out;sc=1+.95*u;v=3*out*out/TR}else if(inn>0&&zo(s)){const u=inn*inn*inn;sc=1-.46*u;v=3*inn*inn/(TR*1.9)}else if(out>0){dir=n.dir||[1,0];const u=out*out*out;dx=-dir[0]*u*kx;dy=-dir[1]*u*ky;v=3*out*out/TR;sc=1+.10*u}
   else if(inn>0){dir=s.dir||[1,0];const u=inn*inn*inn;dx=dir[0]*u*kx;dy=dir[1]*u*ky;v=3*inn*inn/(TR*1.9);sc=1+.10*u}
   _layer(s,t);M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.fillStyle='#050506';M.fillRect(0,0,C.width,C.height);
   const p=push(t)*sc*(1+Math.min(.05,.013*(t-s.t))),NS=v>1?10:1;
-  for(let k=0;k<NS;k++){const o=NS>1?(k/(NS-1)-.5)*v*.011:0,X=dx-dir[0]*o*kx,Y=dy-dir[1]*o*ky;M.globalAlpha=1/(k+1);M.setTransform(p,0,0,p,C.width/2*(1-p)+X*Q,C.height*.47*(1-p)+Y*Q);M.drawImage(LA.canvas,0,0);
+  for(let k=0;k<NS;k++){const o=NS>1?(k/(NS-1)-.5)*v*.011:0,Z=dir[0]||dir[1]?p:p*(1+o*.75),X=dx-dir[0]*o*kx,Y=dy-dir[1]*o*ky;M.globalAlpha=1/(k+1);M.setTransform(Z,0,0,Z,C.width/2*(1-Z)+X*Q,C.height*.47*(1-Z)+Y*Q);M.drawImage(LA.canvas,0,0);
+    if(Z<.999)for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1]]){M.save();if(a){M.translate(a<0?0:2*C.width,0);M.scale(-1,1)}else{M.translate(0,b<0?0:2*C.height);M.scale(1,-1)}M.drawImage(LA.canvas,0,0);M.restore()}
     if(Math.abs(X)+Math.abs(Y)>1){M.save();if(dir[0]){M.translate(X>0?0:2*C.width,0);M.scale(-1,1)}else{M.translate(0,Y>0?0:2*C.height);M.scale(1,-1)}M.drawImage(LA.canvas,0,0);M.restore()}}
-  M.setTransform(Q,0,0,Q,0,0);M.globalAlpha=1;const g=M.createRadialGradient(W/2,H*.47,W*.57,W/2,H/2,H*.656);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');M.fillStyle=g;M.fillRect(0,0,W,H);
+  M.setTransform(Q,0,0,Q,0,0);M.globalAlpha=1;const g=M.createRadialGradient(W/2,H*.47,W*.57,W/2,H/2,H*.656);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${s.vig??.5})`);M.fillStyle=g;M.fillRect(0,0,W,H);
   const fermo=!out&&!inn;for(const b of TXT){b.x0=W/2+(b.x0-W/2)*p;b.x1=W/2+(b.x1-W/2)*p;b.y0=H*.47+(b.y0-H*.47)*p;b.y1=H*.47+(b.y1-H*.47)*p;
     b.fuori=fermo&&b.y1>0&&b.y0<H&&(b.x0<ZONA.x0-2||b.x1>ZONA.x1+2||b.y0<ZONA.y0-2||b.y1>ZONA.y1+2||(b.y1>ZONA.bassoY&&b.x1>ZONA.bassoX+2))}
   return s}

@@ -1,16 +1,16 @@
 # Trump · Cuba (28 dicembre 2026)
-Reel news in motion design: 4K 60 fps, voce dell'utente, senza musica (la aggiunge lui). Nero, bianco e rosso #E3122B, Anton maiuscolo.
+Reel news in motion design: 4K 60 fps, voce dell'utente, senza musica (la aggiunge lui). **Versione 2**: crema, pelle nera e rosso #E3122B, SF Pro Display a due livelli, tutto centrato nella zona Instagram.
 
-- `sorgenti/index.html`: 16 scene su canvas, `seek(t)`. La velocità continua da una scena all'altra; bordi specchiati, sfocatura di movimento.
+- `sorgenti/scene/`: 25 scene, una per file; `comune.js` strumenti dello stile, `dati.js` coste vere (Natural Earth, pubblico dominio). `index.html` si genera con `jarvis-studio/scena/scena.py . monta`. La versione 1 (bocciata) è in `v1_scene/`.
 - `sorgenti/voce/`: pulizia (`clean.py`) e tempi esatti delle parole (`allinea.py`, `parole.json`).
 - `sorgenti/sfx_cinema.py <cartella mp3> <fx.wav>`, poi `mix.py <cartella> <effetti.npy> 0.5`: voce sopra di almeno 8,5 dB, -14 LUFS.
-- `sorgenti/coast.js`: coste vere (Natural Earth, pubblico dominio). `sorgenti/jl.py`, `j2.py`: stato per Jarvis.
-- Font in `sorgenti/fonts/` (non nel repository): Anton (Google Fonts), SF Pro Display.
+- `sorgenti/jl.py`, `j2.py`: stato per Jarvis.
+- Font in `sorgenti/fonts/` (non nel repository): SF Pro Display.
 
 ## Immagini
 Ritratto ufficiale 2025 di Trump (whitehouse.gov), in bianco e nero. F-35, lungomare dell'Avana, Campidoglio e raffineria: foto mandate dall'utente, illustrative. Nessuna immagine dell'attacco. La foto con il dito medio non è usata: sembra generata con l'AI e in una notizia vera ingannerebbe.
 
-## Fatti (controllati il 28/12/2026, 11:49 ora italiana)
+## Fatti (controllati il 28/12/2026, ultima volta alle 12:30 circa, ora italiana)
 Attacco al porto dell'Avana alle 2 di notte; F-35; 32 bombe **secondo Trump**; fabbrica di droni **secondo gli USA**, non verificata da altri; circa 140 km dalla Florida; ordine esecutivo di gennaio; blocco del petrolio e blackout; avvertimenti di parlamentari dei due partiti; nessuna risposta militare cubana riportata, vittime non confermate.
 Fonti: NBC, PBS/AP, CNBC, Sky TG24, ANSA.
 

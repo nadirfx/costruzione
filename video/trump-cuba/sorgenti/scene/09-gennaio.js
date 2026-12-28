@@ -1,0 +1,5 @@
+{t:20.72,nome:'Gennaio',colpi:[21.03,21.62],tipo:'taglio',vig:.12,d(t){ // calendar pinned on cream, the page flips
+  crema(t,{arco:0});const u=eo5(pr(t,20.70,21.15)),f=io(pr(t,21.0,21.5)),r=-.05+.02*Math.sin(t*2)+(1-u)*.3;x.save();x.translate(540,1000+(1-u)*500);x.rotate(r);x.scale(1.02+.03*(t-20.7),1.02+.03*(t-20.7));
+  const foglio=(m,n)=>{x.fillStyle='#fff';x.beginPath();x.roundRect(-300,-330,600,680,26);x.fill();via();x.fillStyle=RED;x.beginPath();x.roundRect(-300,-330,600,150,[26,26,0,0]);x.fill();x.fillStyle='#fff';x.font=F('SFH',76);x.letterSpacing='2px';x.textAlign='center';x.textBaseline='middle';x.fillText(m,0,-252);x.fillStyle=INK;x.letterSpacing='-10px';x.font=F('SFB',222);x.fillText(n,-4,100)};
+  ombra(60,40,.3);foglio('GENNAIO','2026');if(f<1){x.save();x.translate(0,-330);x.transform(1,0,f*.25,Math.cos(f*Math.PI*.5),0,0);x.translate(0,330);x.globalAlpha=1-cl((f-.7)/.3);ombra(30,20,.3);foglio('DICEMBRE','2025');x.restore()}puntina(0,-330,1.15);x.restore();
+  P(t,'A gennaio',500,104,[20.91,21.03],{c:INK})}}

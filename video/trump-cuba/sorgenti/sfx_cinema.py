@@ -25,7 +25,7 @@ def swell(x,a,b): return fade(x,a,b)
 # 1 hook: dark brass already open at frame 0, a breath, then the hit on CUBA
 put(0,swell(br[:int(1.25*SR)],.01,.35),-7);put(1.44,tail(hv,1.1),0,at=.05);put(1.44,tail(ex,1.4),-6,at=.30)
 # scene moves: soft air alternating side and pitch
-for k,t in enumerate([2.08,10.92,14.72,20.86,24.06,31.98,36.02,45.92,49.34]):
+for k,t in enumerate([2.08,4.42,10.92,14.66,21.60,24.02,32.0,35.98,39.18,45.90,49.30,51.92]):
     r=[1.0,1.14,.92,1.22][k%4];put(t-.05,pitch(wm,r),-9,pan=.35*(-1)**k,at=.86*r)
 put(3.52,tail(dp,.7),-3,at=.05)
 # 2 Havana at night: only a sonar in the dark
@@ -41,13 +41,15 @@ put(13.09,tail(dp,.7),-4,at=.05);put(13.64,tail(hv,1),-3,at=.05)
 # 5 map: long deep move, sonar on Cuba, data tick on the distance
 put(16.9,wd,-9,at=1.9);put(17.53,tail(hv,.9),-3,at=.05);put(17.53,so,-15);put(18.5,da,-17,at=.4);put(19.18,tail(dp,.6),-6,at=.05)
 # 6-8 January, oil, blackout: steps that grow
-put(22.87,tail(hv,1),-3,at=.05);put(24.87,tail(dp,.6),-4,at=.05);put(25.02,tail(dp,.5),-6,at=.05);put(25.31,tail(hv,.6),-4,at=.05)
+put(21.03,pitch(wm,.8),-13,pan=.2,at=.69);put(22.87,tail(hv,1),-3,at=.05);put(24.87,tail(dp,.6),-4,at=.05);put(25.02,tail(dp,.5),-6,at=.05);put(25.31,tail(hv,.6),-4,at=.05)
 put(26.03,tail(pitch(dp,1.35),.9),-2,at=.05)
 # 9 the bombs: riser, hole, explosion
 put(27.44,fade(ri[:int(2.25*SR)],.05,.03),-6,at=2.19);put(27.53,fade(ex[:int(3.2*SR)],.002,1.8),2,at=.30);put(27.53,tail(hv,1.3),1,at=.05)
 # 10 silence, then only a heart until the question
 put(28.55,tail(dp,.6),-6,at=.05);put(29.35,fade(he[:int(1.35*SR)],.01,.1),-6)
 put(30.79,tail(dp,.6),-4,at=.05);put(31.25,fade(br[:int(1.6*SR)],.003,.9),-3,at=.03);put(31.25,tail(hv,.9),0,at=.05)
+put(29.10,wd,-12,at=1.9)
+put(33.62,pitch(key,1.4),-10);put(33.74,pitch(key,1.2),-8)
 # 11-13
 put(33.39,tail(dp,.6),-5,at=.05);put(34.95,so,-15);put(35.39,tail(hv,1),-2,at=.05)
 put(36.91,tail(dp,.6),-6,at=.05);put(38.37,tail(dp,.7),-4,at=.05);put(40.35,tail(dp,.6),-5,at=.05);put(41.08,tail(hv,1.2),0,at=.05);put(41.08,tail(ex,.9),-7,at=.30)
