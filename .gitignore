@@ -7,3 +7,7 @@ jarvis-studio/projects/dbg/
 video/ferrari-filo-rosso/sorgenti/fonts/
 video/ferrari-filo-rosso/sorgenti-voce/fonts/
 video/trump-cuba/sorgenti/fonts/
+video/awareness-blu/sorgenti/fonts/
+# clip di altri: non nel repository pubblico
+video/awareness-blu/*.mp4
+video/awareness-blu/sorgenti/voce/*.wav

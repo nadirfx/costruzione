@@ -1,0 +1,7 @@
+{t:4.5,nome:'Mental thoughts: la rete intorno alla testa',tipo:'taglio',vig:.45,sfoca:20,
+ mov(t){const a=1.0+.10*eo(pr(t,4.4,7)),u=ei(pr(t,6.86,7.38)),z=Math.exp(lerp(Math.log(a),Math.log(7),u)),wx=930,wy=330,k=1-Math.pow(1-u,2.2),cx=600,cy=600,X=cx+(wx-cx)*a,Y=cy+(wy-cy)*a;return{z,cx,cy,dx:lerp(X,540,k)-(cx+(wx-cx)*z),dy:lerp(Y,640,k)-(cy+(wy-cy)*z)}},
+ d(t){const r=pr(t,4.5,4.92),apre=r<1;if(apre){x.save();const q=1+1.2*r*r;x.translate(QX,QY);x.scale(q,q);x.translate(-QX,-QY);quadrante(t);x.restore();x.save();x.beginPath();x.arc(QX,QY,lerp(6,1450,Math.pow(r,1.7)),0,7);x.clip()}
+  const p=eo(pr(t,5.2,5.8)),n=eo5(pr(t,6.7,7.1));stanza(t,{fx:eo(pr(t,5.15,5.6)),luce:.3+.28*p,buio:.42*p,alone:.35+.4*p,dietro(){pensieri(t,5.18,610,470,560,false);if(p>0)onda(t,5.37,610,470,800,.8,14)},davanti(){pensieri(t,5.18,610,470,560,true);if(n>0){x.save();x.globalAlpha=n;x.shadowColor=BLU;x.shadowBlur=60*Q;x.fillStyle=BLU;x.beginPath();x.arc(930,330,34*n,0,7);x.fill();spento();persona(930,330,.72*n,'#fff');x.restore()}}});
+  if(apre){x.restore();anello(QX,QY,lerp(6,1450,Math.pow(r,1.7)),1,0,0,R2,10,1-r*.5)}},
+ sopra(t){const v={via:5.28,dv:.08};T(t,"I'm constantly",1110,84,[4.25,4.39],v);T(t,'aware of my',1205,84,[4.75,5.03,5.23],v);
+  const w={via:6.62};KW(t,'mental',1130,162,5.37,{via:6.5});KW(t,'thoughts',1275,162,5.69,{via:6.56});T(t,"I'm constantly aware of",1395,68,[6.13,6.25,6.89,7.15],{via:7.18,x:530})}}

@@ -1,0 +1,32 @@
+{
+ "id": "awareness-blu",
+ "nome": "Awareness · Studio blu",
+ "W": 1080,
+ "H": 1920,
+ "fps": 60,
+ "dur": 15.9,
+ "colore": "#2BA6FF",
+ "clip": {
+  "dir": "/tmp/claude-0/s/169527417461/scratchpad/blu/lis",
+  "n": 954,
+  "fps": 60
+ },
+ "audio_url": "/_blob/dc2131a5e607271d27f1f468f3ee9a83",
+ "immagini": {
+  "muro": {
+   "file": "img/muro.jpg",
+   "url": "/_blob/e7c472729a50923a1044082bb2914f00"
+  }
+ },
+ "font": {
+  "SFS": {
+   "file": "fonts/SF-Pro-Display-Semibold.otf"
+  },
+  "SFH": {
+   "file": "fonts/SF-Pro-Display-Heavy.otf"
+  },
+  "SFBI": {
+   "file": "fonts/SF-Pro-Display-BlackItalic.otf"
+  }
+ }
+}

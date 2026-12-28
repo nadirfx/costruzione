@@ -4,6 +4,7 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 
 ## Stili di montaggio approvati dall'utente
 - **Studio verde** (talking head, scritte SF Pro + parole chiave verde neon, zoom e scritte che si seguono): **leggi `stili/studio-verde/STILE.md` prima di montare qualsiasi video parlato.** Kit riutilizzabile in `stili/studio-verde/kit/`.
+- **Studio blu** (parlato con animazioni 3D dietro la persona, parole chiave blu `#2BA6FF`): `stili/studio-blu/STILE.md`. Regola dell'utente (28 dic 2026): **all'inizio si lascia lo sfondo vero della persona**, gli effetti entrano solo quando la frase li chiama e poi si torna al suo sfondo. **Prima di montare qualsiasi parlato, controllare i fotogrammi doppi della clip** (causa di lag) e ricostruire i 60 fps.
 - Analisi dei reel di riferimento (formato "notizia + 3 step"): `docs/analisi-stile-editor.md`.
 
 ## Regole delle scritte per TUTTI i video (decise dall'utente, 21 dic 2026)
@@ -29,7 +30,7 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 - **Zona Instagram, controllo obbligatorio prima di ogni consegna:** nessuna scritta fuori da x 90–990, y 270–1500 (sotto y 1050, a destra max x 930), misurata sul fotogramma finito, zoom compresi. Comando: `python3 jarvis-studio/scena/scena.py <cartella> controlla 0.1`. Il primo reel Trump/Cuba è stato bocciato per questo: 40 scritte fuori zona.
 - **Font come i video di esempio, non Anton:** SF Pro Display **minuscolo e stretto**, riga piccola neutra (Medium) + **parola chiave grande e rossa (Black) attaccata sotto**, blocco unico **centrato**. Sfondi che si alternano crema e pelle nera, oggetti con ombra vera, una metafora visiva per ogni frase. Modello: `video/trump-cuba/sorgenti/` (`comune.js` = strumenti, `scene/` = una scena per file). Vince sulla vecchia regola "tutto in Anton maiuscolo" per questo stile.
 - Prima di disegnare, **guardare i fotogrammi dei video di riferimento** dell'utente, non solo le analisi scritte.
-- **Scena viva:** ogni motion design si costruisce una scena alla volta, dal vivo in Jarvis: `scena.py <cartella> pubblica <scena.js>` e poi `scena/base` e `live/scene` nel database. Il monitor esegue il codice vero dell'animazione, segue la scena in lavorazione, mostra le righe cambiate e segna in rosso le scritte fuori zona. `diag/scene` dice se gira nel browser dell'utente.
+- **Scena viva:** ogni motion design si costruisce una scena alla volta, dal vivo in Jarvis: `scena.py <cartella> pubblica <scena.js>` e poi `scena/base` e `live/scene` nel database. Il monitor esegue il codice vero dell'animazione, segue la scena in lavorazione, mostra le righe cambiate e segna in rosso le scritte fuori zona. `diag/scene` dice se gira nel browser dell'utente. **Cronologia delle modifiche** (28 dic 2026): pubblicare **ogni singola modifica** con una nota (`scena.py <cartella> pubblica <scena.js> 'sto animando' 'cosa è cambiato'`) e mandare anche `storia/<id>-<rev>` e `live/storia`: l'utente la rivede con prima/dopo e codice, anche se non stava guardando.
 
 ## Jarvis (montaggio automatico dal vivo)
 - App: https://claude.ai/artifact/DUWCTa7T96bp35QYXjZSoh (sorgente `jarvis-studio/v6/jarvis.html`, database: `live/*`, `projects/*`, `commands/*`).

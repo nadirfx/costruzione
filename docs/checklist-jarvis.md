@@ -187,3 +187,6 @@ Mockup approvati da usare come base: https://claude.ai/artifact/XPRFRxtzmzqqLu45
 - [x] Controllo automatico della zona Instagram, nel monitor e prima del render.
 - [x] Monitor a tutta altezza per i video verticali.
 - [ ] Scritte delle scene modificabili dall'editor (oggi si guardano soltanto).
+- [x] Cronologia delle modifiche nell'Ispettore: ogni versione salvata, prima/dopo nel monitor, codice cambiato, "Rivedile tutte".
+- [x] Pulsanti del monitor e della timeline che si accavallavano su schermi stretti.
+- [ ] Live continuo mentre scrivo il codice (oggi arriva una modifica alla volta): possibile solo con il motore sul Mac.

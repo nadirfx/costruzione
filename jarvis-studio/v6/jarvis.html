@@ -280,7 +280,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;backgr
 #v-editor .iemp{padding:10px 18px;color:#6B6B73;font-size:14px}
 /* code / words / notes */
 #v-editor .tabs{margin:0;padding:4px;border-radius:999px;background:var(--cd2)}
-#v-editor .tabs button{flex:none;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:#8B8B93}
+#v-editor .tabs button{flex:none;height:30px;padding:0 clamp(8px,.75vw,12px);border-radius:999px;font-size:13px;font-weight:500;color:#8B8B93}
 #v-editor .tabs button[aria-selected=true]{background:#26262B;color:#fff;font-weight:600}
 #v-editor .ops{padding:4px 8px 12px}
 #v-editor .op{border-radius:14px;padding:11px 12px;transition:background .18s,transform .18s}
@@ -526,6 +526,12 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 .scwarn{position:absolute;left:14px;right:14px;bottom:52px;z-index:5;width:fit-content;padding:8px 12px;border-radius:12px;background:#FF3B4E;color:#fff;font:600 13px/1.35 -apple-system,"SF Pro Display",system-ui,sans-serif}
 .scfol{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 13px;border:0;border-radius:999px;background:rgba(30,30,35,.86);color:#C9CED4;font:600 12.5px -apple-system,"SF Pro Display",system-ui,sans-serif;pointer-events:auto}.scfol i{width:8px;height:8px;border-radius:50%;background:#6B7280}.scfol[aria-pressed=true]{color:#fff}
 [hidden].schud,[hidden].scwarn,[hidden].scfol,#scW[hidden]{display:none!important}
+.hist{background:#151518;border-radius:14px;padding:6px;margin:0 0 10px}.hih{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 8px;font-size:14px}.hih button{font:600 13px var(--sans,inherit);color:#0A0B0D;background:#D4FF3A;border:0;border-radius:999px;padding:7px 13px;cursor:pointer}
+.hir{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 8px;color:inherit;font:inherit;cursor:pointer}.hir:hover{background:#1F1F24}.hir.on{background:rgba(212,255,58,.13)}.hir time{font:12px var(--mono);color:#8B929B;padding-top:2px}.hir b{font-size:13.5px;font-weight:600;color:#F2F4F6}.hir span{grid-column:2;font-size:12.5px;color:#9BA3AC}.hir i{font-style:normal;color:#34E27A}.hir u{text-decoration:none;color:#FF6B78}
+.hibar{position:absolute;left:10px;right:10px;bottom:10px;z-index:9;background:rgba(14,14,17,.94);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:9px}.hibar[hidden]{display:none}.hit{display:flex;flex-direction:column;gap:2px;padding:0 4px}.hit b{font-size:12.5px;color:#D4FF3A}.hit span{font-size:13.5px;color:#fff}.hib{display:flex;flex-wrap:wrap;gap:6px}.hib button{flex:1 1 auto;min-width:38px;min-height:36px;border:0;border-radius:999px;background:#26262C;color:#E9ECEF;font:600 13px var(--sans,inherit);padding:0 12px;cursor:pointer}.hib button[aria-pressed=true]{background:#fff;color:#0A0B0D}.hib button:disabled{opacity:.35;cursor:default}.hib .hil{background:#D4FF3A;color:#0A0B0D}
+.scn pre .typ::after{content:'';display:inline-block;width:7px;height:1.05em;background:#D4FF3A;vertical-align:-2px;margin-left:1px}
+.hic{padding:8px 10px 16px;display:flex;flex-direction:column;gap:6px}.hic>b{font-size:14px}.hic>span,.hic p{font-size:13px;color:#9BA3AC;margin:0 0 4px}.hic pre{margin:0;padding:10px 12px;border-radius:12px;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.hic .old{background:rgba(255,80,95,.10);color:#FFB3BA}.hic .new{background:rgba(52,226,122,.11);color:#C9FFDC}.hic .typ::after{content:'';display:inline-block;width:7px;height:1.05em;background:#D4FF3A;vertical-align:-2px}
+#v-editor .badges{flex-wrap:wrap;row-gap:6px}#v-editor .badges>*,#v-editor .seg button{flex:none;white-space:nowrap}#v-editor .badges .rbadge span{white-space:nowrap}#v-editor .tlh{height:auto;min-height:64px;padding-block:10px;row-gap:8px}#v-editor .tlh>*{flex:none}
 .sch{display:flex;justify-content:space-between;gap:10px;padding:10px 8px 8px;font-size:13.5px}.sch .ok{color:#34E27A}.sch .ko{color:#FF6B78}
 .scn{border-radius:14px;background:#151518;margin:0 0 6px;overflow:hidden}.scn summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 9px;align-items:center;padding:11px 12px;cursor:pointer;list-style:none}.scn summary::-webkit-details-marker{display:none}.scn summary i{width:8px;height:8px;border-radius:50%;background:#34E27A}.scn.work summary i{background:var(--lime);animation:scp 1.1s infinite}.scn b{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scn summary span{font:500 11.5px var(--mono);color:#8E98A3}.scn em{grid-column:2/4;font-style:normal;font-size:12.5px;color:#8E98A3}.scn.work em{color:var(--lime)}
 .scn pre{margin:0;padding:8px 0 12px;font:12px/1.55 var(--mono);color:#B9C0C8;overflow-x:auto;max-height:340px}.scn pre span{display:block;padding:0 12px;white-space:pre;width:max-content;min-width:100%}.scn pre .new{background:rgba(212,255,58,.12);color:#F2FFC2;animation:scl .35s both}@keyframes scl{from{opacity:0;transform:translateX(-8px)}}
@@ -636,7 +642,7 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
         <div class="stage" id="stage"><video id="pvVid" playsinline preload="auto"></video><div id="scW"></div><canvas id="pvCv"></canvas>
           <div id="abWrap" hidden><video id="refVid" playsinline preload="auto" muted></video><span class="abl">RIFERIMENTO</span></div><span class="abr" id="abR" hidden>JARVIS</span><figure class="mlive" id="mLiveF" hidden><img id="mLiveI" alt=""><figcaption id="mLiveT"></figcaption></figure><div class="empty" id="pvEmpty">Il monitor si accende appena il motore ha impaginato le scritte.</div></div>
         <div class="safe" id="safe1" hidden></div><div class="safe" id="safe2" hidden></div>
-        <div class="schud" id="scHud" hidden><i></i><span id="scHudT"></span></div><div class="scwarn" id="scWarn" hidden></div><div class="abline" id="abLine" hidden role="separator" aria-label="Trascina per confrontare"></div>
+        <div class="schud" id="scHud" hidden><i></i><span id="scHudT"></span></div><div class="scwarn" id="scWarn" hidden></div><div class="hibar" id="hiBar" role="group" aria-label="Cronologia delle modifiche" hidden></div><div class="abline" id="abLine" hidden role="separator" aria-label="Trascina per confrontare"></div>
         <div class="badges"><div class="seg" role="group" aria-label="Sorgente del monitor"><button id="mLive" aria-pressed="true">Anteprima dal vivo</button><button id="mRend" aria-pressed="false" disabled>Render 4K</button></div><button class="scfol" id="scFol" aria-pressed="true" hidden title="Il monitor ripete la scena che sto animando in questo momento"><i></i>Segui Claude</button>
           <div class="rbadge" id="rbadge"><i></i><span id="rtxt">RENDER</span><b><u id="rbar"></u></b></div></div>
       </div>
@@ -1399,7 +1405,7 @@ const scHide=()=>{$('scW').hidden=true;$('scHud').hidden=true;$('scWarn').hidden
 const scTag=s=>'<script>'+String(s||'').replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--')+'<\/script>';
 const SCRUN=`const out=(m,t)=>parent.postMessage(m,'*',t||[]);addEventListener('message',async e=>{if(e.source!==parent)return;const m=e.data;
 if(m.k==='init'){Object.assign(IM,m.img);if(m.font){try{const f=new FontFace('AN',m.font);await f.load();document.fonts.add(f)}catch(_){}}try{if(window.PRONTO)PRONTO()}catch(x){ERR.push('comune: '+x.message)}MISURA(m.w);seek(m.t);out({k:'ready',sc:SCENE_INFO(),err:ERR.slice(0,6)})}
-else if(m.k==='seek'){if(Math.abs(C.width-m.w)>1)MISURA(m.w);const s=seek(m.t);out({k:'drawn',t:m.t,i:s?s.i:-1,n:s?SC.indexOf(s):-1,err:s&&s.err,z:ZONA,txt:TXT.map(b=>({s:b.s,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,f:!!b.fuori}))})}
+else if(m.k==='seek'){if(m.vf){if(typeof VF!=='undefined'){if(VF&&VF.close)VF.close();VF=m.vf}}if(Math.abs(C.width-m.w)>1)MISURA(m.w);const s=seek(m.t);out({k:'drawn',t:m.t,i:s?s.i:-1,n:s?SC.indexOf(s):-1,err:s&&s.err,z:ZONA,txt:TXT.map(b=>({s:b.s,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1,f:!!b.fuori}))})}
 else if(m.k==='thumb'){const w=C.width;MISURA(90);seek(m.t);const b=await createImageBitmap(C);MISURA(w);out({k:'thumb',j:m.j,b},[b])}});out({k:'hello'})`;
 function scSrc(b,l){return '<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}<\/style><canvas id="c"></canvas>'
  +scTag("window.ERR=[];addEventListener('error',e=>ERR.push(e.message))")+scTag(b.dati)+scTag(b.motore)+scTag(`AVVIA(document.getElementById('c'),{W:${+b.W},H:${+b.H},dur:${+b.dur},w:360})`)+scTag(l.comune)
@@ -1425,13 +1431,17 @@ addEventListener('message',e=>{const f=[SCN.next,SCN.fr].find(q=>q&&e.source===q
   if(playing){if(SCN.avg>24&&SCN.k>.45){SCN.k=Math.max(.45,SCN.k*.82);SCN.avg=14}}else if(SCN.k<1){SCN.k=1;SCN.want=m.t}
   scGuide();if(SCN.want!=null){const t=SCN.want;SCN.want=null;scSeek(t)}}
  else if(m.k==='thumb'&&SCN.strip){SCN.strip.x.drawImage(m.b,m.j*54,0,54,96);m.b.close&&m.b.close();stripImg=SCN.strip.c;drawStrip();scThumb(m.j+1)}});
-function scSeek(t){$('scW').hidden=false;const f=SCN.fr;if(!f)return;if(SCN.busy&&performance.now()-SCN.busy<1500){SCN.want=t;return}SCN.busy=performance.now();f.contentWindow.postMessage({k:'seek',t,w:scW()},'*')}
+function scSeek(t){$('scW').hidden=false;const f=SCN.fr;if(!f)return;if(SCN.busy&&performance.now()-SCN.busy<1500){SCN.want=t;return}SCN.busy=performance.now();
+ if(SCN.base.clip&&hasVid()&&vid.videoWidth&&vid.readyState>1){createImageBitmap(vid).then(b=>f.contentWindow.postMessage({k:'seek',t,w:scW(),vf:b},'*',[b])).catch(()=>f.contentWindow.postMessage({k:'seek',t,w:scW()},'*'))}
+ else f.contentWindow.postMessage({k:'seek',t,w:scW()},'*')}
+vid.addEventListener('loadeddata',()=>{if(playing&&vid.paused&&scOn()){try{vid.currentTime=curT}catch(_){}vid.play().catch(()=>{setAudio(false);vid.play().catch(()=>setPlay(false))})}});
+['seeked','loadeddata'].forEach(k=>vid.addEventListener(k,()=>{if(SCN.base&&SCN.base.clip&&scOn()&&!playing)scSeek(cur())}));
 const scFollow=()=>$('scFol').getAttribute('aria-pressed')==='true';
 function scSetFollow(on){$('scFol').setAttribute('aria-pressed',on);const l=S.scene;if(on&&l&&l.focus&&scOn()){SCN.loop=l.focus.slice();seek(l.focus[0]);if(!playing)play()}else SCN.loop=null}
 $('scFol').addEventListener('click',()=>scSetFollow(!scFollow()));
 ['strip','bStart','bEnd'].forEach(i=>$(i).addEventListener('pointerdown',()=>{if(scOn()&&scFollow())scSetFollow(false)},true));tla.addEventListener('pointerdown',()=>{if(scOn()&&scFollow())scSetFollow(false)},true);
 function scHud(t){const l=S.scene,s=l&&SCN.info&&SCN.info[SCN.n];$('scHud').hidden=false;$('scFol').hidden=false;const fr=Math.round(t*fpsOf());const wk=l&&l.scene.find(q=>/^sto/.test(q.st||''));
- $('scHud').classList.toggle('work',!!wk);$('scHudT').textContent=(s?`Scena ${SCN.n+1}/${SCN.info.length} · ${s.nome} · `:'')+`fotogramma ${fr}`+(wk&&s&&Math.abs(wk.t-s.t)<.01?` · ${wk.st}`:'');
+ $('scHud').hidden=!!HI.v;$('scHud').classList.toggle('work',!!wk);$('scHudT').textContent=(s?`Scena ${SCN.n+1}/${SCN.info.length} · ${s.nome} · `:'')+`fotogramma ${fr}`+(wk&&s&&Math.abs(wk.t-s.t)<.01?` · ${wk.st}`:'');
  const bad=SCN.txt.filter(b=>b.f).map(b=>b.s),e=SCN.serr||(SCN.err&&SCN.err[0]);const w=$('scWarn');w.hidden=!bad.length&&!e;if(!w.hidden)w.textContent=e?'Errore nella scena: '+e:'Fuori dalla zona Instagram: '+[...new Set(bad)].join(' · ')}
 // safe zone of Instagram's interface, and a red frame on any text that leaves it
 function scGuide(){if(!scOn())return;const b=SCN.base,z=SCN.z;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);if(!z)return;g.setTransform(SC,0,0,SC,0,0);
@@ -1441,11 +1451,36 @@ function scGuide(){if(!scOn())return;const b=SCN.base,z=SCN.z;g.setTransform(1,0
 function scStrip(){const D=SCN.base.dur,n=20,c=document.createElement('canvas');c.width=54*n;c.height=96;SCN.strip={c,x:c.getContext('2d'),n,tw:54,th:96,D};scThumb(0)}
 function scThumb(j){const s=SCN.strip;if(!s||j>=s.n)return;const f=SCN.fr;(window.requestIdleCallback||(h=>setTimeout(h,60)))(()=>{if(f===SCN.fr&&SCN.strip===s)f.contentWindow.postMessage({k:'thumb',j,t:(j+.6)/s.n*s.D},'*')})}
 let scOpen='';
+// ---------- history of the changes: every version Claude sends is kept, so nothing is missed and before/after can be compared ----------
+const HI={l:null,v:null,rev:0,lato:'dopo',auto:null,cache:new Map(),busy:0};
+const hiList=()=>{const l=HI.l,c=HI.v?HI.v.scene:S.scene;return l&&c&&l.id===c.id&&Array.isArray(l.list)?l.list:[]};
+const hiOra=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+async function hiGet(rev){const k=HI.l.id+'-'+rev;if(!HI.cache.has(k)){const s=await DB.doc('storia/'+k).get();if(!s.exists)return null;HI.cache.set(k,s.data())}return HI.cache.get(k)}
+async function hiShow(rev,lato){const L=hiList(),i=L.findIndex(q=>q.rev===rev);if(i<0)return;const id=++HI.busy,h=L[i],want=lato==='prima'&&i>0?L[i-1].rev:rev;let d=null;try{d=await hiGet(want)}catch(_){}
+ if(id!==HI.busy)return;if(!d){toast('Questa versione non si carica: riprova tra un attimo');return}
+ if(!HI.v)HI.v={base:SCN.base,scene:S.scene};HI.rev=rev;HI.lato=lato;const sc=d.scena.scene,q=sc.find(z=>z.f===h.f)||sc[0];
+ SCN.base=d.base;S.scene={...d.scena,rev:'s'+want+lato,focus:[q.t,q.end],chi:h.f};scOpen=h.f;$('scFol').setAttribute('aria-pressed','true');scNew();hiBar()}
+function hiExit(){clearTimeout(HI.auto);HI.auto=null;HI.busy++;if(!HI.v)return;const v=HI.v;HI.v=null;SCN.base=v.base;S.scene=v.scene;scNew();hiBar();rCode()}
+function hiAll(i=0){const L=hiList();clearTimeout(HI.auto);if(i>=L.length){hiExit();toast('Hai rivisto tutte le modifiche');return}
+ const go=l=>hiShow(L[i].rev,l),dur=Math.min(5200,Math.max(2600,((L[i].fine-L[i].t)||3)*1000+500));if(i>0){go('prima');HI.auto=setTimeout(()=>{go('dopo');HI.auto=setTimeout(()=>hiAll(i+1),dur)},dur)}else{go('dopo');HI.auto=setTimeout(()=>hiAll(i+1),dur)}hiBar()}
+function hiBar(){const b=$('hiBar'),L=hiList();b.hidden=!HI.v;if(!HI.v)return;const i=L.findIndex(q=>q.rev===HI.rev),h=L[i];if(!h)return;const nu=HI.v.scene&&L.length&&HI.v.scene.rev>L[L.length-1].rev;
+ b.innerHTML=`<div class="hit"><b>Modifica ${i+1} di ${L.length}</b><span>${esc(h.nota||h.n)}</span></div><div class="hib"><button data-h="prev" aria-label="Modifica precedente"${i<1?' disabled':''}>‹</button><button data-h="prima" aria-pressed="${HI.lato==='prima'}"${i<1?' disabled':''}>Prima</button><button data-h="dopo" aria-pressed="${HI.lato==='dopo'}">Dopo</button><button data-h="next" aria-label="Modifica successiva"${i>=L.length-1?' disabled':''}>›</button><button data-h="esci" class="hil">${nu?'Nuova modifica':'Torna al vivo'}</button></div>`}
+$('hiBar').addEventListener('click',e=>{const k=e.target.dataset.h;if(!k)return;clearTimeout(HI.auto);HI.auto=null;const L=hiList(),i=L.findIndex(q=>q.rev===HI.rev);if(k==='esci')hiExit();else if(k==='prev'||k==='next'){const q=L[i+(k==='next'?1:-1)];if(q)hiShow(q.rev,'dopo')}else hiShow(HI.rev,k)});
+const hiHtml=()=>{const L=hiList();if(!L.length)return'';return `<div class="hist"><div class="hih"><b>Modifiche</b><button id="hiAll">Rivedile tutte</button></div>`+L.slice().reverse().map(h=>`<button class="hir${HI.v&&HI.rev===h.rev?' on':''}" data-r="${+h.rev}"><time>${hiOra(h.at)}</time><b>${esc(h.nota||'Aggiornata')}</b><span>${esc(h.n)}${h.piu||h.meno?` · <i>+${+h.piu||0}</i> <u>−${+h.meno||0}</u> righe`:''}</span></button>`).join('')+'</div>'};
+// the changed lines are typed again, so the eye finds what is different
+let hiType=0;function typeNew(box,qs){cancelAnimationFrame(hiType);const L=[...box.querySelectorAll(qs)];if(!L.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const T=L.map(e=>e.textContent),tot=T.reduce((a,b)=>a+b.length,0),v=Math.max(140,tot/5),t0=performance.now();L.forEach(e=>{e.textContent=' '});L[0].scrollIntoView({block:'nearest'});
+ const st=()=>{let n=(performance.now()-t0)/1000*v;L.forEach((e,i)=>{const k=Math.max(0,Math.min(T[i].length,Math.floor(n)));if(+e.dataset.k!==k){e.dataset.k=k;e.textContent=T[i].slice(0,k)||' '}e.classList.toggle('typ',n>0&&n<T[i].length);n-=T[i].length});if(n<0)hiType=requestAnimationFrame(st)};st()}
+// with nothing selected the inspector shows the changes: list, and the exact piece of code before and after
+function hiInsp(){if(sel||!scOn())return;const L=hiList();if(!L.length)return;const h=(HI.v&&L.find(q=>q.rev===HI.rev))||L[L.length-1],box=$('insp'),key=h.rev+'|'+HI.lato+'|'+!!HI.v+'|'+L.length;if(box.dataset.hk===key&&$('hiCode'))return;box.dataset.hk=key;
+ const d=Array.isArray(h.diff)?h.diff:[];box.innerHTML=hiHtml()+`<div class="hic" id="hiCode"><b>${HI.v?'Codice di questa modifica':'Ultima modifica nel codice'}</b><span>${esc(h.n)}</span>${d.map(q=>(q[0]?`<pre class="old">${esc(q[0])}</pre>`:'')+(q[1]?`<pre class="new">${esc(q[1])}</pre>`:'')).join('')||'<p>Prima versione salvata: da qui in poi vedi ogni differenza.</p>'}</div>`;
+ box.querySelectorAll('.hir').forEach(b=>b.addEventListener('click',()=>{clearTimeout(HI.auto);hiShow(+b.dataset.r,'dopo')}));$('hiAll').addEventListener('click',()=>hiAll(0))}
+let typed='';
 function rScene(){const l=S.scene;if(!l)return;const wk=l.chi||'';if(wk)scOpen=wk;const done=l.scene.length,bad=(l.fuori||[]).length;
  $('code').innerHTML=`<div class="sch"><b>${done} scen${done===1?'a':'e'}</b><span class="${bad?'ko':'ok'}">${bad?bad+' problemi da correggere':'Zona Instagram OK'}</span></div>`+l.scene.map((s,i)=>{const hot=new Set(s.righe||[]);let n=0;const w=/^sto/.test(s.st||'');
   return `<details class="scn${w?' work':''}" data-f="${esc(s.f)}" data-t="${+s.t}"${s.f===scOpen?' open':''}><summary><i></i><b>${i+1}. ${esc(s.n)}</b><span>${smpte(+s.t)}</span><em>${esc(s.st||'')}</em></summary><pre>${s.code.split('\n').map((r,k)=>`<span class="${hot.has(k)?'new" style="animation-delay:'+Math.min(1.6,(n++)*.045).toFixed(2)+'s':''}">${esc(r)||' '}</span>`).join('')}</pre></details>`}).join('');
  $('code').querySelectorAll('.scn').forEach(d=>d.querySelector('summary').addEventListener('click',()=>{scOpen=d.open?'':d.dataset.f;scSetFollow(false);seek(+d.dataset.t+.02)}));
- const o=$('code').querySelector('.scn.work');if(o&&innerWidth>900)o.scrollIntoView({block:'nearest'})}
+ hiInsp();
+ const o=$('code').querySelector(HI.v?'.scn[open]':'.scn.work');if(typed!==l.id+l.rev){typed=l.id+l.rev;typeNew($('hiCode')||$('code'),$('hiCode')?'.new':'.scn[open] pre .new')}if(o&&innerWidth>900)o.scrollIntoView({block:'nearest'})}
 // tells Claude whether the live monitor really runs on this computer
 let scD='';function scDiag(st){const k=SCN.rev+st;if(k===scD||!DB)return;scD=k;setTimeout(()=>DB.doc('diag/scene').set({rev:SCN.rev,st,ms:Math.round(SCN.avg*10)/10,scala:Math.round(SCN.k*100)/100,w:cv.width,err:(SCN.err||[]).slice(0,3).concat(SCN.serr||[]),audio:hasVid(),vista:!V.hidden,at:Date.now()}).catch(()=>{}),st==='ok'?3500:0)}
 
@@ -1592,7 +1627,7 @@ if(window.claude&&window.claude.use)macInit();
  db.doc('live/agents').onSnapshot(s=>{ok();if(MAC.own)return;S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
  db.doc('live/log').onSnapshot(s=>{ok();if(MAC.own)return;S.log=(s.exists&&s.data().entries)||[];rLog()},err);
  doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);db.collection('todo').onSnapshot(q=>{TODO=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.t==='string');rTasks()},()=>{});doc('live/preview','pv',()=>{rPv();macFrame()});doc('live/plan','plan',rPlan);
- db.doc('scena/base').onSnapshot(s=>{SCN.base=s.exists?s.data():null;scNew()},()=>{});db.doc('live/scene').onSnapshot(s=>{S.scene=s.exists?s.data():null;scNew()},()=>{});
+ db.doc('scena/base').onSnapshot(s=>{const d=s.exists?s.data():null;if(HI.v){HI.v.base=d;return}SCN.base=d;scNew()},()=>{});db.doc('live/scene').onSnapshot(s=>{const d=s.exists?s.data():null;if(HI.v){HI.v.scene=d;hiBar();return}S.scene=d;scNew()},()=>{});db.doc('live/storia').onSnapshot(s=>{HI.l=s.exists?s.data():null;if(HI.l&&S.scene&&!HI.v)rCode();hiBar()},()=>{});
  db.collection('projects').onSnapshot(q=>{ok();MAC.cloud=q.docs.map(d=>({id:d.id,...d.data()}));S.projects=macProjects();rProjects();rTasks()},err);
  db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds();rTasks()},()=>{});
  $('cmdf').addEventListener('submit',async e=>{e.preventDefault();const v=$('cmdi').value.trim();if(!v)return;const d=new Date();const when=d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
