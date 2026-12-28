@@ -101,7 +101,7 @@ class Vivo:
             h.update(rev=self.rev, at=live['at'], nota=D.get('nota') or 'Codice salvato'); self.H['list'] = (self.H['list'] + [h])[-60:]
             wj(f'{self.d}/storia/{self.rev}.json', {'base': base, 'scena': live}); wj(self.d + '/storia/lista.json', self.H)
         ST.put('live/timeline', {'dur': P['dur'], 'fps': P['fps'], 'tracks': [{'name': 'Video', 'color': '#7C8794', 'clips': [[q['t'], q['end'], q['n'], 'camera'] for q in L]}] + (P.get('tracce') or []), 'wave': P.get('onda') or [], 'code': []})
-        if P.get('parole'): ST.put('live/transcript', {'words': P['parole']})
+        if P.get('parole'): ST.put('live/transcript', {'dur': P['dur'], 'words': P['parole']})
         ST.put('live/plan', {'ready': False, 'proxy': base['audio']}); ST.put('scena/base', base); ST.put('live/scene', live); ST.put('live/storia', dict(self.H))
         if h: self.dico('faceless', f"{h['n']} · {h['nota']} (+{h['piu']} −{h['meno']} righe)")
 
