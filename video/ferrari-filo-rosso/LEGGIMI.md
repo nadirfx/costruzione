@@ -34,3 +34,7 @@
 - CTA nella voce: **commenta "AI"**.
 - Jarvis: `sorgenti-voce/jarvis_live.py` + `engine/manuale.py` mostrano nell'app un montaggio fatto a mano.
 - **Sound design v2:** i colpi della v1 stavano sotto i 100 Hz e sul telefono sparivano (effetti a −24/−31 dB dalla voce nella banda 300–8000 Hz). Ora colpi a 4 strati con corpo a 120–260 Hz, motore a impulsi, whoosh a 3 bande; `mix.py` regola il livello parola per parola (margine ≥ 7,5 dB sulla voce, anche nelle pause).
+- **Sound design v3, quello buono (28 dic 2026):** v1 e v2 erano suoni creati con il codice; l'utente ha bocciato il motore finto dell'inizio ("fastidioso, non è sound design da cinema"). Ora `sfx_cinema.py` usa solo suoni registrati di Epidemic Sound (via Higgsfield), pochi e in gerarchia; niente motori. Mix: `python3 mix.py <cartella> <effetti.npy> 0.45`.
+  Apertura: onda profonda con l'auto, silenzio, colpo su LAMBORGHINI.
+  Id: low_hit d106e784, boom_heavy 47d83a22, boom_deep 2f0a40ab, whoosh_med 36d506f7, whoosh_deep 689b1489, whoosh_airy fe174b5e, sand b132b974, clock d06de318, pop 9da883ac, key 67dabac0, send eda48cdb, riser fd98cb0b.
+  I file dei suoni **non** vanno nel repository (è pubblico) e la licenza vale per un video: per ogni video nuovo si riscaricano.

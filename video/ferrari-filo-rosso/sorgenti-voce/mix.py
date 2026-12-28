@@ -8,13 +8,13 @@ def sm(x,ms):
     n=int(SR*ms/1000);w=np.hanning(n);return np.convolve(x,w/w.sum(),'same')
 W=json.load(open('voce/parole.json'))
 db=lambda a:20*np.log10(np.sqrt(np.mean(a**2))+1e-9)
-TARGET=7.5   # every word keeps at least this many dB over the effects; elsewhere they come up to full level
-g=1.6;ride=np.ones(N)
+TARGET=8.5   # every word keeps at least this many dB over the effects; elsewhere they come up to full level
+g=float(sys.argv[3]) if len(sys.argv)>3 else 1.6;ride=np.ones(N)   # low gain = the limits below touch only the loudest hits, so the dynamics stay alive
 # in the pauses too: no 40 ms of effects above (typical voice level - 7.5 dB), full band and phone band
 ph=sg.butter(4,[300,8000],'band',fs=SR,output='sos')
 def peakcap(ride):
     for flt in (lambda x:x,lambda x:sg.sosfilt(ph,x)):
-        vf=flt(v);ref=np.median([np.sqrt(np.mean(vf[int(a*SR):int(b*SR)]**2)) for a,b,*_ in W if b-a>.08])*10**(-7.5/20)
+        vf=flt(v);ref=np.median([np.sqrt(np.mean(vf[int(a*SR):int(b*SR)]**2)) for a,b,*_ in W if b-a>.08])*10**(-8.5/20)
         n=1920;e=np.sqrt(np.convolve(flt(fx.mean(1)*g*ride)**2,np.ones(n)/n,'same'))
         q=np.minimum(1,ref/(e+1e-9));q=-np.array(__import__('scipy.ndimage',fromlist=['x']).maximum_filter1d(-q,2400));ride=ride*np.minimum(q,sm(q,30))
     return ride

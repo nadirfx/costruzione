@@ -16,3 +16,4 @@
 {"t": "22:43:31", "who": "Controllo qualità", "agent": "controllo", "msg": "Tutti i controlli superati, con 2 avvisi.", "level": "ok"}
 {"t": "22:43:31", "who": "JARVIS", "agent": "jarvis", "msg": "Consegnato: ferrari-voce-4k.mp4 (57,4 MB).", "level": "ok"}
 {"t": "22:59:35", "who": "Sound designer", "agent": "sound", "msg": "Effetti rifatti: più corpo sulle medie, così si sentono anche dal telefono. Sempre almeno 7,8 dB sotto la voce.", "level": "ok"}
+{"t": "09:49:18", "who": "Sound designer", "agent": "sound", "msg": "Tolto il motore finto. Solo suoni registrati: onda, silenzio, colpo sul nome.", "level": "ok"}
