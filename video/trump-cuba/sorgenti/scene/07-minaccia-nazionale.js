@@ -1,0 +1,3 @@
+{t:20.86,nome:'Minaccia nazionale',colpi:[22.87],dir:[1,0],d(t){ // January: national threat
+  x.fillStyle='#050506';x.fillRect(0,0,W,H);const u=t-20.86,im=IM.head,h=1560*(1.03+u*.03),w=h*im.width/im.height;x.save();x.globalAlpha=.92;x.drawImage(im,560-w*HX+u*10,820-h*HY,w,h);x.restore();const g=x.createLinearGradient(0,980,0,1400);g.addColorStop(0,'rgba(5,5,6,0)');g.addColorStop(1,'rgba(5,5,6,1)');x.fillStyle=g;x.fillRect(0,980,W,940);x.fillStyle='rgba(227,18,43,.14)';x.fillRect(0,0,W,H);
+  tag(t,'GENNAIO 2026',232,21.03,{s:44});L(t,'Trump la dichiara una',1285,58,[21.67,22.17,22.29,22.71]);K(t,'MINACCIA',1490,190,22.87,{c:RED,glow:50});K(t,'NAZIONALE',1640,150,23.27,{})}}

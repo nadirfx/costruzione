@@ -1,0 +1,4 @@
+{t:45.92,nome:'La prossima mossa',colpi:[46.78, 47.72, 48.64],dir:[0,1],d(t){ // next move
+  const a=io(pr(t,45.9,48.9)),c=ME(-79.6,22.1),b=ME(-80.6,24.4);const hot=pr(t,48.60,48.85);const sh=t>48.64?Math.exp(-(t-48.64)*7)*16:0;x.save();x.translate(Math.sin(t*80)*sh,Math.cos(t*70)*sh);map(t,{cx:lerp(b[0],c[0],a),cy:lerp(b[1],c[1],a),zoom:lerp(1.15,1.28,a),tilt:lerp(.55,.95,a),rot:lerp(.22,-.12,a)},{cuba:.25+.75*eo(hot),us:.5*(1-pr(t,47.7,48)),cubaH:lerp(10,46,eo5(hot))});
+  L(t,'Quindi la prossima',284,60,[46.00,46.30,46.42]);K(t,'MOSSA',510,210,46.78,{glow:40});const o=1-pr(t,48.18,48.34);x.save();x.globalAlpha=o;L(t,'non è di',1255,60,[47.40,47.54,47.60]);K(t,'TRUMP',1470,200,47.72,{});const k=eo5(pr(t,48.0,48.25));if(k>0){x.fillStyle=RED;x.shadowColor=RED;x.shadowBlur=30*Q;x.fillRect(300,1386,480*k,20)}x.restore();
+  L(t,'Ma è di',1226,64,[48.34,48.46,48.52]);K(t,'CUBA',1560,330,48.64,{c:RED,glow:80,st:.02,max:820});x.restore();flash(t,48.66,'255,40,50',.7)}}

@@ -1,0 +1,5 @@
+{t:31.98,nome:'Solo loro',colpi:[33.39, 35.39],dir:[1,0],d(t){ // only they say so
+  glowBG(t,.5,540,760);const z=1+.03*(t-32);L(t,'Gli americani dicono',310,62,[32.05,32.17,33.09]);const mv=io(pr(t,33.95,34.5));K(t,'DI SÌ',lerp(1010,470,mv),lerp(460,130,mv),33.39,{glow:44});
+  // a crowd of voices: only one is lit
+  if(t>32){for(let r=0;r<6;r++)for(let c=0;c<6;c++){const i=r*6+c,a=32.05+rnd(i)*1.9,u=eo5(pr(t,a,a+.35));if(u<=0)continue;const me=r===2&&c===3,X=540+(c-2.5)*138*z,Y=650+r*112*z;const on=me?eo5(pr(t,34.95,35.2)):0;x.save();x.globalAlpha=u*(me?.3+.7*on:.26)*(t<33.95?.6:1);x.translate(X,Y);const s=(me?1+.55*on:1)*u;x.scale(s,s);x.fillStyle=me&&on>0?RED:'#8a8a94';if(on>0){x.shadowColor=RED;x.shadowBlur=50*Q*on}x.beginPath();x.roundRect(-48,-34,96,62,18);x.fill();x.beginPath();x.moveTo(-18,24);x.lineTo(-24,48);x.lineTo(8,26);x.fill();x.restore();if(me&&on>0){x.save();x.font='38px AN';x.textAlign='center';x.fillStyle='#fff';x.globalAlpha=on;x.letterSpacing='2px';x.fillText('USA',X+1,Y+11);x.restore()}}}
+  L(t,'Ma per ora, lo dicono',1345,60,[34.13,34.29,34.47,34.95,35.07]);K(t,'SOLO LORO',1560,200,35.39,{c:RED,glow:50})}}

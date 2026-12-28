@@ -1,0 +1,8 @@
+{t:6.74,nome:'F-35 e 32 bombe',colpi:[7.22, 8.42, 9.4],dir:[1,0],d(t){ // F-35, 32 bombs
+  x.fillStyle='#0a0b0f';x.fillRect(0,0,W,H);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b0408');g.addColorStop(.5,'#3a060e');g.addColorStop(1,'#050506');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const sp=t<8.3?1:.5;for(let i=0;i<46;i++){const y=rnd(i)*H,l=160+rnd(i+5)*520,v=1900+rnd(i+8)*2600;const X=W+l-((t*v*.6+rnd(i+2)*3000)%(W+2*l));x.fillStyle=`rgba(255,255,255,${.04+.10*rnd(i+4)})`;x.fillRect(X,y,l,2+rnd(i)*3)}
+  const up=io(pr(t,8.15,8.6));K(t,'F-35',700-up*290,430*(1-.45*up),7.22,{glow:30,max:940*(1-.45*up)});L(t,'caccia',300-up*60,70,[6.80],{a:1-up});
+  const e=eo5(pr(t,6.72,7.35)),ex=ei(pr(t,8.9,11.1)),jx=lerp(-1150,540,e)+Math.sin(t*2.2)*14+ex*420,jy=lerp(1300,1030,e)-up*300+Math.cos(t*2.7)*12-ex*30,js=lerp(1.35,1,e)*(1-.32*up)*(1-.2*ex);const im=IM.jet,w=980*js,h=w*im.height/im.width;
+  x.save();x.translate(jx,jy);x.rotate(-.05-.03*up);for(let k=5;k>0;k--){x.globalAlpha=.07*(1-e*.6);x.drawImage(im,-w/2-k*46*(1-e*.7),-h/2,w,h)}x.globalAlpha=1;x.shadowColor='rgba(227,18,43,.9)';x.shadowBlur=50*Q;x.drawImage(im,-w/2,-h/2,w,h);x.restore();
+  const n=Math.floor(32*eo(pr(t,8.42,9.0))+1e-6);if(t>8.4){for(let i=0;i<32;i++){const a=8.42+i*.019,u=pr(t,a,a+.24);if(u<=0)continue;const c=i%8,r=Math.floor(i/8);bomb(540+(c-3.5)*104,1000+r*104-(1-eo(u))*240,.86,r%2?'#fff':WH,cl(u*2)*.9)}
+    K(t,String(Math.max(1,n)),1560,0.1+210,8.42,{x:255,c:RED,st:0,glow:50,max:330});L(t,'bombe di',1478,56,[9.00,9.28],{x:660,f:'SFH'});L(t,'precisione',1550,72,[9.40],{x:660,f:'SFH'});tag(t,'«DICE TRUMP»',1650,10.02,{x:540,s:32})}}}

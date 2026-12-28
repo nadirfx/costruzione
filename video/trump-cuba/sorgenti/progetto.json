@@ -1,0 +1,42 @@
+{
+ "id": "trump-cuba",
+ "nome": "Trump · Cuba",
+ "W": 1080,
+ "H": 1920,
+ "fps": 60,
+ "dur": 55.4,
+ "audio_url": "/_blob/2c2e0f2d9daf653bea9c5c6df7518ee0",
+ "immagini": {
+  "head": {
+   "file": "img/head.png",
+   "url": "/_blob/f219ca854a48dbe8ffebaae20cd72c09"
+  },
+  "jet": {
+   "file": "img/jet.png",
+   "url": "/_blob/820cf734259c843d46dfbd07c650859d"
+  },
+  "havana": {
+   "file": "img/havana.jpg",
+   "url": "/_blob/14d52661327eee471d888c985868cb5b"
+  },
+  "capitol": {
+   "file": "img/capitol.jpg",
+   "url": "/_blob/5cf410f618089f5ac1e25fa5638f0393"
+  },
+  "oil": {
+   "file": "img/oil.jpg",
+   "url": "/_blob/4dffb44c80a9984bde11151b1d010e98"
+  }
+ },
+ "font": {
+  "AN": {
+   "file": "fonts/Anton-Regular.ttf"
+  },
+  "SFS": {
+   "file": "fonts/SF-Pro-Display-Semibold.otf"
+  },
+  "SFH": {
+   "file": "fonts/SF-Pro-Display-Heavy.otf"
+  }
+ }
+}

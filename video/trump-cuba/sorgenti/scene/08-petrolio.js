@@ -1,0 +1,4 @@
+{t:24.06,nome:'Petrolio',colpi:[24.87, 25.31],dir:[1,0],d(t){ // oil blockade
+  const u=t-24.06;cover(IM.oil,1.08+u*.06,-20+u*26,-40);x.fillStyle='rgba(40,0,6,.42)';x.fillRect(0,0,W,H);shade(.6,.95,.05);
+  L(t,'Poi il',298,60,[24.13,24.73]);K(t,'BLOCCO',540,230,24.87,{glow:40});for(let i=0;i<2;i++){const k=eo5(pr(t,24.90+i*.10,25.2+i*.10));if(k>0){x.save();x.translate(540,860);x.rotate(i?-.5:.5);x.fillStyle=RED;x.shadowColor=RED;x.shadowBlur=40*Q;x.beginPath();x.rect(-700,-52,1400*k,104);x.fill();x.clip();x.shadowBlur=0;x.fillStyle='rgba(0,0,0,.55)';for(let s=-12;s<14;s++){x.beginPath();x.moveTo(s*110+(t*60)%110,-52);x.lineTo(s*110+55+(t*60)%110,-52);x.lineTo(s*110+5+(t*60)%110,52);x.lineTo(s*110-50+(t*60)%110,52);x.fill()}x.restore()}}
+  L(t,'del',1246,60,[25.17]);K(t,'PETROLIO',1470,210,25.31,{c:RED,glow:50})}}

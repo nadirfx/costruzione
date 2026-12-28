@@ -1,0 +1,4 @@
+{t:42.0,nome:'Finita qui',colpi:[43.12, 44.46, 44.94],dir:[-1,0],d(t){ // it is over, unless
+  x.fillStyle='#050506';x.fillRect(0,0,W,H);const u=t-42,im=IM.head,h=1640*(1.12-u*.022),w=h*im.width/im.height;const d=io(pr(t,43.86,44.12)),df=io(pr(t,43.60,43.97));x.save();x.globalAlpha=1-df;x.drawImage(im,540-w*HX-u*8,820-h*HY,w,h);x.restore();const g=x.createLinearGradient(0,960,0,1400);g.addColorStop(0,'rgba(5,5,6,0)');g.addColorStop(1,'rgba(5,5,6,1)');x.fillStyle=g;x.fillRect(0,960,W,960);x.fillStyle=`rgba(227,18,43,${.05+.2*d})`;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=1-d;L(t,'Trump dice che è',1290,60,[42.08,42.64,42.98,43.08]);K(t,'FINITA QUI',1520,220,43.12,{});x.restore();
+  if(t>43.9){L(t,'A meno che',690,72,[43.98,44.06,44.28]);K(t,'CUBA',980,280,44.46,{c:RED,glow:60});K(t,'NON RISPONDA',1200,190,44.94,{glow:44})}}}

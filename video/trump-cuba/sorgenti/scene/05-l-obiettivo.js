@@ -1,0 +1,5 @@
+{t:10.92,nome:'L\'obiettivo',colpi:[13.09, 13.64],dir:[0,1],d(t){ // the target according to Washington
+  glowBG(t,.75,540,860);const u=t-10.92;const z=1.02+u*.05;x.save();x.translate(540,860);x.scale(z,z);x.rotate(0);x.translate(-540,-860);factory(t,900,1,{grow:pr(t,10.95,11.7),hot:13.09});
+  [[-.9,13.64],[0,13.72],[.9,13.80],[-.45,13.95],[.45,14.02]].forEach(([k,a],i)=>{const v=eo(pr(t,a,a+.8));if(v>0)drone(540+k*330*v,830-v*(165+(i%2)*85)-Math.sin(t*3+i)*8,.35+.6*v,k*.35,i<3?WH:RED,cl(v*3))});x.restore();
+  const r=eo5(pr(t,11.0,11.7));{const q=Math.max(0,(t-11)*.8)%1;x.strokeStyle=`rgba(227,18,43,${.55*(1-q)})`;x.lineWidth=4;x.beginPath();x.ellipse(540,880,q*620,q*340,0,0,7);x.stroke()}reticle(lerp(220,540,r)+Math.sin(t*5)*5*(1-r),lerp(500,850,r),lerp(420,330,r)-18*Math.exp(-Math.max(0,t-13.09)*8),r,t*.5);
+  K(t,'L\'OBIETTIVO',330,130,10.98,{});L(t,'secondo gli americani:',430,56,[11.80,12.22,12.30],{c:'#ffb9bf'});L(t,'una fabbrica di',1370,62,[12.90,13.09,13.51]);K(t,'DRONI D\'ATTACCO',1530,180,13.64,{c:RED,glow:44})}}
