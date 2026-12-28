@@ -11,3 +11,12 @@ video/awareness-blu/sorgenti/fonts/
 # clip di altri: non nel repository pubblico
 video/awareness-blu/*.mp4
 video/awareness-blu/sorgenti/voce/*.wav
+
+**/sorgenti/render/
+**/sorgenti/render.json
+video/prima-dopo-opus/**/*.mp4
+video/prima-dopo-opus/**/*.wav
+video/prima-dopo-opus/**/base0.jpg
+video/muro-rosso/**/*.mp4
+video/muro-rosso/**/*.wav
+video/muro-rosso/**/*.mp3

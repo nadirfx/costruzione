@@ -61,7 +61,7 @@ class Vivo:
 
     def file(self):
         r = {}
-        for f in glob.glob(self.d + '/scene/*.js') + [self.d + '/' + n for n in ('comune.js', 'dati.js', 'progetto.json', 'diretta.json')]:
+        for f in glob.glob(self.d + '/scene/*.js') + [self.d + '/' + n for n in ('comune.js', 'dati.js', 'progetto.json', 'diretta.json', 'clip/vivo.mp4')]:
             try: s = os.stat(f); r[os.path.relpath(f, self.d)] = (s.st_mtime_ns, s.st_size)
             except OSError: pass
         return r
@@ -93,12 +93,15 @@ class Vivo:
         self.code = {q['f']: q['code'] for q in L}; self.comune = comune
         base = {'id': self.pid, 'W': P['W'], 'H': P['H'], 'fps': P['fps'], 'dur': P['dur'], 'motore': scena.rd(os.path.join(scena.QUI, 'motore.js')), 'dati': scena.rd(self.d + '/dati.js'),
                 'img': {k: u(v['file']) for k, v in P['immagini'].items()}, 'font': {}, 'audio': u(P.get('audio')), 'clip': False, 'anton': ''}
+        c = (P.get('clip') or {}).get('vivo')   # filmed footage: a light mp4 with the picture on the left, the cut-out on the right and the sound
+        if c and os.path.exists(f'{self.d}/{c}'): base['clip'] = True; base['audio'] = f"{u(c)}?{int(os.path.getmtime(f'{self.d}/{c}'))}"
         if focus: self.rev += 1
         live = {'id': self.pid, 'rev': self.rev, 'at': ORA(), 'comune': comune, 'scene': L, 'focus': [h['t'], h['fine']] if h else None, 'chi': h['f'] if h else '', 'fuori': []}
         if h:
             h.update(rev=self.rev, at=live['at'], nota=D.get('nota') or 'Codice salvato'); self.H['list'] = (self.H['list'] + [h])[-60:]
             wj(f'{self.d}/storia/{self.rev}.json', {'base': base, 'scena': live}); wj(self.d + '/storia/lista.json', self.H)
-        ST.put('live/timeline', {'dur': P['dur'], 'fps': P['fps'], 'tracks': [{'name': 'Video', 'color': '#7C8794', 'clips': [[q['t'], q['end'], q['n'], 'camera'] for q in L]}], 'wave': [], 'code': []})
+        ST.put('live/timeline', {'dur': P['dur'], 'fps': P['fps'], 'tracks': [{'name': 'Video', 'color': '#7C8794', 'clips': [[q['t'], q['end'], q['n'], 'camera'] for q in L]}] + (P.get('tracce') or []), 'wave': P.get('onda') or [], 'code': []})
+        if P.get('parole'): ST.put('live/transcript', {'words': P['parole']})
         ST.put('live/plan', {'ready': False, 'proxy': base['audio']}); ST.put('scena/base', base); ST.put('live/scene', live); ST.put('live/storia', dict(self.H))
         if h: self.dico('faceless', f"{h['n']} · {h['nota']} (+{h['piu']} −{h['meno']} righe)")
 
