@@ -1,7 +1,8 @@
 # Jarvis: version 2 while it renders (`fine` when the 4K is ready)
-import glob,time
+import glob,time,sys
+ARG=list(sys.argv)
 exec(open('/home/user/costruzione/video/trump-cuba/sorgenti/jl.py').read())
-F='/tmp/claude-0/s/169527417461/scratchpad/cu/';FINE=len(sys.argv)>1
+F='/tmp/claude-0/s/169527417461/scratchpad/cu/';FINE=len(ARG)>1
 J=manuale.Lavoro('trump-cuba','Trump · Cuba','motion','#E3122B',resume=True);s=J.S.s
 T=json.load(open('work/sync/trump-cuba/tracce.json'));J.tracks(T['tracks'],D)
 n=len(glob.glob(F+'fr/*.jpg'));el=time.time()-float(open(F+'t0').read())
@@ -13,10 +14,11 @@ if not FINE:
     J.agent('montaggio','working',f'Render 4K · fotogramma {n} di 3324');J.step('render','working')
     if n<900: J.say('grafico','Versione 2: 25 scene nuove, SF Pro a due livelli, crema e nero','ok');J.say('controllo','Zona Instagram: 0 scritte fuori (prima erano 40)','ok')
 else:
-    V=sys.argv[1];json.dump({'proxy':V},open('work/trump-cuba/media.json','w'));s['video_url']=V;s.pop('rp',None);s['project'].update(status='pronto',progress=100,mode='4K',w=2160,h=3840,kind='Reel · motion design')
+    V=ARG[1];json.dump({'proxy':V},open('work/trump-cuba/media.json','w'));s['video_url']=V;s.pop('rp',None);s['project'].update(status='pronto',progress=100,mode='4K',w=2160,h=3840,kind='Reel · motion design')
     s['checks']+=[c('Fotogrammi','3324 su 3324, 60 fps','tutti'),c('Colori','BT.709 dichiarato','BT.709'),c('Fatti','ricontrollati, fonti a schermo','verificati')]
     for a in s['agents'].values(): a['state']='done'
     for x in s['steps']: x['state']='done'
     J.say('jarvis','Trump · Cuba versione 2 pronto in 4K','ok')
-    o='work/sync/trump-cuba/';json.dump({"name":"Trump · Cuba","style":"motion","color":"#E3122B","status":"pronto","statusLabel":"pronto · controlli 9/9","date":s['project']['created'][:16].replace('T',' '),"path":"video/trump-cuba/trump-cuba-4k.mp4","mb":float(sys.argv[3]),"dur":D,"kind":"Reel · motion design","live":True,"vertical":True,"thumb":sys.argv[2],"preview":V},open(o+'projects__trump-cuba.json','w'),ensure_ascii=False)
-J.push();print(n,'fotogrammi in',round(el),'s')
+    J.push();o='work/sync/trump-cuba/';json.dump({"name":"Trump · Cuba","style":"motion","color":"#E3122B","status":"pronto","statusLabel":"pronto · controlli 9/9","date":s['project']['created'][:16].replace('T',' '),"path":"video/trump-cuba/trump-cuba-4k.mp4","mb":float(ARG[3]),"dur":D,"kind":"Reel · motion design","live":True,"vertical":True,"thumb":ARG[2],"preview":V},open(o+'projects__trump-cuba.json','w'),ensure_ascii=False)
+if not FINE: J.push()
+print(n,'fotogrammi in',round(el),'s')
