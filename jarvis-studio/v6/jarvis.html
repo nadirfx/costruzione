@@ -536,6 +536,8 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 .scn{border-radius:14px;background:#151518;margin:0 0 6px;overflow:hidden}.scn summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 9px;align-items:center;padding:11px 12px;cursor:pointer;list-style:none}.scn summary::-webkit-details-marker{display:none}.scn summary i{width:8px;height:8px;border-radius:50%;background:#34E27A}.scn.work summary i{background:var(--lime);animation:scp 1.1s infinite}.scn b{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scn summary span{font:500 11.5px var(--mono);color:#8E98A3}.scn em{grid-column:2/4;font-style:normal;font-size:12.5px;color:#8E98A3}.scn.work em{color:var(--lime)}
 .scn pre{margin:0;padding:8px 0 12px;font:12px/1.55 var(--mono);color:#B9C0C8;overflow-x:auto;max-height:340px}.scn pre span{display:block;padding:0 12px;white-space:pre;width:max-content;min-width:100%}.scn pre .new{background:rgba(212,255,58,.12);color:#F2FFC2;animation:scl .35s both}@keyframes scl{from{opacity:0;transform:translateX(-8px)}}
 @media(prefers-reduced-motion:reduce){.scn pre .new,.schud i,.scfol i,.scn summary i{animation:none!important}}
+
+.scn pre span{white-space:pre-wrap;width:auto;overflow-wrap:anywhere}
 </style>
 
 <div class="app">
@@ -960,13 +962,13 @@ function textDx(e,t){const c=e.carry;const d=u=>{const q=camAt(u);return (q[4]??
 // ---------- monitor ----------
 const proxyUrl=()=>S.plan&&safeUrl(S.plan.proxy)&&locUrl(S.plan.proxy)?S.plan.proxy:null;
 const finalUrl=()=>S.pv&&safeUrl(S.pv.video)&&locUrl(S.pv.video)?S.pv.video:null;
-function setMode(m,user){if(m!==mode){const st=$('stage');st.classList.add('swap');setTimeout(()=>st.classList.remove('swap'),260)}mode=m;if(user)modeChosen=true;$('mLive').setAttribute('aria-pressed',m==='live');$('mRend').setAttribute('aria-pressed',m==='render');ensureSrc();dirty=true}
+function setMode(m,user){if(m!==mode){const st=$('stage');st.classList.add('swap');setTimeout(()=>st.classList.remove('swap'),260)}mode=m;if(user)modeChosen=true;$('mLive').setAttribute('aria-pressed',m==='live');$('mRend').setAttribute('aria-pressed',m==='render');ensureSrc();dirty=true;if(m==='live'&&S.scene&&SCN.base&&S.scene.rev!==SCN.rev)scNew()}
 $('mLive').addEventListener('click',()=>setMode('live',true));$('mRend').addEventListener('click',()=>{if(finalUrl())setMode('render',true)});
 function ensureSrc(){const u=mode==='render'?finalUrl():scOn()?safeUrl(SCN.base.audio):proxyUrl();$('pvEmpty').hidden=!!u||scOn()||(mode==='live'&&S.plan&&S.plan.ready);
  if(!u){if(vid.getAttribute('src')){vid.removeAttribute('src');vid.load()}return}
  if(vid.dataset.u!==u){const t=curT;const was=playing;vid.dataset.u=u;vid.src=u;vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=t}catch(_){}layoutStage();if(was)vid.play().catch(()=>{})},{once:true})}}
 const hasVid=()=>!!vid.getAttribute('src')&&vid.readyState>0;
-function layoutStage(){const P=scOn()?SCN.base:S.plan;const a=P&&P.W?P.W/P.H:(vid.videoWidth?vid.videoWidth/vid.videoHeight:16/9);if($('ed').classList.contains('vert')!==(a<.9)){$('ed').classList.toggle('vert',a<.9);requestAnimationFrame(layoutAll)}const W0=$('stagew').clientWidth,H0=$('stagew').clientHeight;if(!W0||!H0)return;
+function layoutStage(){const P=scOn()||(window.JLOCAL&&SCN.base)?SCN.base:S.plan;const a=P&&P.W?P.W/P.H:(vid.videoWidth?vid.videoWidth/vid.videoHeight:16/9);if($('ed').classList.contains('vert')!==(a<.9)){$('ed').classList.toggle('vert',a<.9);requestAnimationFrame(layoutAll)}const W0=$('stagew').clientWidth,H0=$('stagew').clientHeight;if(!W0||!H0)return;
  const w=Math.min(W0,H0*a),h=w/a;const st=$('stage');st.style.width=w+'px';st.style.height=h+'px';const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
  SC=P&&P.W?cv.width/P.W:1;K=SC/2;g=cv.getContext('2d');
  if(typeof placeAB==='function')placeAB();const x0=(W0-w)/2,y0=(H0-h)/2;[['safe1',.05],['safe2',.1]].forEach(([id,m])=>{const el=$(id);el.style.left=(x0+w*m)+'px';el.style.top=(y0+h*m)+'px';el.style.width=(w*(1-2*m))+'px';el.style.height=(h*(1-2*m))+'px'});dirty=true}
@@ -1400,7 +1402,7 @@ $('bPauses').addEventListener('click',()=>{if(!words||!words.length)return;const
 
 // ---------- live scenes: the monitor runs the real animation code while Claude writes it ----------
 const SCN={base:null,fr:null,ok:false,busy:0,want:null,rev:-1,k:1,avg:0,loop:null,txt:[],img:null,imgKey:'',tries:0,strip:null};
-const scOn=()=>mode==='live'&&!SCN.fail&&!!SCN.base&&!!S.scene&&S.scene.id===SCN.base.id&&!(MAC&&MAC.own)&&(!S.job||S.job.id===SCN.base.id);
+const scOn=()=>mode==='live'&&!SCN.fail&&!!SCN.base&&!!S.scene&&S.scene.id===SCN.base.id&&!(MAC&&MAC.own)&&!(S.pv&&S.pv.live&&S.pv.live.diretta)&&(!S.job||S.job.id===SCN.base.id);
 const scHide=()=>{$('scW').hidden=true;$('scHud').hidden=true;$('scWarn').hidden=true;$('scFol').hidden=true};
 const scTag=s=>'<script>'+String(s||'').replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--')+'<\/script>';
 const SCRUN=`const out=(m,t)=>parent.postMessage(m,'*',t||[]);addEventListener('message',async e=>{if(e.source!==parent)return;const m=e.data;
@@ -1592,7 +1594,12 @@ async function macApply(D){MAC.own=true;const ch=k=>{const j=JSON.stringify(D[k]
  await go('live/plan','plan',rPlan);await go('live/timeline','tl',rTl);await go('live/transcript','tr',()=>{rTr();place()});
  await go('live/agents','agents',rAgents,v=>v.map||{});await go('live/log','log',rLog,v=>v.entries||[]);await go('live/job','job',rJob);
  await go('live/checks','checks',rChecks);await go('live/preview','pv',()=>{rPv();macFrame()});macFrame()}
-function macFrame(){const L=S.pv&&S.pv.live,on=!scOn()&&!!((MAC.run||(!MAC.own&&S.job&&S.job.status==='working'))&&L&&safeUrl(L.src));$('mLiveF').hidden=!on;if(on&&$('mLiveI').dataset.u!==L.src){$('mLiveI').dataset.u=L.src;$('mLiveI').src=L.src;$('mLiveT').textContent='Render · '+smpte(L.t)}}
+function macFrame(){const L=S.pv&&S.pv.live;if(!!(L&&L.diretta)!==!!macFrame.d){macFrame.d=!!(L&&L.diretta);if(macFrame.d&&playing)pause();ensureSrc();layoutStage();dirty=true}const on=!scOn()&&!!((MAC.run||(!MAC.own&&S.job&&S.job.status==='working'))&&L&&safeUrl(L.src));$('mLiveF').hidden=!on;if(on&&L.diretta){dirWalk();return}if(on&&$('mLiveI').dataset.u!==L.src){$('mLiveI').dataset.u=L.src;$('mLiveI').src=L.src;$('mLiveT').textContent='Render · '+(L.n?`fotogramma ${+L.n} di ${+L.tot}`:smpte(L.t));}}
+// direct from the Mac: every rendered frame is shown, one after the other, none skipped
+const DIR={k:'',i:0,busy:false};
+async function dirWalk(){if(DIR.busy)return;DIR.busy=true;try{for(;;){const L=S.pv&&S.pv.live;if(!L||!L.diretta)break;const m=/^(.*\/)(\d+)(\.jpg\?.*)$/.exec(L.src);if(!m)break;const k=m[1]+m[3];if(DIR.k!==k){DIR.k=k;DIR.i=0}if(DIR.i>=L.n)break;
+ const u=m[1]+String(DIR.i).padStart(5,'0')+m[3],im=new Image();im.src=u;try{await im.decode()}catch(_){}const o=$('mLiveI');im.id='mLiveI';im.alt='';o.replaceWith(im);DIR.i++;$('mLiveT').textContent=`Render · fotogramma ${DIR.i} di ${+L.tot}`;curT=(DIR.i-1)/fpsOf();lastT=curT;if(DIR.i%3===0)place();await new Promise(requestAnimationFrame)}}finally{DIR.busy=false}
+ if(S.pv&&!S.pv.live&&finalUrl()&&mode==='live'&&window.JLOCAL){seek(0);setMode('render',true)}}
 const macSlug=t=>(t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,''))||'video';
 async function macRun(job){const d=MAC.d;await d.fs.mkdir(MB+'/lavori',{recursive:true});await d.fs.writeFile(MB+'/lavori/'+job.id+'.json',JSON.stringify(job),'utf8');await d.fs.mkdir(MB+'/log',{recursive:true});
  // the id is a slug made of a-z, 0-9 and "-" only, so it is safe on the command line; nohup: the edit goes on if the window closes
@@ -1621,12 +1628,12 @@ if(window.claude&&window.claude.use)macInit();
  if(!db){clearTimeout(timer);conn('Apri su claude.ai per il live',COL.error);return}
  DB=db;claude.use('downloads').then(d=>{DL=d;if(!d)$('bShot').hidden=true}).catch(()=>{$('bShot').hidden=true});
  db.collection('notes').onSnapshot(q=>{NOTES=q.docs.map(d=>({id:d.id,...d.data()})).filter(n=>typeof n.t==='number'&&typeof n.text==='string');rNotes()},()=>{});
- let got=false;const ok=()=>{if(!got){got=true;clearTimeout(timer);conn('Claude collegato',COL.done)}};const err=()=>{clearTimeout(timer);conn('Errore di collegamento',COL.error)};
+ let got=false;const ok=()=>{if(!got){got=true;clearTimeout(timer);conn(window.JLOCAL?'In diretta dal Mac':'Claude collegato',COL.done)}};const err=()=>{clearTimeout(timer);conn('Errore di collegamento',COL.error)};
  const doc=(p,key,fn)=>db.doc(p).onSnapshot(s=>{ok();if(MAC.own&&key!=='tasks')return;S[key]=s.exists?s.data():null;fn()},err);
  doc('live/job','job',()=>{rJob();macFrame()});
  db.doc('live/agents').onSnapshot(s=>{ok();if(MAC.own)return;S.agents=(s.exists&&s.data().map)||{};rAgents()},err);
  db.doc('live/log').onSnapshot(s=>{ok();if(MAC.own)return;S.log=(s.exists&&s.data().entries)||[];rLog()},err);
- doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);db.collection('todo').onSnapshot(q=>{TODO=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.t==='string');rTasks()},()=>{});doc('live/preview','pv',()=>{rPv();macFrame()});doc('live/plan','plan',rPlan);
+ doc('live/transcript','tr',()=>{rTr();place()});doc('live/timeline','tl',rTl);doc('live/checks','checks',rChecks);doc('tasks/board','tasks',rTasks);db.collection('todo').onSnapshot(q=>{TODO=q.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.t==='string');rTasks()},()=>{});doc('live/preview','pv',()=>{rPv();macFrame();if(window.JLOCAL){if(finalUrl())dirWalk();else if(mode==='render')setMode('live')}});doc('live/plan','plan',rPlan);
  db.doc('scena/base').onSnapshot(s=>{const d=s.exists?s.data():null;if(HI.v){HI.v.base=d;return}SCN.base=d;scNew()},()=>{});db.doc('live/scene').onSnapshot(s=>{const d=s.exists?s.data():null;if(HI.v){HI.v.scene=d;hiBar();return}S.scene=d;scNew()},()=>{});db.doc('live/storia').onSnapshot(s=>{HI.l=s.exists?s.data():null;if(HI.l&&S.scene&&!HI.v)rCode();hiBar()},()=>{});
  db.collection('projects').onSnapshot(q=>{ok();MAC.cloud=q.docs.map(d=>({id:d.id,...d.data()}));S.projects=macProjects();rProjects();rTasks()},err);
  db.collection('commands').onSnapshot(q=>{S.cmds=q.docs.map(d=>d.data()).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));rCmds();rTasks()},()=>{});
