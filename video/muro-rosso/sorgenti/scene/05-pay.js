@@ -6,5 +6,5 @@
  },
  sopra(t){segue(t,()=>{
   T(t,'you either have to',1110,82,[8.45,8.59,8.77,8.91]);
-  KW(t,'pay to play',1290,176,9.05)
+  KW(t,'pay to play',1290,170,9.05,{max:640})
  })}}

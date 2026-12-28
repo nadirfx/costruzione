@@ -100,8 +100,8 @@ const zoom=t=>{let z=1.17+.045*io(pr(t,0,5.1));for(const [a,k,d] of SPINTE)z+=k*
 const COLPI=[[6.77,26],[9.05,9],[17.26,30]];
 const scossa=(t,k)=>{let d=0;for(const [a,g] of COLPI)if(t>=a&&t<a+.8)d+=g*Math.exp(-(t-a)*8)*Math.sin((t-a)*k);return d};
 const camera=t=>({z:zoom(t),cx:540,cy:330,dx:passo(t)+scossa(t,74),dy:scossa(t,91)*.6});
-// words live nearer than him: they feel the same move, a little stronger
-const segue=(t,f)=>{x.save();x.translate(passo(t)*1.25,0);f();x.restore()};
+// words live nearer than him: they follow the same move, shorter, so they stay in the Instagram zone
+const segue=(t,f)=>{x.save();x.translate(passo(t)*.35,0);f();x.restore()};
 // his footage; fx = the room goes dark and red behind him, "dietro" is really behind, "davanti" really in front
 function stanza(t,o={}){const fx=cl(o.fx??0);FILMATO();if(fx>0){x.save();x.globalAlpha*=fx;const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#10060d');g.addColorStop(.6,'#0a0410');g.addColorStop(1,'#060208');x.fillStyle=g;x.fillRect(-100,-100,1300,2200);luce(o.lx??620,o.ly??560,900,(o.luce??.5));luce(100,1300,760,.22,'70,40,190');polvere(t,46,1,.6);if(o.dietro)o.dietro();x.restore();x.save();x.shadowColor=`rgba(255,43,50,${.65*fx})`;x.shadowBlur=60*Q;PERSONA();x.restore();if(o.davanti){x.save();x.globalAlpha*=fx;o.davanti();x.restore()}polvere(t,14,9,.5*fx)}
   const g=x.createLinearGradient(0,860,0,1700);g.addColorStop(0,'rgba(8,3,8,0)');g.addColorStop(.45,'rgba(8,3,8,.50)');g.addColorStop(1,'rgba(8,3,8,.72)');x.fillStyle=g;x.fillRect(-100,-100,W+200,H+200)}
@@ -207,7 +207,7 @@ function mesi(t){const p=corsa(t),vel=(corsa(t+.02)-corsa(t-.02))/.04;[[110,1,0,
  },
  sopra(t){segue(t,()=>{
   T(t,'you either have to',1110,82,[8.45,8.59,8.77,8.91]);
-  KW(t,'pay to play',1290,176,9.05)
+  KW(t,'pay to play',1290,170,9.05,{max:640})
  })}}
 ))}catch(e){ERR.push('05-pay.js: '+e.message)}</script><script>try{SCENA(5,(
 {t:10,nome:'Learn: le lezioni si sbloccano',tipo:'taglio',vig:.45,
