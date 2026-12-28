@@ -538,6 +538,7 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
 @media(prefers-reduced-motion:reduce){.scn pre .new,.schud i,.scfol i,.scn summary i{animation:none!important}}
 
 .scn pre span{white-space:pre-wrap;width:auto;overflow-wrap:anywhere}
+#audOn{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:9;padding:12px 20px;border:0;border-radius:999px;background:#fff;color:#0b0c10;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5)}#audOn[hidden]{display:none}#audOn:focus-visible{outline:3px solid #2BA6FF;outline-offset:3px}
 </style>
 
 <div class="app">
@@ -641,7 +642,7 @@ header nav button[aria-current=page]{background:var(--k2)!important;color:#fff}
         <button class="ib" id="bFull" aria-label="Schermo intero" title="Schermo intero"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
         <button class="ib" id="bRerender">Rifai render 4K</button><button class="ib" id="showR" hidden aria-label="Apri pannello codice"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button></div>
       <div class="stagew" id="stagew">
-        <div class="stage" id="stage"><video id="pvVid" playsinline preload="auto"></video><div id="scW"></div><canvas id="pvCv"></canvas>
+        <div class="stage" id="stage"><video id="pvVid" playsinline preload="auto"></video><div id="scW"></div><canvas id="pvCv"></canvas><button id="audOn" type="button" hidden>Clicca per sentire l’audio</button>
           <div id="abWrap" hidden><video id="refVid" playsinline preload="auto" muted></video><span class="abl">RIFERIMENTO</span></div><span class="abr" id="abR" hidden>JARVIS</span><figure class="mlive" id="mLiveF" hidden><img id="mLiveI" alt=""><figcaption id="mLiveT"></figcaption></figure><div class="empty" id="pvEmpty">Il monitor si accende appena il motore ha impaginato le scritte.</div></div>
         <div class="safe" id="safe1" hidden></div><div class="safe" id="safe2" hidden></div>
         <div class="schud" id="scHud" hidden><i></i><span id="scHudT"></span></div><div class="scwarn" id="scWarn" hidden></div><div class="hibar" id="hiBar" role="group" aria-label="Cronologia delle modifiche" hidden></div><div class="abline" id="abLine" hidden role="separator" aria-label="Trascina per confrontare"></div>
@@ -966,7 +967,7 @@ function setMode(m,user){if(m!==mode){const st=$('stage');st.classList.add('swap
 $('mLive').addEventListener('click',()=>setMode('live',true));$('mRend').addEventListener('click',()=>{if(finalUrl())setMode('render',true)});
 function ensureSrc(){const u=mode==='render'?finalUrl():scOn()?safeUrl(SCN.base.audio):proxyUrl();$('pvEmpty').hidden=!!u||scOn()||(mode==='live'&&S.plan&&S.plan.ready);
  if(!u){if(vid.getAttribute('src')){vid.removeAttribute('src');vid.load()}return}
- if(vid.dataset.u!==u){const t=curT;const was=playing;vid.dataset.u=u;vid.src=u;vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=t}catch(_){}layoutStage();if(was)vid.play().catch(()=>{})},{once:true})}}
+ if(vid.dataset.u!==u){const t=curT;const was=playing;vid.dataset.u=u;vid.src=u;vid.addEventListener('loadedmetadata',()=>{try{vid.currentTime=t}catch(_){}layoutStage();if(was)suona()},{once:true})}}
 const hasVid=()=>!!vid.getAttribute('src')&&vid.readyState>0;
 function layoutStage(){const P=scOn()||(window.JLOCAL&&SCN.base)?SCN.base:S.plan;const a=P&&P.W?P.W/P.H:(vid.videoWidth?vid.videoWidth/vid.videoHeight:16/9);if($('ed').classList.contains('vert')!==(a<.9)){$('ed').classList.toggle('vert',a<.9);requestAnimationFrame(layoutAll)}const W0=$('stagew').clientWidth,H0=$('stagew').clientHeight;if(!W0||!H0)return;
  const w=Math.min(W0,H0*a),h=w/a;const st=$('stage');st.style.width=w+'px';st.style.height=h+'px';const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
@@ -974,7 +975,7 @@ function layoutStage(){const P=scOn()||(window.JLOCAL&&SCN.base)?SCN.base:S.plan
  if(typeof placeAB==='function')placeAB();const x0=(W0-w)/2,y0=(H0-h)/2;[['safe1',.05],['safe2',.1]].forEach(([id,m])=>{const el=$(id);el.style.left=(x0+w*m)+'px';el.style.top=(y0+h*m)+'px';el.style.width=(w*(1-2*m))+'px';el.style.height=(h*(1-2*m))+'px'});dirty=true}
 function cur(){return hasVid()&&(playing||vid.seeking)?vid.currentTime:curT}
 function setPlay(p){playing=p;$('bPlay').setAttribute('aria-label',p?'Pausa':'Riproduci');$('icPlay').innerHTML=p?'<path d="M4 3h3v10H4zM9 3h3v10H9z"/>':'<path d="M4.5 2.5v11l9-5.5z"/>'}
-function play(){const D=durOf();if(!D)return;if((IN!=null||OUT!=null)&&(curT<rA()||curT>=rB()-1e-3))curT=rA();setupMeter();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(curT>=D-1e-3)curT=0;setPlay(true);if(hasVid()){try{vid.currentTime=curT}catch(_){}vid.muted=$('bMute').getAttribute('aria-pressed')!=='true'||hidT.has('Voce');vid.play().catch(()=>{setAudio(false);vid.play().catch(()=>setPlay(false))})}lastTick=0}
+function play(){const D=durOf();if(!D)return;if((IN!=null||OUT!=null)&&(curT<rA()||curT>=rB()-1e-3))curT=rA();setupMeter();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(curT>=D-1e-3)curT=0;setPlay(true);if(hasVid()){try{vid.currentTime=curT}catch(_){}vid.muted=$('bMute').getAttribute('aria-pressed')!=='true'||hidT.has('Voce');suona()}lastTick=0}
 function pause(){setPlay(false);if(hasVid()){vid.pause();curT=vid.currentTime}if(refV&&!refV.paused)refV.pause()}
 const toggle=()=>playing?pause():play();
 function seek(t){const D=durOf();curT=cl(+t||0,0,D||+t||0);if(hasVid()){try{vid.currentTime=curT}catch(_){}}dirty=true;place()}
@@ -984,7 +985,12 @@ $('bPrev').addEventListener('click',()=>{pause();seek(cur()-1/fpsOf())});$('bNex
 $('bLoop').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
 function setAudio(on){const b=$('bMute');b.setAttribute('aria-pressed',on);b.title=on?'Audio attivo':'Muto';b.setAttribute('aria-label',on?'Audio attivo':'Muto');
  $('icAud').innerHTML=on?'<path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/>':'<path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z"/><path d="M11 6l3.5 4M14.5 6 11 10"/>';vid.muted=!on||hidT.has('Voce')}
-$('bMute').addEventListener('click',e=>setAudio(e.currentTarget.getAttribute('aria-pressed')!=='true'));
+// the browser refuses sound until the first click: play silently, say it, and turn the sound back on with that click
+let forzato=false;const avvisoA=()=>{$('audOn').hidden=!forzato};
+function suona(){vid.play().catch(e=>{if(e&&e.name==='AbortError')return;if(!vid.muted){forzato=true;setAudio(false);avvisoA()}vid.play().catch(e2=>{if(!e2||e2.name!=='AbortError')setPlay(false)})})}
+function riaccendi(e){if(!forzato||(e.target.closest&&e.target.closest('#bMute')))return;forzato=false;avvisoA();setAudio(true);if(playing&&vid.paused)suona()}
+document.addEventListener('click',riaccendi,true);document.addEventListener('keydown',riaccendi,true);
+$('bMute').addEventListener('click',e=>{forzato=false;avvisoA();setAudio(e.currentTarget.getAttribute('aria-pressed')!=='true')});
 $('bSafe').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);$('safe1').hidden=!on;$('safe2').hidden=!on;layoutStage()});
 $('bFull').addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else if(V.requestFullscreen){V.requestFullscreen().catch(()=>{$('bFull').title='Schermo intero non disponibile qui'})}});
 document.addEventListener('fullscreenchange',()=>{$('bFull').title=document.fullscreenElement?'Esci dallo schermo intero':'Schermo intero';requestAnimationFrame(layoutAll)});
@@ -1436,7 +1442,7 @@ addEventListener('message',e=>{const f=[SCN.next,SCN.fr].find(q=>q&&e.source===q
 function scSeek(t){$('scW').hidden=false;const f=SCN.fr;if(!f)return;if(SCN.busy&&performance.now()-SCN.busy<1500){SCN.want=t;return}SCN.busy=performance.now();
  if(SCN.base.clip&&hasVid()&&vid.videoWidth&&vid.readyState>1){createImageBitmap(vid).then(b=>f.contentWindow.postMessage({k:'seek',t,w:scW(),vf:b},'*',[b])).catch(()=>f.contentWindow.postMessage({k:'seek',t,w:scW()},'*'))}
  else f.contentWindow.postMessage({k:'seek',t,w:scW()},'*')}
-vid.addEventListener('loadeddata',()=>{if(playing&&vid.paused&&scOn()){try{vid.currentTime=curT}catch(_){}vid.play().catch(()=>{setAudio(false);vid.play().catch(()=>setPlay(false))})}});
+vid.addEventListener('loadeddata',()=>{if(playing&&vid.paused&&scOn()){try{vid.currentTime=curT}catch(_){}suona()}});
 ['seeked','loadeddata'].forEach(k=>vid.addEventListener(k,()=>{if(SCN.base&&SCN.base.clip&&scOn()&&!playing)scSeek(cur())}));
 const scFollow=()=>$('scFol').getAttribute('aria-pressed')==='true';
 function scSetFollow(on){$('scFol').setAttribute('aria-pressed',on);const l=S.scene;if(on&&l&&l.focus&&scOn()){SCN.loop=l.focus.slice();seek(l.focus[0]);if(!playing)play()}else SCN.loop=null}
