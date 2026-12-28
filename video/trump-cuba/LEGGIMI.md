@@ -32,4 +32,4 @@ Voce mia, animazioni create con l'AI. Nessuna immagine dell'attacco è stata ric
 ## ManyChat (parola: TRUMP)
 Risposte ai commenti (a rotazione): "Ti ho scritto in DM 📩" · "Guarda nei messaggi, è lì 👀" · "Inviata! Se non la vedi, controlla le richieste 📘"
 Primo DM: "Ehi! 👋 Ecco la guida su come ho creato il video su Trump e Cuba con l'AI. Tocca il pulsante e te la mando." → pulsante "Mandami la guida"
-Secondo DM: "Eccola 📘 [LINK AL PDF] Dentro trovi il processo, la struttura e il prompt da copiare. Se ne fai uno, taggami: @nadirdesign.ai"
+Secondo DM: "Eccola 📘 [LINK AL PDF] Dentro trovi 13 pagine: metodo, 10 hook pronti, schema dello script, prompt da copiare e checklist. Se ne fai uno, taggami: @nadirdesign.ai"
