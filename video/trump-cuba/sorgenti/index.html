@@ -161,7 +161,7 @@ function scacchiera(t,y0,o=1){x.save();x.globalAlpha*=o;const pj=(a,b)=>{const k
   map(t,{cx:lerp(f[0],h[0],a)+b*30,cy:lerp(f[1]-250,h[1]+20,a),zoom:lerp(.75,1.75,a)+b*.75-c*.18,tilt:lerp(.18,.92,a)-b*.10,rot:lerp(-.30,.10,a)-b*.16-c*.08},{cuba:eo(pr(t,17.53,17.9)),us:.55*eo(pr(t,19.85,20.2)),cubaH:lerp(8,30,eo5(pr(t,17.53,18)))});
   const m=io(pr(t,17.2,17.5));x.save();x.globalAlpha=1-m;x.translate(0,-m*90);P(t,'Per capire come ci siamo arrivati',400,62,[14.79,14.93,15.29,15.45,15.59,15.77]);G(t,'guarda la mappa',550,166,16.37,{st:.018});x.restore();
   const A=P3(...ME(-81.68,24.53),6),B=P3(...ME(-81.45,23.14),14),k=eo(pr(t,18.45,19.25));if(k>0){const mx=(A[0]+B[0])/2+130*Math.sin(k*1.57),my=(A[1]+B[1])/2-30;x.save();x.strokeStyle='#fff';x.shadowColor=RED;x.shadowBlur=30*Q;x.lineWidth=8;x.lineCap='round';x.setLineDash([2,20]);x.lineDashOffset=-t*50;x.beginPath();x.moveTo(B[0],B[1]);for(let i=1;i<=24;i++){const u=i/24*k,p=(1-u)*(1-u),q=2*u*(1-u),s=u*u;x.lineTo(p*B[0]+q*mx+s*A[0],p*B[1]+q*my+s*A[1])}x.stroke();x.restore()}
-  const pt=(lo,la,at,cc,s,dx,dy,z)=>{pin(lo,la,t,at,cc,'',0,0);const p=P3(...ME(lo,la),6);G(t,s,p[1]+dy,z,at,{x:p[0]+dx,c:cc,max:480,pop:.6,glow:26})};pt(-81.68,24.53,19.69,'#fff','Florida',-118,96,88);pt(-81.45,23.14,17.53,'#fff','Cuba',-20,240,150);
+  const pt=(lo,la,at,cc,s,dx,dy,z)=>{pin(lo,la,t,at,cc,'',0,0);const p=P3(...ME(lo,la),6);G(t,s,p[1]+dy,z,at,{x:p[0]+dx,c:cc,max:480,pop:.6,glow:26})};pt(-81.68,24.53,19.86,'#fff','Florida',-118,96,88);pt(-81.45,23.14,17.53,'#fff','Cuba',-20,240,150);
   if(t>18.1){P(t,'è a circa',382,66,[17.99,18.07,18.17]);const n=Math.floor(140*eo(pr(t,18.5,19.1))+1e-6);G(t,`${n} km`,560,225,18.5,{c:'#fff',st:0,glow:30});P(t,'in linea d\'aria',630,46,[19.3],{c:'rgba(255,255,255,.72)'})}}}
 ))}catch(e){ERR.push('08-mappa.js: '+e.message)}</script><script>try{SCENA(8,(
 {t:20.72,nome:'Gennaio',colpi:[21.03,21.62],tipo:'taglio',vig:.12,d(t){ // calendar pinned on cream, the page flips
@@ -223,7 +223,7 @@ function scacchiera(t,y0,o=1){x.save();x.globalAlpha*=o;const pj=(a,b)=>{const k
 ))}catch(e){ERR.push('19-congresso.js: '+e.message)}</script><script>try{SCENA(19,(
 {t:41.02,nome:'È illegale',colpi:[41.07],tipo:'taglio',vig:.35,d(t){ // full red, word stamped
   const [a,b]=scossa(t,41.09,26);x.fillStyle=RED;x.fillRect(0,0,W,H);x.translate(a,b);x.save();x.globalAlpha=.10;x.translate(540,900);x.rotate(-.12);for(let r=-6;r<7;r++){x.font=F('SFB',190);x.letterSpacing='-7px';x.textAlign='center';x.fillStyle='#000';x.fillText('illegale illegale illegale',(r%2?120:-120)+(t-41)*(r%2?-160:160),r*190)}x.restore();
-  const z=1+.16*Math.exp(-(t-41.02)*12);x.translate(540,900);x.scale(z,z);x.translate(-540,-900);P(t,'è',760,96,[41.0],{glow:0});G(t,'illegale',960,270,41.0,{c:'#fff',st:0,du:.08,glow:20})}}
+  const z=1+.16*Math.exp(-(t-41.02)*12);x.translate(540,900);x.scale(z,z);x.translate(-540,-900);P(t,'è',760,96,[41.02],{glow:0});G(t,'illegale',960,270,41.05,{c:'#fff',st:0,du:.08,glow:20})}}
 ))}catch(e){ERR.push('20-illegale.js: '+e.message)}</script><script>try{SCENA(20,(
 {t:42.0,nome:'Trump dice che è finita qui',colpi:[43.12],tipo:'taglio',vig:.12,d(t){ // portrait again, other side
   crema(t,{arco:1});const u=eo5(pr(t,41.9,42.6)),k=io(pr(t,43.0,43.4)),z=1+.03*(t-42);x.fillStyle=lerp(0,1,k)>.5?INK:RED;x.beginPath();x.arc(540,650,440*z,0,7);x.fill();ombra(60,0,.35);img(IM.head,540-(1-u)*500,925,1230*z,0);via();

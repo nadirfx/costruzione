@@ -1394,7 +1394,7 @@ $('bPauses').addEventListener('click',()=>{if(!words||!words.length)return;const
 
 // ---------- live scenes: the monitor runs the real animation code while Claude writes it ----------
 const SCN={base:null,fr:null,ok:false,busy:0,want:null,rev:-1,k:1,avg:0,loop:null,txt:[],img:null,imgKey:'',tries:0,strip:null};
-const scOn=()=>mode==='live'&&!!SCN.base&&!!S.scene&&S.scene.id===SCN.base.id&&!(MAC&&MAC.own)&&(!S.job||S.job.id===SCN.base.id);
+const scOn=()=>mode==='live'&&!SCN.fail&&!!SCN.base&&!!S.scene&&S.scene.id===SCN.base.id&&!(MAC&&MAC.own)&&(!S.job||S.job.id===SCN.base.id);
 const scHide=()=>{$('scW').hidden=true;$('scHud').hidden=true;$('scWarn').hidden=true;$('scFol').hidden=true};
 const scTag=s=>'<script>'+String(s||'').replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--')+'<\/script>';
 const SCRUN=`const out=(m,t)=>parent.postMessage(m,'*',t||[]);addEventListener('message',async e=>{if(e.source!==parent)return;const m=e.data;
@@ -1411,7 +1411,7 @@ async function scNew(){if(!SCN.base||!S.scene||!Array.isArray(S.scene.scene))ret
  const l=S.scene,b=SCN.base,id=++scBuild;await scImgs(b);if(id!==scBuild)return;
  const fresh=l.rev!==SCN.rev;SCN.rev=l.rev;const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.title='Animazione dal vivo';f.tabIndex=-1;f.className='scf wait';f.srcdoc=scSrc(b,l);
  const old=SCN.fr;SCN.next=f;f._t0=performance.now();$('scW').hidden=false;$('scW').append(f);
- setTimeout(()=>{if(SCN.next===f&&!f._ok){f.remove();SCN.next=null;scDiag('non parte')}},9000);
+ setTimeout(()=>{if(SCN.next===f&&!f._ok){f.remove();SCN.next=null;scDiag('non parte');if(!SCN.fr){SCN.fail=true;ensureSrc();layoutStage();rCode();dirty=true}}},9000);
  f._start=async()=>{const img={},tr=[];for(const [n,im] of Object.entries(SCN.img)){try{const q=await createImageBitmap(im);img[n]=q;tr.push(q)}catch(_){}}
   let font=null;if(b.anton){const s=atob(b.anton),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);font=u.buffer;tr.push(font)}
   f.contentWindow.postMessage({k:'init',img,font,w:scW(),t:fresh&&scFollow()&&l.focus?l.focus[0]:cur()},'*',tr)};

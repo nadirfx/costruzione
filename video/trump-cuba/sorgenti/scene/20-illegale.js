@@ -1,3 +1,3 @@
 {t:41.02,nome:'È illegale',colpi:[41.07],tipo:'taglio',vig:.35,d(t){ // full red, word stamped
   const [a,b]=scossa(t,41.09,26);x.fillStyle=RED;x.fillRect(0,0,W,H);x.translate(a,b);x.save();x.globalAlpha=.10;x.translate(540,900);x.rotate(-.12);for(let r=-6;r<7;r++){x.font=F('SFB',190);x.letterSpacing='-7px';x.textAlign='center';x.fillStyle='#000';x.fillText('illegale illegale illegale',(r%2?120:-120)+(t-41)*(r%2?-160:160),r*190)}x.restore();
-  const z=1+.16*Math.exp(-(t-41.02)*12);x.translate(540,900);x.scale(z,z);x.translate(-540,-900);P(t,'è',760,96,[41.0],{glow:0});G(t,'illegale',960,270,41.0,{c:'#fff',st:0,du:.08,glow:20})}}
+  const z=1+.16*Math.exp(-(t-41.02)*12);x.translate(540,900);x.scale(z,z);x.translate(-540,-900);P(t,'è',760,96,[41.02],{glow:0});G(t,'illegale',960,270,41.05,{c:'#fff',st:0,du:.08,glow:20})}}

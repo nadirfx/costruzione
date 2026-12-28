@@ -9,3 +9,5 @@
 {"t": "10:34:49", "who": "Capo montaggio", "agent": "montaggio", "msg": "Guida TRUMP, descrizione e ManyChat pronti. Il 4K cresce.", "level": "ok"}
 {"t": "10:53:27", "who": "Controllo qualità", "agent": "controllo", "msg": "Render incompleto trovato e corretto: 175 fotogrammi rifatti. Tolta una fonte non verificata.", "level": "ok"}
 {"t": "10:53:27", "who": "JARVIS", "agent": "jarvis", "msg": "Trump · Cuba pronto in 4K", "level": "ok"}
+{"t": "11:19:14", "who": "Grafico", "agent": "grafico", "msg": "Versione 2: 25 scene nuove, SF Pro a due livelli, crema e nero", "level": "ok"}
+{"t": "11:19:14", "who": "Controllo qualità", "agent": "controllo", "msg": "Zona Instagram: 0 scritte fuori (prima erano 40)", "level": "ok"}
