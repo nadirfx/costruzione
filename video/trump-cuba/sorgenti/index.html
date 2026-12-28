@@ -86,7 +86,7 @@ const SC=[
 {t:10.92,dir:[0,1],d(t){ // the target according to Washington
   glowBG(t,.75,540,860);const u=t-10.92;const z=1.02+u*.05;x.save();x.translate(540,860);x.scale(z,z);x.rotate(0);x.translate(-540,-860);factory(t,900,1,{grow:pr(t,10.95,11.7),hot:13.09});
   [[-.9,13.64],[0,13.72],[.9,13.80],[-.45,13.95],[.45,14.02]].forEach(([k,a],i)=>{const v=eo(pr(t,a,a+.8));if(v>0)drone(540+k*330*v,830-v*(165+(i%2)*85)-Math.sin(t*3+i)*8,.35+.6*v,k*.35,i<3?WH:RED,cl(v*3))});x.restore();
-  const r=eo5(pr(t,11.0,11.7));{const q=((t-11)*.8)%1;x.strokeStyle=`rgba(227,18,43,${.55*(1-q)})`;x.lineWidth=4;x.beginPath();x.ellipse(540,880,q*620,q*340,0,0,7);x.stroke()}reticle(lerp(220,540,r)+Math.sin(t*5)*5*(1-r),lerp(500,850,r),lerp(420,330,r)-18*Math.exp(-Math.max(0,t-13.09)*8),r,t*.5);
+  const r=eo5(pr(t,11.0,11.7));{const q=Math.max(0,(t-11)*.8)%1;x.strokeStyle=`rgba(227,18,43,${.55*(1-q)})`;x.lineWidth=4;x.beginPath();x.ellipse(540,880,q*620,q*340,0,0,7);x.stroke()}reticle(lerp(220,540,r)+Math.sin(t*5)*5*(1-r),lerp(500,850,r),lerp(420,330,r)-18*Math.exp(-Math.max(0,t-13.09)*8),r,t*.5);
   K(t,'L\'OBIETTIVO',330,130,10.98,{});L(t,'secondo gli americani:',430,56,[11.80,12.22,12.30],{c:'#ffb9bf'});L(t,'una fabbrica di',1370,62,[12.90,13.09,13.51]);K(t,'DRONI D\'ATTACCO',1530,180,13.64,{c:RED,glow:44})}},
 {t:14.72,dir:[0,-1],d(t){ // the map
   const a=io(pr(t,14.7,16.9)),b=io(pr(t,17.3,19.2)),c=io(pr(t,19.4,20.9));const f=ME(-81.4,27.6),h=ME(-81.5,23.75);
@@ -94,7 +94,7 @@ const SC=[
   L(t,'Per capire come ci siamo arrivati',340,54,[14.79,14.93,15.29,15.45,15.59,15.77]);K(t,'GUARDA LA MAPPA',480,140,16.39,{});
   const A=P3(...ME(-81.68,24.53),6),B=P3(...ME(-81.45,23.14),14),k=eo(pr(t,18.45,19.25));if(k>0){x.save();x.strokeStyle='#fff';x.shadowColor=RED;x.shadowBlur=30*Q;x.lineWidth=7;x.setLineDash([20,13]);x.lineDashOffset=-t*40;x.beginPath();x.moveTo(B[0],B[1]);x.lineTo(lerp(B[0],A[0],k),lerp(B[1],A[1],k));x.stroke();x.restore()}
   pin(-81.68,24.53,t,19.69,'#fff','FLORIDA',0,-70);pin(-81.45,23.14,t,17.53,RED,'CUBA',0,250);
-  if(t>18.4){const n=Math.floor(140*eo(pr(t,18.53,19.15))+1e-6);K(t,`${n} KM`,1500,230,18.53,{st:0,glow:44});L(t,'circa',1262,56,[18.17]);tag(t,'DISTANZA SECONDO LA CASA BIANCA',1600,19.3,{s:20,bg:'rgba(255,255,255,.1)',c:'rgba(255,255,255,.7)'})}}},
+  if(t>18.4){const n=Math.floor(140*eo(pr(t,18.53,19.15))+1e-6);K(t,`${n} KM`,1500,230,18.53,{st:0,glow:44});L(t,'circa',1262,56,[18.17]);tag(t,'IN LINEA D\'ARIA',1600,19.3,{s:20,bg:'rgba(255,255,255,.1)',c:'rgba(255,255,255,.7)'})}}},
 {t:20.86,dir:[1,0],d(t){ // January: national threat
   x.fillStyle='#050506';x.fillRect(0,0,W,H);const u=t-20.86,im=IM.head,h=1560*(1.03+u*.03),w=h*im.width/im.height;x.save();x.globalAlpha=.92;x.drawImage(im,560-w*HX+u*10,820-h*HY,w,h);x.restore();const g=x.createLinearGradient(0,980,0,1400);g.addColorStop(0,'rgba(5,5,6,0)');g.addColorStop(1,'rgba(5,5,6,1)');x.fillStyle=g;x.fillRect(0,980,W,940);x.fillStyle='rgba(227,18,43,.14)';x.fillRect(0,0,W,H);
   tag(t,'GENNAIO 2026',232,21.03,{s:44});L(t,'Trump la dichiara una',1285,58,[21.67,22.17,22.29,22.71]);K(t,'MINACCIA',1490,190,22.87,{c:RED,glow:50});K(t,'NAZIONALE',1640,150,23.27,{})}},

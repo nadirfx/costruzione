@@ -10,7 +10,7 @@ Reel news in motion design: 4K 60 fps, voce dell'utente, senza musica (la aggiun
 ## Immagini
 Ritratto ufficiale 2025 di Trump (whitehouse.gov), in bianco e nero. F-35, lungomare dell'Avana, Campidoglio e raffineria: foto mandate dall'utente, illustrative. Nessuna immagine dell'attacco. La foto con il dito medio non è usata: sembra generata con l'AI e in una notizia vera ingannerebbe.
 
-## Fatti (controllati il 28/12/2026, 11:31 ora italiana)
+## Fatti (controllati il 28/12/2026, 11:49 ora italiana)
 Attacco al porto dell'Avana alle 2 di notte; F-35; 32 bombe **secondo Trump**; fabbrica di droni **secondo gli USA**, non verificata da altri; circa 140 km dalla Florida; ordine esecutivo di gennaio; blocco del petrolio e blackout; avvertimenti di parlamentari dei due partiti; nessuna risposta militare cubana riportata, vittime non confermate.
 Fonti: NBC, PBS/AP, CNBC, Sky TG24, ANSA.
 
