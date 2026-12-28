@@ -5,6 +5,8 @@ Questo file viene letto all'inizio di ogni sessione. Leggi anche i file indicati
 ## Stili di montaggio approvati dall'utente
 - **Studio verde** (talking head, scritte SF Pro + parole chiave verde neon, zoom e scritte che si seguono): **leggi `stili/studio-verde/STILE.md` prima di montare qualsiasi video parlato.** Kit riutilizzabile in `stili/studio-verde/kit/`.
 - **Studio blu** (parlato con animazioni 3D dietro la persona, parole chiave blu `#2BA6FF`): `stili/studio-blu/STILE.md`. Regola dell'utente (28 dic 2026): **all'inizio si lascia lo sfondo vero della persona**, gli effetti entrano solo quando la frase li chiama e poi si torna al suo sfondo. **Prima di montare qualsiasi parlato, controllare i fotogrammi doppi della clip** (causa di lag) e ricostruire i 60 fps.
+- **Studio rosso** (parlato con più inquadrature, scene senza volto legate alla frase, parole chiave rosse `#FF2B32`): `stili/studio-rosso/STILE.md`. Contiene i valori dello spostamento sui cambi di camera.
+- **Prima/dopo** (richiesta del 28 dic 2026): schermo diviso, **a sinistra il video normale, a destra quello con Opus 5.6 e il logo Claude**, stesso istante, timeline vera sotto. Modello: `video/prima-dopo-opus/sorgenti/`.
 - Analisi dei reel di riferimento (formato "notizia + 3 step"): `docs/analisi-stile-editor.md`.
 
 ## Regole delle scritte per TUTTI i video (decise dall'utente, 21 dic 2026)
