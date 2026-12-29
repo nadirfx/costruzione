@@ -1,4 +1,4 @@
-{t:5.6,nome:'Ogni ordine diventa un punto',strati:[
+{t:4.7,nome:'Ogni ordine diventa un punto',strati:[
  // + Scheda del grafico
  t=>{if(t<8.0||t>11.4)return;mondo(()=>scheda(-450,-262,900,452,38,sm(t,8.05,8.7)))},
  // + Griglia dei giorni

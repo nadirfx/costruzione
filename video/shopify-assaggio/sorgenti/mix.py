@@ -10,6 +10,7 @@ def put(n,t,db,pan=0,k=1.,dur=None,fine=False,piccoT=False,fo=.08):
     if k!=1:q=np.arange(0,len(a)-1,k);a=np.stack([np.interp(q,np.arange(len(a)),a[:,c]) for c in(0,1)],1)
     if dur:a=a[:int(dur*SR)].copy()
     a=a.copy();f=min(len(a),int(fo*SR));a[-f:]*=np.linspace(1,0,f)[:,None]
+    t-=.9
     i=int(t*SR)-(len(a) if fine else int(picco[n]/k) if piccoT else 0)
     if i<0:a=a[-i:];i=0
     a=a[:max(0,N-i)];g=10**(db/20);out[i:i+len(a)]+=a*g*np.array([min(1,1-pan),min(1,1+pan)])
@@ -40,3 +41,13 @@ g=-14-lufs(f'{S}/raw.wav')[0];p0=lufs(f'{S}/raw.wav')[1]
 for _ in range(3):
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'{S}/raw.wav','-af',f'volume={g}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=80:level=0,aresample=48000','voce/mix.wav']);i,p=lufs('voce/mix.wav');g+=-14-i
 print('LUFS',i,'picco',p,'riduzione limitatore dB',round(p0+g-p,1))
+# music under the effects: "The Lift" by Kevin MacLeod (incompetech.com), CC BY 4.0; its drop lands on the dive into the chart (4.55 s)
+if len(sys.argv)>2:
+    import shutil;shutil.copy('voce/mix.wav','voce/solo-effetti.wav')
+    subprocess.run(['ffmpeg','-v','error','-y','-ss','313.12','-t',str(D),'-i',sys.argv[2],'-ac','2','-ar','48000','-af',f'afade=t=in:d=0.25,afade=t=out:st={D-1.3}:d=1.3',f'{S}/musica.wav'],check=True)
+    gm=-18.5-lufs(f'{S}/musica.wav')[0];g=0
+    for _ in range(3):
+        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{S}/musica.wav','-i','voce/solo-effetti.wav','-filter_complex',f'[1]asplit[a][k];[0]volume={gm}dB[m];[m][k]sidechaincompress=threshold=0.09:ratio=4:attack=4:release=220[d];[a][d]amix=inputs=2:normalize=0,volume={g}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=80:level=0,aresample=48000','-t',str(D),'voce/mix.wav'],check=True);i,p=lufs('voce/mix.wav');g+=-14-i
+    print('con musica',i,p,'guadagno',round(g,1))
+    r=lambda f:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','8000','-f','f32le','-'],capture_output=True).stdout,'<f4')
+    x=r('voce/mix.wav');print('dB ogni secondo',[round(20*np.log10(np.sqrt((x[i:i+8000]**2).mean())+1e-6)) for i in range(0,len(x)-4000,8000)])

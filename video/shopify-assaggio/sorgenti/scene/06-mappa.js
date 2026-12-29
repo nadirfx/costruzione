@@ -1,4 +1,4 @@
-{t:10.6,nome:'Gli ordini partono sulla mappa',strati:[
+{t:9.7,nome:'Gli ordini partono sulla mappa',strati:[
  // + La mappa si apre dal pulsante
  t=>{if(t>10.45&&t<17.2){if(t<11.3)apri(t,10.5,11.25,560,1452,mare,'#D8F26A');else mare(t)}},
  // + Percorsi luminosi

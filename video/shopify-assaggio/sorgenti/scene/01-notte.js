@@ -10,5 +10,5 @@
  // + Scritta: ordini oggi
  t=>{R(t,'ordini oggi',1222,66,-.6,4.95,'#B9D8C6')},
  // + Scritta: il tuo negozio, ore 02:14
- t=>{R(t,'il tuo negozio, ore 02:14',400,70,-.6,1.68,'#fff',{glow:'rgba(255,255,255,.5)'})},
+ t=>{R(t,'il tuo negozio, ore 02:14',332,68,-.6,2.72,'#fff',{glow:'rgba(255,255,255,.5)'})},
 ]}

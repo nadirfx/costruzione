@@ -1,4 +1,4 @@
-{t:2.6,nome:'Non si fermano più',strati:[
+{t:1.7,nome:'Non si fermano più',strati:[
  // + Pioggia di notifiche nello spazio
  t=>PIOGGIA(t,false),
  // + Scritta: e non si fermano più

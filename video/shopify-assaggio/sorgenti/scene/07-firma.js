@@ -1,4 +1,4 @@
-{t:16.5,nome:'Il primo ordine parte stanotte',fine:19.6,strati:[
+{t:15.6,nome:'Il primo ordine parte stanotte',fine:18.7,strati:[
  // + L'Italia si apre in luce
  t=>{t-=DT;RD=DT;if(t<11.3)apri(t,10.5,11.25,540,1010,firma,'#D8F26A');else firma(t)},
  // + Notifiche che ti volano incontro

@@ -1,4 +1,4 @@
-{t:8.4,nome:'La linea diventa la tua app',strati:[
+{t:7.5,nome:'La linea diventa la tua app',strati:[
  // + Titolo del grafico
  t=>{const a=sm(t,8.7,9.2);if(a<=0||t>11.4)return;mondo(()=>{x.globalAlpha*=a;scritta('Vendite di dicembre',-410,-200,34,'SFS','#5E8574');x.fillStyle='#E4F5D6';x.beginPath();x.roundRect(262,-240,150,56,28);x.fill();scritta('dal vivo',351,-203,29,'SFH','#2E7D32','center');x.fillStyle='#37B24D';x.globalAlpha*=.55+.45*Math.sin(t*7);x.beginPath();x.arc(284,-212,7,0,7);x.fill()})},
  // + Scheda: incasso

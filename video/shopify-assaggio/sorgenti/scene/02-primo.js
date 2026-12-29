@@ -1,4 +1,4 @@
-{t:2,nome:'Arriva il primo ordine',strati:[
+{t:1.1,nome:'Arriva il primo ordine',strati:[
  // + Onda di luce
  t=>{const u=pr(t,2,2.9);if(u<=0||u>=1)return;x.globalCompositeOperation='screen';x.globalAlpha=(1-u)*.9;x.strokeStyle='#C9F06A';x.shadowColor=LIME;x.shadowBlur=80*Q;x.lineWidth=40*(1-u)+2;x.beginPath();x.arc(540,860,120+900*eo(u),0,7);x.stroke()},
  // + Prima notifica
