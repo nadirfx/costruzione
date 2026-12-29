@@ -1,0 +1,19 @@
+{
+ "id": "shopify-assaggio",
+ "nome": "Shopify · il primo ordine",
+ "W": 1080,
+ "H": 1920,
+ "fps": 60,
+ "dur": 19.6,
+ "colore": "#95BF47",
+ "immagini": {},
+ "audio": "voce/mix.wav",
+ "font": {
+  "SFS": {
+   "file": "fonts/SF-Pro-Display-Semibold.otf"
+  },
+  "SFH": {
+   "file": "fonts/SF-Pro-Display-Heavy.otf"
+  }
+ }
+}
