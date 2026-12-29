@@ -32,7 +32,7 @@ V=re.findall(r"\['(\w+)','(\w+)',([\d.]+),([\d.]+)\]",open('comune.js').read())
 for i,(a,b,t,d) in enumerate(V):
     t=float(t);d=float(d);p=.55*np.sin(i*2.1);put('swoosh',t+.12,-20+(3 if i==0 else 0),pan=p,k=.9+.03*i);put('notif' if i==0 else 'pop',t+d*.93,-13 if i==0 else -17,pan=p,k=1+.02*i,dur=.5)
 put('hit',12.62,-4.5);put('riser',16.5,-13,fine=True,dur=2.4);put('whoosh',16.62,-6,piccoT=True,k=.9);put('hit',16.78,-2.5,k=.94);put('shimmer',16.85,-15)
-put('swoosh',17.1,-20);put('hit',17.42,-9,k=1.15);put('notif',18.6,-17)
+put('swoosh',17.1,-20);put('swoosh',17.0,-16);put('hit',17.7,-9,k=1.15);put('notif',18.6,-17)
 f=int(.35*SR);out[-f:]*=np.linspace(1,0,f)[:,None]
 w=wave.open(f'{S}/raw.wav','wb');w.setparams((2,2,SR,0,'NONE',''));w.writeframes((np.clip(out/np.abs(out).max()*.9,-1,1)*32767).astype('<i2').tobytes());w.close()
 def lufs(p):
