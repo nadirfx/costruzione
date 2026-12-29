@@ -45,9 +45,16 @@ print('LUFS',i,'picco',p,'riduzione limitatore dB',round(p0+g-p,1))
 if len(sys.argv)>2:
     import shutil;shutil.copy('voce/mix.wav','voce/solo-effetti.wav')
     subprocess.run(['ffmpeg','-v','error','-y','-ss','313.12','-t',str(D),'-i',sys.argv[2],'-ac','2','-ar','48000','-af',f'afade=t=in:d=0.25,afade=t=out:st={D-1.3}:d=1.3',f'{S}/musica.wav'],check=True)
-    gm=-18.5-lufs(f'{S}/musica.wav')[0];g=0
+    def wav(f):
+        w=wave.open(f);return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768.
+    m=wav(f'{S}/musica.wav')*10**((-18.5-lufs(f'{S}/musica.wav')[0])/20);e=wav('voce/solo-effetti.wav');n=min(len(m),len(e));m,e=m[:n],e[:n]
+    # duck: the music steps back while a hit plays (fast down, slow up), 4:1 above -21 dB
+    b=240;p=np.abs(e[:n//b*b]).max(1).reshape(-1,b).max(1);v=0;E=[]
+    for q in p:v=q if q>v else v*np.exp(-b/(.22*SR));E.append(v)
+    d=np.maximum(0,20*np.log10(np.array(E)+1e-6)+21)*.75*.6;G=np.interp(np.arange(n),np.arange(len(d))*b,10**(-d/20));y=(m*G[:,None]+e)*.5
+    w=wave.open(f'{S}/insieme.wav','wb');w.setparams((2,2,SR,0,'NONE',''));w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes());w.close();g=6
     for _ in range(3):
-        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{S}/musica.wav','-i','voce/solo-effetti.wav','-filter_complex',f'[1]aformat=sample_fmts=dbl,asplit[a][k];[0]volume={gm}dB,aformat=sample_fmts=dbl[m];[m][k]sidechaincompress=threshold=0.09:ratio=4:attack=4:release=220[d];[a][d]amix=inputs=2:normalize=0,volume={g}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=80:level=0,aresample=48000','-t',str(D),'voce/mix.wav'],check=True);i,p=lufs('voce/mix.wav');g+=-14-i
+        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{S}/insieme.wav','-af',f'volume={g}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=80:level=0,aresample=48000','voce/mix.wav'],check=True);i,p=lufs('voce/mix.wav');g+=-14-i
     print('con musica',i,p,'guadagno',round(g,1))
     r=lambda f:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','8000','-f','f32le','-'],capture_output=True).stdout,'<f4')
     x=r('voce/mix.wav');print('dB ogni secondo',[round(20*np.log10(np.sqrt((x[i:i+8000]**2).mean())+1e-6)) for i in range(0,len(x)-4000,8000)])
