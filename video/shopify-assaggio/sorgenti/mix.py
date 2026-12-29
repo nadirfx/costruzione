@@ -47,7 +47,7 @@ if len(sys.argv)>2:
     subprocess.run(['ffmpeg','-v','error','-y','-ss','313.12','-t',str(D),'-i',sys.argv[2],'-ac','2','-ar','48000','-af',f'afade=t=in:d=0.25,afade=t=out:st={D-1.3}:d=1.3',f'{S}/musica.wav'],check=True)
     gm=-18.5-lufs(f'{S}/musica.wav')[0];g=0
     for _ in range(3):
-        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{S}/musica.wav','-i','voce/solo-effetti.wav','-filter_complex',f'[1]asplit[a][k];[0]volume={gm}dB[m];[m][k]sidechaincompress=threshold=0.09:ratio=4:attack=4:release=220[d];[a][d]amix=inputs=2:normalize=0,volume={g}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=80:level=0,aresample=48000','-t',str(D),'voce/mix.wav'],check=True);i,p=lufs('voce/mix.wav');g+=-14-i
+        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{S}/musica.wav','-i','voce/solo-effetti.wav','-filter_complex',f'[1]aformat=sample_fmts=dbl,asplit[a][k];[0]volume={gm}dB,aformat=sample_fmts=dbl[m];[m][k]sidechaincompress=threshold=0.09:ratio=4:attack=4:release=220[d];[a][d]amix=inputs=2:normalize=0,volume={g}dB,aresample=192000,alimiter=limit=0.84:attack=2:release=80:level=0,aresample=48000','-t',str(D),'voce/mix.wav'],check=True);i,p=lufs('voce/mix.wav');g+=-14-i
     print('con musica',i,p,'guadagno',round(g,1))
     r=lambda f:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','8000','-f','f32le','-'],capture_output=True).stdout,'<f4')
     x=r('voce/mix.wav');print('dB ogni secondo',[round(20*np.log10(np.sqrt((x[i:i+8000]**2).mean())+1e-6)) for i in range(0,len(x)-4000,8000)])
