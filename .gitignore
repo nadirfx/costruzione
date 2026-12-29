@@ -21,3 +21,8 @@ video/muro-rosso/**/*.mp4
 video/muro-rosso/**/*.wav
 video/muro-rosso/**/*.mp3
 video/prima-dopo-opus/*.jpg
+video/affiancato-rosso/**/*.mp4
+video/affiancato-rosso/**/*.wav
+video/affiancato-rosso/**/*.jpg
+video/affiancato-rosso/sorgenti/fonts
+video/affiancato-rosso/sorgenti/render/
