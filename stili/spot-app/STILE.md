@@ -1,4 +1,4 @@
-# Spot app (motion design per prodotti, 29 dic 2026) — in attesa di approvazione dell'utente
+# Spot app (motion design per prodotti, 29 dic 2026) — approvato dall'utente il 29 dic 2026
 Riferimento dell'utente: spot "finqube", 45 s. Modello: `video/shopify-assaggio/sorgenti/`.
 - **Un solo mondo, una sola camera, nessun taglio:** ogni cosa diventa la successiva (notifiche → punti del grafico → scheda dell'app → pulsante → mappa → logo). `comune.js`: `cam(t)`, `in3d`, `apri` (un mondo si apre dentro l'altro).
 - **Sfocatura di movimento vera:** più istanti dello stesso fotogramma sommati (`REGIA`), di più quando la camera corre. I numeri usano `TF`, altrimenti le cifre si sdoppiano.
@@ -8,3 +8,9 @@ Riferimento dell'utente: spot "finqube", 45 s. Modello: `video/shopify-assaggio/
 - **Marchi:** logo ufficiale, scritta "concept non ufficiale", dati inventati dichiarati.
 - **Diretta:** una riga `// + nome` per ogni strato; `strumenti/costruisci.py` li aggiunge uno alla volta.
 - **Musica (solo se la chiede):** incompetech, CC BY 4.0, citazione obbligatoria nella descrizione; l'esplosione del brano cade sul momento più forte; consegnare anche la versione con i soli effetti.
+
+## Lezioni dopo l'approvazione (29 dic 2026)
+- **La prima frase si capisce da sola:** "il tuo negozio, ore 02:14" non era chiaro all'utente; ora "sono le 2 di notte / 0 / ordini nel tuo negozio".
+- **Finale:** simbolo, nome ufficiale del marchio (tracciato vero, non un font simile), poi la frase.
+- **Nessun tratto vuoto:** se un'azione finisce prima della scritta, ne parte un'altra (consegne all'estero sulla mappa).
+- **Il clic che cambia scena:** la camera stringe sul pulsante e la scena nuova si apre da quel punto. Le scritte vicine all'app si muovono con lei.
