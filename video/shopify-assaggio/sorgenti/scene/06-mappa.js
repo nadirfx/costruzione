@@ -1,6 +1,6 @@
 {t:9.7,nome:'Gli ordini partono sulla mappa',strati:[
  // + La mappa si apre dal pulsante
- t=>{if(t>10.45&&t<17.2){if(t<11.3)apri(t,10.5,11.25,560,1452,mare,'#D8F26A');else mare(t)}},
+ t=>{if(t>10.45&&t<17.2){const[bx,by]=prj(18,552);if(t<11.3)apri(t,10.5,11.25,bx,by,mare,'#D8F26A');else mare(t)}},
  // + Percorsi luminosi
  t=>{if(t<10.95||t>17.2)return;MK=camMappa(t);x.lineCap='round';for(const[a,b,at,d]of VIAGGI){const u=S5(pr(t,at,at+d));if(u<=0)continue;const A=LUOGO[a],B=LUOGO[b],h=Math.hypot(A[0]-B[0],A[1]-B[1])*.34;x.beginPath();for(let i=0;i<=40;i++){const p=arco(A,B,h,u*i/40);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}const w=Math.max(5,3.1*Math.min(3.2,MK.z));x.strokeStyle='rgba(6,50,36,.35)';x.lineWidth=w+7;x.stroke();x.strokeStyle='#fff';x.shadowColor='#F0FFB0';x.shadowBlur=30*Q;x.lineWidth=w;x.stroke();x.shadowBlur=0}},
  // + Arrivi nelle città

@@ -21,7 +21,7 @@ for i in range(1,n+1):
     t=2.6+2.35*(i/n)**.62
     if i<14 or i%3==0:put('pop' if i%2 else 'notif',t,-21+5*(i/n),pan=.7*np.sin(i*2.3),k=1+.35*(i/n)+.06*np.sin(i),dur=.35)
 for j in range(9):put('tick',2.62+j*.28,-27+j*.9,dur=.28,k=1+j*.05,fo=.02)
-put('riser',5.25,-13,fine=True,dur=2.6);put('whoosh',5.45,-6,piccoT=True);put('hit',6.3,-6,k=1.08)
+put('riser',5.25,-13,fine=True,dur=2.6);put('whoosh',5.45,-6,piccoT=True);put('hit',5.98,-6,k=1.08)
 for j in range(12):put('pop',5.9+j*.2,-25+j*.4,k=1+j*.045,dur=.2,pan=-.3+j*.05)
 put('coin',8.25,-15);put('whoosh',8.75,-12,piccoT=True,k=.92)
 for t,p in((8.78,-.5),(8.92,.5),(9.1,0),(9.26,0)):put('swoosh',t,-19,pan=p)

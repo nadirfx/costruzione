@@ -10,7 +10,7 @@
  // + Pulsante
  t=>{const e=molla(t,9.12,.8,7);if(e<=0||t>11.4)return;const pr0=Math.exp(-Math.pow((t-10.2)/.07,2))*.06;in3d(0,550,mix(-420,0,e),()=>{x.globalAlpha*=cl((t-9.12)*5);x.scale(1-pr0,1-pr0);x.shadowColor='rgba(14,143,98,.5)';x.shadowBlur=60*Q;const g=x.createLinearGradient(0,-50,0,50);g.addColorStop(0,'#12A06E');g.addColorStop(1,'#0A6B4B');x.fillStyle=g;x.beginPath();x.roundRect(-450,-52,900,106,53);x.fill();x.shadowBlur=0;scritta('Spedisci tutto',0,17,46,'SFH','#fff','center')})},
  // + Scritta: tutto in un posto
- t=>{R(t,'tutto in un posto.',366,88,9.4,10.5,INK,{f:'SFH'})},
+ t=>{const[u,v]=prj(0,-534);x.translate(u-540,v-366);R(t,'tutto in un posto.',366,88,9.16,9.96,INK,{f:'SFH'})},
  // + Cursore che clicca
  t=>{if(t<9.45||t>11.1)return;const e=S5(pr(t,9.45,10.12)),q=1-.16*Math.exp(-Math.pow((t-10.2)/.07,2)),X=mix(760,150,e)-120*Math.sin(Math.PI*e),Y=mix(980,560,e);in3d(X,Y,-60,()=>{x.scale(2.7*q,2.7*q);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=20*Q;x.shadowOffsetY=6*Q;x.beginPath();x.moveTo(0,0);x.lineTo(0,34);x.lineTo(8.4,26.4);x.lineTo(14,39);x.lineTo(20,36.3);x.lineTo(14.6,24);x.lineTo(25.4,24);x.closePath();x.fillStyle='#0b0b0b';x.fill();x.shadowColor='transparent';x.strokeStyle='#fff';x.lineWidth=2.4;x.lineJoin='round';x.stroke()})},
 ]}

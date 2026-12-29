@@ -12,7 +12,7 @@
  // + Punta luminosa e incasso
  t=>{const a=sm(t,5.8,6.15)*(1-sm(t,8.55,8.95));if(a<=0)return;const p=TESTA(t),[X,Y]=prj(-385+770*p,PY(valore(p)));x.globalAlpha=a;macchia(X,Y,190,'150,230,90',.75);x.fillStyle='#fff';x.strokeStyle='#0E8F62';x.lineWidth=9;x.beginPath();x.arc(X,Y,17+3*Math.sin(t*14),0,7);x.fill();x.stroke();const v='€ '+N$(48210*(.03+.97*Math.pow(TESTA(TF),1.9)));x.font=F('SFH',62);x.letterSpacing='-1.4px';const w=Math.max(250,x.measureText(v).width+72);x.shadowColor='rgba(4,50,34,.4)';x.shadowBlur=50*Q;x.fillStyle=INK;x.beginPath();x.roundRect(X-w/2,Y-172,w,108,54);x.fill();x.shadowBlur=0;x.beginPath();x.moveTo(X-20,Y-66);x.lineTo(X+20,Y-66);x.lineTo(X,Y-42);x.fill();scritta(v,X,Y-96,62,'SFH','#fff','center',-.022)},
  // + Scritta: ogni ordine
- t=>{R(t,'ogni ordine',378,84,6.0,8.2,'#2F5B49')},
+ t=>{R(t,'ogni ordine',378,84,5.66,8.2,'#2F5B49')},
  // + Parola chiave: conta
- t=>{R(t,'conta.',560,214,6.22,8.24,VERDE,{f:'SFH',sw:1,ls:.045,glow:'rgba(120,200,70,.55)',gb:60})},
+ t=>{R(t,'conta.',560,214,5.88,8.24,VERDE,{f:'SFH',sw:1,ls:.045,glow:'rgba(120,200,70,.55)',gb:60})},
 ]}
