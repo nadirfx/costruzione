@@ -50,7 +50,7 @@ function mattone(w,h,s,l){x.fillStyle=`rgb(${20+s*16+l*150|0},${8+s*7+l*24|0},${
 function muro(st,lx,ly,k=1,r=560){for(const b of MAT){const q=st(b);if(!q||q.a<=.01)continue;const X=b.x+(q.dx||0),Y=b.y+(q.dy||0),l=k*Math.exp(-((X-lx)**2+(Y-ly)**2)/(r*r));x.save();x.globalAlpha*=q.a??1;x.translate(X,Y);if(q.rot)x.rotate(q.rot);const z=q.z||1;if(z!==1)x.scale(z,z);mattone(MW,MH,b.s,l);x.restore()}}
 // the bricks fly in from the camera, row by row from the floor, and the last one lands on `fin`
 const arriva=(t,fin,d)=>b=>{const a=fin-d+(22-b.r)/22*(d-.24)+b.s*.07-.07,u=pr(t,a,a+.24);if(u<=0)return null;const e=u*u*(3-2*u);return{a:cl(u*3),z:lerp(3.1,1,e),dx:(b.x-540)*(1-e)*1.5,dy:(1-e)*(420+b.s*500),rot:(1-e)*(b.s-.5)*2.4}};
-const cade=(t,at)=>b=>{const u=t-at-(b.r/22)*.18-b.s*.14;if(u<=0)return{a:1};return{a:cl(1.5-u*1.6),dy:2600*u*u,dx:(b.s-.5)*260*u,rot:(b.s-.5)*5*u,z:1+u*.5}};
+const cade=(t,at)=>b=>{const u=t-at-(b.r/22)*.18-b.s*.14;if(u<=0)return{a:1};return{a:cl(1.5-u*2.6),dy:2600*u*u,dx:(b.s-.5)*260*u,rot:(b.s-.5)*5*u,z:1+u*.5}};
 const CREPE=[...Array(13)].map((_,i)=>{let X=540,Y=640,a=i/13*R2+rnd(i)*.4;const P=[[X,Y]];for(let k=0;k<9;k++){a+=(rnd(i*9+k)-.5)*1.3;X+=Math.cos(a)*(60+70*rnd(i+k*3));Y+=Math.sin(a)*(70+90*rnd(i*2+k));P.push([X,Y])}return P});
 function crepe(u,a=1){if(u<=0)return;x.save();x.globalAlpha*=a;x.lineJoin='round';x.lineCap='round';for(const P of CREPE){const n=u*(P.length-1);x.beginPath();x.moveTo(...P[0]);for(let k=1;k<P.length;k++){const q=cl(n-k+1);if(q<=0)break;x.lineTo(lerp(P[k-1][0],P[k][0],q),lerp(P[k-1][1],P[k][1],q))}for(const [b,w,c] of [[70,16,ROS],[24,8,'#ff8a7a'],[8,3.5,'#fff3ef']]){x.shadowColor=ROS;x.shadowBlur=b*Q;x.strokeStyle=c;x.lineWidth=w*(.5+.5*u);x.stroke()}}x.restore()}
 function persona(X,Y,s,c){x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle=c;x.beginPath();x.arc(0,-44,13,0,7);x.fill();x.beginPath();x.roundRect(-17,-28,34,42,14);x.fill();x.beginPath();x.roundRect(-13,8,11,38,5);x.roundRect(2,8,11,38,5);x.fill();x.restore()}
@@ -107,12 +107,12 @@ function AFFIANCA(t,s){const p=Math.min(1,colpoR(t));x.fillStyle='#0A080A';x.fil
   // everything that glows belongs to the right half and is clipped there: the left stays exactly as filmed
   x.save();x.beginPath();x.rect(540,0,540,H);x.clip();luce(830,820,900,.30+.28*p);luce(1000,1650,760,.16,'90,30,150');polvere(t,70,3,.7);
   x.save();x.beginPath();x.roundRect(RX,CY,CW,CH,34);x.shadowColor=`rgba(255,43,50,${.55+.45*p})`;x.shadowBlur=(60+90*p)*Q;x.fillStyle='#050204';x.fill();x.restore();x.restore();
-  const g=x.createLinearGradient(540,0,620,0);g.addColorStop(0,'#0A080A');g.addColorStop(1,'rgba(10,8,10,0)');x.fillStyle=g;x.fillRect(538,0,84,CY-6);x.fillRect(538,CY+CH+6,84,H);
+  const g=x.createLinearGradient(540,0,620,0);g.addColorStop(0,'#0A080A');g.addColorStop(1,'rgba(10,8,10,0)');x.fillStyle=g;x.fillRect(538,0,84,H);
   FILM(t,s);
   const carta=(X,f,c,l)=>{x.save();x.beginPath();x.roundRect(X,CY,CW,CH,34);x.save();x.clip();x.imageSmoothingQuality='high';f();x.restore();x.lineWidth=l;x.strokeStyle=c;x.stroke();x.restore()};
   carta(LX,()=>{if(VF)x.drawImage(VF,0,0,VF.width/2,VF.height,LX,CY,CW,CH)},'rgba(200,196,198,.34)',2.5);
   carta(RX,()=>x.drawImage(NM.canvas,RX,CY,CW,CH),`rgba(255,${lerp(74,190,p)},${lerp(78,184,p)},.95)`,4);
-  KW(t,'senza editing',320,58,-1,{x:LX+CW/2+14,c:'#B9B5B8',glow:.12,nolight:1,max:400});
+  KW(t,'senza editing',320,58,-1,{x:LX+CW/2-10,c:'#B9B5B8',glow:.12,nolight:1,max:400});
   KW(t,'Opus 5.6',320,62,-1,{x:RX+CW/2+30,max:330});x.font=F('SFBI',62);x.letterSpacing='-1.86px';const w=x.measureText('Opus 5.6').width;claude(RX+CW/2-w/2-4,298,62*(1+.12*p),t*.35);
   timeline(t)}
 {const _S=SCENA;window.SCENA=(i,s)=>_S(i,{...s,tipo:'taglio',fermo:1,vig:0,mov:null,sopra:null,d(t){AFFIANCA(t,{...s,end:this.end})}})}
