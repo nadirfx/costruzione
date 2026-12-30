@@ -14,3 +14,10 @@ Riferimento dell'utente: spot "finqube", 45 s. Modello: `video/shopify-assaggio/
 - **Finale:** simbolo, nome ufficiale del marchio (tracciato vero, non un font simile), poi la frase.
 - **Nessun tratto vuoto:** se un'azione finisce prima della scritta, ne parte un'altra (consegne all'estero sulla mappa).
 - **Il clic che cambia scena:** la camera stringe sul pulsante e la scena nuova si apre da quel punto. Le scritte vicine all'app si muovono con lei.
+
+## Seconda versione: città 3D vera (30 dic 2026, in attesa di approvazione)
+Modello: `video/google-maps-casa/sorgenti/` (`pezzi/` = percorso, Roma, Terra, schermo; `strumenti/unisci.sh` li unisce in `comune.js`).
+- Dati veri da OpenStreetMap (Overpass), mai Google; three.js dentro il motore delle scene; somma di più istanti per la sfocatura di movimento.
+- Un protagonista solo (il puntino blu) sempre al centro, dall'inizio fino al segnaposto.
+- Hook: il mondo c'è già al primo fotogramma e crolla in mezzo secondo.
+- La musica segue la storia: si spegne, torna, si ovatta (volume e filtro in `mix.py`).
