@@ -21,3 +21,18 @@ Mappa: © OpenStreetMap contributors. Città: GeoNames.
 Musica: "Inspired" Kevin MacLeod (incompetech.com), licenza CC BY 4.0
 
 #googlemaps #motiondesign #roma #ai #claude #3d #videoediting
+
+## ManyChat (parola MAPS)
+Risposte ai commenti, a rotazione:
+- Ti ho scritto in DM 📩
+- Guarda nei messaggi, è lì 👀
+- Inviata! Se non la vedi, controlla le richieste 📘
+
+Primo messaggio, pulsante "Mandami la guida":
+Ehi! 👋 Ecco la guida su come creo spot così con l'AI. Tocca il pulsante e te la mando.
+
+Secondo messaggio:
+Eccola 📘 [LINK AL PDF]
+Dentro trovi il metodo, 3 prompt da copiare e 12 idee. Se ne fai uno, taggami: @nadirdesign.ai
+
+Guida: `video/guida-spot/Guida-SPOT-nadirdesign.pdf` (la stessa per SPOT e MAPS)
