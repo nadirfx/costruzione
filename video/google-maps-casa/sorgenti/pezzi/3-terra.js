@@ -36,7 +36,7 @@ function MONDO(){const c=document.createElement('canvas');RE=new THREE.WebGLRend
 const altezza=()=>ST.d*1e-6;
 function DISEGNA(t){const w=Math.round(W*Q),h=Math.round(H*Q);if(GLC.width!==w||GLC.height!==h)RE.setSize(w,h,false);const d=ST.d;
   // light, wave, night
-  U.uT.value=t;U.uR.value=t<.6?1050*Math.pow(1-t/.58,1.25)*(t<.58?1:0):t<TW?0:Math.max(0,Math.pow((t-TW)/1.0,1.55)*620);if(t>4)U.uR.value=5000;U.uN.value=sm(t,13.65,14.6);U.uFog.value=1-sm(t,13.7,14.4);U.uC.value=sm(t,12.55,12.95);U.uAl.value=1-sm(Math.log10(d),4.7,5.5);
+  U.uT.value=t;U.uR.value=t<.6?900*Math.pow(1-t/.58,1.6)*(t<.58?1:0):t<TW?0:Math.max(0,Math.pow((t-TW)/1.0,1.55)*620);if(t>4)U.uR.value=5000;U.uN.value=sm(t,13.65,14.6);U.uFog.value=1-sm(t,13.7,14.4);U.uC.value=sm(t,12.55,12.95);U.uAl.value=1-sm(Math.log10(d),4.7,5.5);
   const w0=Math.max(2.6,d*.0125),u=(r,A,B,o,c)=>{r.visible=B>A&&o>.003;r.u.uA.value=A;r.u.uB.value=B;r.u.uW.value=w0;r.u.uO.value=o;r.u.uCol.value.set(c)};
   const vai=sm(t,T_VIA,T_VIA+1.05)*(S1+lun(VIA1b).pop()+2),fs=1-sm(t,13.9,14.6),err=sm(t,T_ERR,T_ERR+.35);
   u(ROMA.r1,0,Math.min(S1+1,vai),fs*(1-.0*err),BLU);u(ROMA.r1b,0,vai-S1,(1-sm(t,T_ERR+.15,T_NEW+.35)),err>.5?'#9AA5B5':BLU);u(ROMA.rw,0,cl((ST.s-S1)/(S2-S1))*(S2-S1)*(t>9?1:0),(1-.55*sm(t,T_NEW,T_NEW+.5))*fs,'#EA4335');u(ROMA.r2,0,sm(t,T_NEW,T_NEW+.62)*(ROMA.r2.T+1),fs,BLU);

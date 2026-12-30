@@ -35,7 +35,7 @@ for j in range(14):put('click' if j%3 else 'tick',4.04+j*.06,-21+1.5*np.sin(j*5)
 put('pop',4.84,-14);put('swoosh',5.1,-23);put('click',5.42,-6,dur=.25);put('coin',5.46,-17)
 # the route lights up, the flight
 put('riser',5.86,-18,fine=True,dur=.5);put('whoosh',6.12,-7,piccoT=True,k=1.05);put('hit',6.17,-7,k=1.05);put('shimmer',6.2,-17)
-put('swoosh',7.02,-15,pan=-.3);put('swoosh',6.8,-20,pan=.3)
+put('swoosh',7.28,-15,pan=-.3);put('swoosh',6.8,-20,pan=.3)
 put('whoosh',7.75,-12,piccoT=True,k=.8,pan=-.35);put('whoosh',8.45,-9,piccoT=True,k=.9,pan=.35);put('whoosh',9.05,-12,piccoT=True,k=1.1,pan=-.2)
 for t in(7.45,8.12,8.42,8.72,9.0,9.3):put('tick',t,-19,dur=.25)
 # wrong turn, new route
