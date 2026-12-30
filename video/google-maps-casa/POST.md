@@ -1,8 +1,8 @@
 # Post · Google Maps, riportami a casa
 
-## Voce (circa 20 s, segue le scene)
-Ti sei perso.
-No. Sei qui.
+## Voce (versione 2, circa 22 s, segue le scene)
+E se ti perdessi... adesso?
+Tranquillo. Sei qui.
 Scrivi: portami a casa. E la strada si accende.
 Sbagli strada? Ne trova un'altra.
 E sei a casa.

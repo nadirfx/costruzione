@@ -21,3 +21,5 @@ Modello: `video/google-maps-casa/sorgenti/` (`pezzi/` = percorso, Roma, Terra, s
 - Un protagonista solo (il puntino blu) sempre al centro, dall'inizio fino al segnaposto.
 - Hook: il mondo c'è già al primo fotogramma e crolla in mezzo secondo.
 - La musica segue la storia: si spegne, torna, si ovatta (volume e filtro in `mix.py`).
+- Versione 2 (richiesta «stupiscimi la cosa più forte che puoi»): hook a domanda già scritta al primo fotogramma, e l'azione cade sulla parola («e se ti perdessi **adesso?**» → la città crolla). `pezzi/2b-vita.js`: monumenti, auto e persone sulle strade vere, stormi, nuvole. Il tramonto rallenta la storia (`TAU` = tempo del film → tempo della storia) e le finestre si accendono una a una.
+- Una scritta che nega quella prima («ti sei perso. no.») confonde: meglio domanda → risposta.

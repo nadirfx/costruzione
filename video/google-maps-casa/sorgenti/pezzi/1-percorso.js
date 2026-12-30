@@ -20,13 +20,15 @@ const dirA=(q,s)=>{const f=cl(s/LT)*(CAM.length-1),i=Math.min(CAM.length-2,f|0);
 // ---- times ----
 const TW=1.55,T_VIA=5.75,T_ERR=9.62,T_NEW=10.25,T_CASA=12.75,T_SU=13.75,T_PIN=18.55;
 const cS=curva([[6.35,0],[7.0,90],[7.8,510],[8.95,1190],[9.55,S1-14],[10.0,S1+92],[10.35,S2-6],[10.7,S2+6],[11.6,S2+210],[12.55,LT-10],[12.95,LT]]);
-const cD=curva([[0,Math.log(640)],[1.5,Math.log(470)],[2.9,Math.log(330)],[4.6,Math.log(300)],[6.0,Math.log(900)],[7.5,Math.log(390)],[8.5,Math.log(410)],[9.4,Math.log(290)],[10.3,Math.log(270)],[11.6,Math.log(270)],[12.8,Math.log(215)],[13.8,Math.log(330)],[14.6,Math.log(6e3)],[15.2,Math.log(5e5)],[15.75,Math.log(4.5e6)],[16.6,Math.log(2.9e7)],[18.2,Math.log(3.75e7)],[20,Math.log(3.9e7)]]);
-const cP=curva([[0,.86],[1.5,.46],[2.9,1.02],[4.6,1.04],[6.0,.80],[7.5,1.08],[9.1,1.0],[10.2,.58],[11.6,.60],[12.8,.78],[13.8,.62],[15.0,.04],[15.6,0],[20,0]]);
-const cH=curva([[0,1.2],[1.5,1.55],[2.9,2.3],[4.6,3.15],[6.4,5.2]]),cY=curva([[0,960],[1.5,960],[2.9,1060],[4.6,1090],[6.1,1290],[9.3,1210],[12.2,1130],[13.6,1080],[15.4,1010],[16.8,1075],[20,1075]]);
+const cD=curva([[-1,Math.log(760)],[0,Math.log(620)],[1.5,Math.log(470)],[2.9,Math.log(330)],[4.6,Math.log(300)],[6.0,Math.log(900)],[7.5,Math.log(390)],[8.5,Math.log(410)],[9.4,Math.log(290)],[10.3,Math.log(270)],[11.6,Math.log(270)],[12.8,Math.log(215)],[13.8,Math.log(330)],[14.6,Math.log(6e3)],[15.2,Math.log(5e5)],[15.75,Math.log(4.5e6)],[16.6,Math.log(2.9e7)],[18.2,Math.log(3.75e7)],[20,Math.log(3.9e7)]]);
+const cP=curva([[-1,.90],[0,.84],[1.5,.46],[2.9,1.02],[4.6,1.04],[6.0,.80],[7.5,1.08],[9.1,1.0],[10.2,.58],[11.6,.60],[12.8,.78],[13.8,.62],[15.0,.04],[15.6,0],[20,0]]);
+const cH=curva([[-1,1.02],[0,1.2],[1.5,1.55],[2.9,2.3],[4.6,3.15],[6.4,5.2]]),cY=curva([[0,960],[1.5,960],[2.9,1060],[4.6,1090],[6.1,1290],[9.3,1210],[12.2,1130],[13.6,1080],[15.4,1010],[16.8,1075],[20,1075]]);
 const giro=v=>{while(v<3)v+=2*Math.PI;return v};const OFF=giro(DIR.largo[0])-DIR.largo[0];
 const dirCam=t=>{const s=cS(t),v=dirA('largo',s)+OFF,a=mix(Math.min(cH(t),9),v,sm(t,5.4,6.9));return mix(a,2*Math.PI,sm(t,13.2,15.2))};
 const FOV=34*Math.PI/180;
 function stato(t){const s=cS(t),p=suVia(CAM,LC,s);return{s,p,d:Math.exp(cD(t)),pi:cP(t),h:dirCam(t),cy:cY(t)}}
+// film time -> story time: one second of hook in front, and sunset takes its time
+const TAU=f=>{const u=cl((f-14)/2.6);return f-1-1.3*u*u*(3-2*u)};
 let ST=stato(0);const VMAT=new THREE.Matrix4();
 function camera3(cam,k,d,near,far){const e=ST,X=e.p[0]*k,Z=-e.p[1]*k,r=d*k,sp=Math.sin(e.pi),c=Math.cos(e.pi),fx=Math.sin(e.h),fz=-Math.cos(e.h);cam.position.set(X-fx*sp*r,c*r,Z-fz*sp*r);cam.up.set(fx*c,sp,fz*c);cam.lookAt(X,0,Z);
   cam.near=near;cam.far=far;cam.fov=FOV*180/Math.PI;cam.aspect=W/H;cam.updateProjectionMatrix();cam.projectionMatrix.elements[9]=-(1-2*e.cy/H)*1;if(JIT){cam.projectionMatrix.elements[8]+=JIT[0]*2/(W*Q);cam.projectionMatrix.elements[9]+=JIT[1]*2/(H*Q)}cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld()}

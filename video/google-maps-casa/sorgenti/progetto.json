@@ -1,1 +1,26 @@
-{"id": "google-maps-casa", "nome": "Google Maps · riportami a casa", "W": 1080, "H": 1920, "fps": 60, "dur": 23, "colore": "#1A73E8", "immagini": {"pin": {"file": "img/pin.png"}, "nome": {"file": "img/nome.svg"}}, "audio": "voce/mix.wav", "font": {"SFS": {"file": "fonts/SF-Pro-Display-Semibold.otf"}, "SFH": {"file": "fonts/SF-Pro-Display-Heavy.otf"}}}
+{
+ "id": "google-maps-casa",
+ "nome": "Google Maps · riportami a casa",
+ "W": 1080,
+ "H": 1920,
+ "fps": 60,
+ "dur": 25.3,
+ "colore": "#1A73E8",
+ "immagini": {
+  "pin": {
+   "file": "img/pin.png"
+  },
+  "nome": {
+   "file": "img/nome.svg"
+  }
+ },
+ "audio": "voce/mix.wav",
+ "font": {
+  "SFS": {
+   "file": "fonts/SF-Pro-Display-Semibold.otf"
+  },
+  "SFH": {
+   "file": "fonts/SF-Pro-Display-Heavy.otf"
+  }
+ }
+}

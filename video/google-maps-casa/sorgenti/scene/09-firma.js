@@ -1,4 +1,4 @@
-{t:18.55,nome:'Tutti i puntini diventano il segnaposto',fine:23,strati:[
+{t:20.85,nome:'Tutti i puntini diventano il segnaposto',fine:25.3,strati:[
  // + Segnaposto ufficiale
  t=>SEGNO(t),
  // + Nome ufficiale: Google Maps

@@ -10,9 +10,11 @@ def scrivi(f,a):
 def rd(n):
     a=wav(f'{S}/{n}.wav');e=np.abs(a).max(1);on=np.where(e>.03*e.max())[0];return a[on[0]:]/e.max()
 C={n:rd(n) for n in('hit','notif','whoosh','swoosh','riser','tick','click','shimmer','amb','pop','coin')}
+# story time -> film time (same curve as TAU in pezzi/1-percorso.js): times below are story times
+_f=np.linspace(0,D,20000);_u=np.clip((_f-14)/2.6,0,1);_t=_f-1-1.3*_u*_u*(3-2*_u);F=lambda t:float(np.interp(t,_t,_f))
 picco={n:int(np.argmax(np.convolve(np.abs(C[n]).max(1),np.ones(960)/960,'same'))) for n in C}
 def put(n,t,db,pan=0,k=1.,dur=None,fine=False,piccoT=False,fo=.08,rev=False,lp=0):
-    a=C[n]
+    a=C[n];t=F(t)
     if k!=1:q=np.arange(0,len(a)-1,k);a=np.stack([np.interp(q,np.arange(len(a)),a[:,c]) for c in(0,1)],1)
     if dur:a=a[:int(dur*SR)].copy()
     a=a.copy();f=min(len(a),int(fo*SR));a[-f:]*=np.linspace(1,0,f)[:,None]
@@ -21,14 +23,19 @@ def put(n,t,db,pan=0,k=1.,dur=None,fine=False,piccoT=False,fo=.08,rev=False,lp=0
     i=int(t*SR)-(len(a) if fine else int(picco[n]/k) if piccoT else 0)
     if i<0:a=a[-i:];i=0
     a=a[:max(0,N-i)];g=10**(db/20);out[i:i+len(a)]+=a*g*np.array([min(1,1-pan),min(1,1+pan)])
-# 0-1.55: the city collapses, silence, a lonely pulse
-put('whoosh',.44,-7,piccoT=True,k=.95);put('hit',.57,-3,k=.96);put('amb',.6,-25,dur=1.6,fo=.5)
-for j in range(3):put('tick',.72+j*.4,-22,dur=.3,k=.8);put('pop',.74+j*.4,-24,k=.6,dur=.3)
-put('riser',1.6,-14,fine=True,dur=1.0)
-# the wave
+def strato(n,a,b,db,da=.4,fb=.5,off=5.,lp=0):  # a bed of real sound between two story times
+    a,b=F(a),F(b);x=wav(f'{S}/{n}.wav')[int(off*SR):][:int((b-a)*SR)].copy();x/=np.sqrt((x**2).mean())+1e-9
+    if lp:x=sosfilt(butter(2,lp,output='sos',fs=SR),x,axis=0)
+    p=int(da*SR);q=int(fb*SR);x[:p]*=np.linspace(0,1,p)[:,None];x[-q:]*=np.linspace(1,0,q)[:,None];i=int(a*SR);x=x[:N-i];out[i:i+len(x)]+=x*10**(db/20)
+# the square is alive, one question, and the city is sucked away
+strato('piazza',-1,.16,-25,.02,.35);put('hit',-.50,-9,k=1.12);put('swoosh',-.56,-15)
+put('riser',.02,-13,fine=True,dur=.8);put('whoosh',.13,-6,piccoT=True,k=.95);put('hit',.27,-1.5,k=.92);put('amb',.3,-25,dur=1.6,fo=.5)
+for j in range(3):put('tick',.42+j*.4,-22,dur=.3,k=.8);put('pop',.44+j*.4,-24,k=.6,dur=.3)
+put('shimmer',.72,-21,k=.9);put('riser',1.6,-14,fine=True,dur=.9)
+# the wave: buildings, people and birds come back
 put('whoosh',1.72,-5,piccoT=True,k=.85);put('hit',1.67,-2,k=.92);put('shimmer',1.75,-16)
 for j in range(16):put('pop',1.86+j*.06+.02*np.sin(j*3),-25+2*np.sin(j),pan=.7*np.sin(j*2.4),k=.75+.05*j,dur=.25)
-put('hit',2.42,-9,k=1.12)
+put('hit',2.42,-9,k=1.12);strato('stormo',1.85,4.6,-24,.25,1.4,3.);strato('piazza',2.0,13.5,-29,1.0,1.2,20.)
 # search
 put('swoosh',3.74,-15);
 for j in range(14):put('click' if j%3 else 'tick',4.04+j*.06,-21+1.5*np.sin(j*5),k=1.2+.12*np.sin(j*7),dur=.09,fo=.02)
@@ -45,8 +52,12 @@ put('riser',10.26,-17,fine=True,dur=.45);put('notif',10.3,-9,k=1.12);put('whoosh
 put('swoosh',11.45,-17);put('tick',12.0,-19,dur=.25)
 # home
 put('swoosh',12.72,-14,k=.9);put('hit',12.94,-2.5,k=1.0);put('notif',12.98,-12);put('shimmer',13.0,-14)
-# up to the planet
-put('riser',16.1,-10,fine=True,dur=2.7);put('whoosh',14.6,-10,piccoT=True,k=.75);put('whoosh',15.5,-8,piccoT=True,k=.7);put('hit',16.17,-3,k=.88)
+# sunset: the flock turns over the roofs, the windows light up one by one
+strato('stormo',13.0,14.5,-23,.6,.9,9.);strato('notte',13.2,14.75,-27,.8,.8,8.)
+for j in range(34):put('click' if j%3 else 'pop',13.32+1.0*(j/34)**.85,-27+2*np.sin(j*3.1),pan=.75*np.sin(j*2.7),k=1.35+.4*np.sin(j*1.7)**2,dur=.12,fo=.05)
+put('shimmer',13.55,-17,k=.85)
+# up through the clouds, to the planet
+strato('vento',14.2,16.1,-20,.7,.7,30.);put('riser',16.1,-10,fine=True,dur=2.5);put('whoosh',14.62,-9,piccoT=True,k=.75);put('whoosh',15.05,-10,piccoT=True,k=.95,pan=-.3);put('whoosh',15.6,-8,piccoT=True,k=.7,pan=.3);put('hit',16.17,-3,k=.88)
 for j in range(26):put('pop' if j%2 else 'notif',16.45+j*.082,-29+2*np.sin(j*2),pan=.8*np.sin(j*1.9),k=1.1+.35*np.sin(j*1.3)**2,dur=.3)
 put('hit',16.67,-9,k=1.1)
 # every dot becomes the pin
@@ -64,8 +75,8 @@ def finisci(src,dst):
 finisci(f'{O}/raw.wav','voce/solo-effetti.wav')
 # the music follows the story: bright city, silence when lost, back with the wave, muffled on the wrong street, wide open over the planet
 subprocess.run(['ffmpeg','-v','error','-y','-ss','64.0','-t',str(D),'-i',sys.argv[2],'-ac','2','-ar','48000',f'{O}/m0.wav'],check=True);m=wav(f'{O}/m0.wav');m=np.pad(m,((0,max(0,N-len(m))),(0,0)))[:N];t=np.arange(N)/SR
-cupo=sosfilt(butter(4,420,output='sos',fs=SR),m,axis=0);cv=lambda K:np.interp(t,[k[0] for k in K],[k[1] for k in K])
-vol=cv([(0,.9),(.38,.9),(.6,0),(1.0,0),(1.6,.28),(1.67,1),(3.6,.95),(5.7,.9),(6.1,1),(9.6,1),(9.7,.75),(10.2,.75),(10.32,1),(13.6,1),(14.2,.8),(16.1,.85),(16.18,1.22),(18.5,1.2),(19.2,.95),(19.9,1.2),(21.6,1.1),(23,0)]);ap=cv([(0,1),(.35,1),(.6,0),(1.6,0),(1.68,1),(3.55,1),(3.9,.55),(5.7,.6),(6.1,1),(9.6,1),(9.7,0),(10.2,.05),(10.34,1),(13.5,1),(14.2,.15),(15.9,.45),(16.17,1),(18.5,1),(19.3,.35),(19.9,1),(23,1)])
+cupo=sosfilt(butter(4,420,output='sos',fs=SR),m,axis=0);cv=lambda K:np.interp(t,[F(k[0]) for k in K],[k[1] for k in K])
+vol=cv([(-1,.85),(-.1,.9),(.26,0),(1.0,0),(1.6,.28),(1.67,1),(3.6,.95),(5.7,.9),(6.1,1),(9.6,1),(9.7,.75),(10.2,.75),(10.32,1),(13.1,.95),(13.5,.62),(14.2,.62),(16.1,.85),(16.18,1.22),(18.5,1.2),(19.2,.95),(19.9,1.2),(21.6,1.1),(23,0)]);ap=cv([(-1,1),(-.12,1),(.2,0),(1.6,0),(1.68,1),(3.55,1),(3.9,.55),(5.7,.6),(6.1,1),(9.6,1),(9.7,0),(10.2,.05),(10.34,1),(13.1,1),(13.6,.45),(14.2,.12),(15.9,.45),(16.17,1),(18.5,1),(19.3,.35),(19.9,1),(23,1)])
 m=(cupo*(1-ap)[:,None]*1.15+m*ap[:,None])*vol[:,None];scrivi(f'{O}/m1.wav',m*.8);m=m*.8*10**((-18.5-lufs(f'{O}/m1.wav')[0])/20)
 e=wav('voce/solo-effetti.wav')[:N];e=np.pad(e,((0,N-len(e)),(0,0)));b=240;p=np.abs(e[:N//b*b]).max(1).reshape(-1,b).max(1);v=0;E=[]
 for q in p:v=q if q>v else v*np.exp(-b/(.22*SR));E.append(v)

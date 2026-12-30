@@ -1,4 +1,4 @@
-{t:5.7,nome:'La strada parte',strati:[
+{t:6.7,nome:'La strada parte',strati:[
  // + Luce dietro le scritte
  t=>ARIA(t,5.85,6.75,440),
  // + Scritta: e la strada

@@ -7,3 +7,9 @@ Concept non ufficiale. Nessuna collaborazione con Google.
 - Segnaposto e scritta: file del logo su Wikimedia Commons. Il marchio resta di Google.
 - Musica: "Inspired" Kevin MacLeod (incompetech.com), CC BY 4.0, citazione obbligatoria. Effetti: Epidemic Sound (mai nel repository).
 - 3D: three.js r160 (MIT).
+
+## Versione 2 (30 dic 2026)
+- Arco di Costantino, Vittoriano e Pantheon modellati in codice sulle loro impronte vere (OpenStreetMap) e con misure vicine a quelle reali, semplificati.
+- Auto, persone e stormi sono animazioni: si muovono sulle strade vere, ma non sono dati di traffico.
+- Colori di tetti e facciate scelti da noi. Le finestre che si accendono sono casuali.
+- Effetti Epidemic Sound riscaricati per questa versione (stormo, piazza, notte, vento in più).

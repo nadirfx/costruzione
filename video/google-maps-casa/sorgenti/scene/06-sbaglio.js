@@ -1,4 +1,4 @@
-{t:9.6,nome:'Sbagli strada, ne trova un altra',strati:[
+{t:10.6,nome:'Sbagli strada, ne trova un altra',strati:[
  // + Luce dietro le scritte
  t=>ARIA(t,9.6,11.2,470),
  // + Scritta: sbagli strada?

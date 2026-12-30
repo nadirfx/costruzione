@@ -1,4 +1,4 @@
-{t:14.3,nome:'Ogni puntino e qualcuno',strati:[
+{t:16.6,nome:'Ogni puntino e qualcuno',strati:[
  // + Scritta: ogni puntino e qualcuno
  t=>R(t,'ogni puntino è qualcuno',356,68,16.1,18.42,'#DCE8FF',{glow:'rgba(120,170,255,.5)',gb:36}),
  // + Parola chiave: che torna a casa
