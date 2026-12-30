@@ -235,7 +235,7 @@ function vetro(X,Y,w,h,r,c='#fff',a=1){x.save();x.shadowColor=`rgba(20,45,90,${.
 function macchia(X,Y,r,c,a){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.5,`rgba(${c},${a*.42})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}
 let GR=null;function grana(t){if(!GR){GR=_mk();GR.canvas.width=GR.canvas.height=256;const d=GR.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=rnd(i*.37)*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=8}GR.putImageData(d,0,0)}x.save();const k=Math.round(t*60);x.translate(-(k*71%256),-(k*113%256));x.fillStyle=x.createPattern(GR.canvas,'repeat');x.fillRect(0,0,W+256,H+256);x.restore()}
 // a soft light behind the captions, so they read on any building
-const BUIO=t=>sm(t,-.015,.10),TINTA=(t,a,b)=>{const k=BUIO(t),h=q=>[1,3,5].map(i=>parseInt(q.slice(i,i+2),16)),A=h(a),B=h(b);return`rgb(${A.map((v,i)=>Math.round(mix(v,B[i],k)))})`};
+const BUIO=t=>sm(t,.035,.105),TINTA=(t,a,b)=>{const k=BUIO(t),h=q=>[1,3,5].map(i=>parseInt(q.slice(i,i+2),16)),A=h(a),B=h(b);return`rgb(${A.map((v,i)=>Math.round(mix(v,B[i],k)))})`};
 function ARIA(t,a,b,y=520,h=430){const v=sm(t,a,a+.4)*(1-sm(t,b,b+.4));if(v<=0)return;const g=x.createLinearGradient(0,y-h-200,0,y+h);g.addColorStop(0,`rgba(240,246,253,${.92*v})`);g.addColorStop(.55,`rgba(240,246,253,${.80*v})`);g.addColorStop(1,'rgba(240,246,253,0)');x.fillStyle=g;x.fillRect(0,0,W,y+h)}
 // ---- the hero: the blue dot, then the walking arrow, then one city among all ----
 function PUNTO(t){const[X,Y]=[540,ST.cy],e=1,v=1-sm(t,14.9,15.7);if(v<=0)return;x.save();x.translate(X,Y);x.globalAlpha=v;
